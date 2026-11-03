@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RideProfit v4.0 — True Multi-Language (VI/EN/ES) & Mobile UX Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #E2E8F0;
+      --bg-app: #F4F7FA;
+      --bg-card: #FFFFFF;
+      --bg-input: #F8FAFC;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-input: #CBD5E1;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #ECFDF5;
+      --accent-blue: #0284C7;
+      --accent-blue-light: #E0F2FE;
+      --warning: #D97706;
+      --warning-light: #FEF3C7;
+      --danger: #DC2626;
+      --danger-light: #FEE2E2;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #CBD5E1 0%, #E2E8F0 50%, #DBEAFE 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 12px 32px;
+    }
+
+    /* Top Preview Controls Outside Phone Frame (For Reviewer Convenience) */
+    .reviewer-toolbar {
+      width: 100%;
+      max-width: 460px;
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    }
+
+    .reviewer-toolbar-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reviewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: #1E293B;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .pill-btn.active-blue {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    /* Mobile App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-app);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18), 0 0 0 6px #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 780px;
+      position: relative;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 0;
+        background: var(--bg-app);
+      }
+      .reviewer-toolbar {
+        border-radius: 0;
+        margin-bottom: 0;
+        max-width: 100%;
+      }
+      .app-shell {
+        max-width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        min-height: calc(100vh - 48px);
+      }
+    }
+
+    /* App Header Bar */
+    .app-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-box h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+    }
+
+    .brand-box p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .unit-badge-btn {
+      background: #F0F9FF;
+      color: var(--accent-blue);
+      border: 1px solid #BAE6FD;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .unit-badge-btn:hover {
+      background: #E0F2FE;
+    }
+
+    /* Main Scrollable Content */
+    .app-body {
+      flex: 1;
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      display: none;
+      background: var(--primary-light);
+      border: 1px solid #34D399;
+      color: #065F46;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Profit Card */
+    .hero-card {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.22);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #D1FAE5;
+    }
+
+    .hero-shift-count {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ECFDF5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .hero-amount {
+      font-size: 33px;
+      font-weight: 800;
+      margin: 6px 0 14px;
+      letter-spacing: -0.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 8px 9px;
+    }
+
+    .kpi-pill span {
+      display: block;
+      font-size: 10.5px;
+      color: #D1FAE5;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-pill strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .hero-btn-primary {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+
+    .hero-btn-secondary {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-btn-primary:active, .hero-btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* Standard White Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .text-btn {
+      background: #F1F5F9;
+      border: none;
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .text-btn:hover {
+      background: #E2E8F0;
+    }
+
+    /* Live Preview Bar */
+    .live-preview-bar {
+      background: var(--primary-light);
+      border: 1px solid #A7F3D0;
+      color: var(--primary-dark);
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Input Fields with Suffix/Clear */
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-input);
+      border-radius: 11px;
+      padding: 0 10px;
+      height: 44px;
+      transition: all 0.15s ease;
+    }
+
+    .input-box:focus-within {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .input-box.lg {
+      height: 48px;
+    }
+
+    .input-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-box.lg input {
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .input-box.expense input {
+      color: var(--warning);
+    }
+
+    .unit-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 6px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .clear-btn {
+      border: none;
+      background: #E2E8F0;
+      color: var(--text-sub);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .clear-btn:hover {
+      background: #CBD5E1;
+    }
+
+    /* Quick Chips */
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      flex: 1;
+      min-width: 56px;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.12s;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #6EE7B7;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      height: 48px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+      transition: background 0.15s, transform 0.1s;
+      margin-top: 4px;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    /* Shift History Item */
+    .shift-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shift-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shift-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .shift-top-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shift-net {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shift-hourly-pill {
+      background: #E0F2FE;
+      color: var(--accent-blue);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shift-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shift-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .shift-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      border: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-btn.edit {
+      background: var(--accent-blue-light);
+      color: var(--accent-blue);
+    }
+
+    .action-btn.del {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Maintenance Tab */
+    .odo-banner {
+      background: linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 100%);
+      border: 1.5px solid #BAE6FD;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .odo-reading {
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 4px 0 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .odo-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-blue {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .maint-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .maint-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .maint-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #F1F5F9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .maint-detail {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .maint-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-reset-odo {
+      flex: 1;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #A7F3D0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-toggle-cycle {
+      background: #F1F5F9;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cycle-drawer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .cycle-drawer.open {
+      display: block;
+    }
+
+    /* Reports Stacked Bar */
+    .stacked-bar {
+      width: 100%;
+      height: 14px;
+      background: #F1F5F9;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 12px 0 8px;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 13px;
+    }
+
+    /* Settings Option Buttons */
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .option-card-btn {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-card-btn strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .option-card-btn span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .option-card-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .option-card-btn.selected strong {
+      color: var(--primary-dark);
+    }
+
+    .option-card-btn.selected-blue {
+      background: #F0F9FF;
+      border-color: var(--accent-blue);
+    }
+
+    .option-card-btn.selected-blue strong {
+      color: var(--accent-blue);
+    }
+
+    /* Bottom Navigation Bar (4 Tabs) */
+    .bottom-nav {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-item .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .nav-item.active .nav-label {
+      font-weight: 700;
+    }
+
+    /* Sticky AdMob Safe Banner */
+    .admob-strip {
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+      padding: 7px 12px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* First-Launch Onboarding Overlay */
+    .onboarding-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .onboarding-modal {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 25px 50px rgba(15, 23, 42, 0.35);
+      text-align: center;
+    }
+
+    .onboarding-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .onboarding-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .onboarding-sub {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .onboarding-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .onboard-option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .onboard-option-item.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .onboard-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .onboard-flag {
+      font-size: 24px;
+    }
+
+    .onboard-lang-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .onboard-region-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .onboard-unit-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP REVIEWER BAR: Quick Language & Currency Switcher for Instant Inspection -->
+  <div class="reviewer-toolbar">
+    <div class="reviewer-toolbar-label">
+      <span>🌐 Live Inspector:</span>
+    </div>
+    <div class="reviewer-controls">
+      <div class="pill-group" role="group" aria-label="Language Selector">
+        <button id="topLangVi" class="pill-btn active" onclick="setLanguage('vi', true)">🇻🇳 VI (VNĐ)</button>
+        <button id="topLangEn" class="pill-btn" onclick="setLanguage('en', true)">🇺🇸 EN (USD)</button>
+        <button id="topLangEs" class="pill-btn" onclick="setLanguage('es', true)">🇪🇸 ES (EUR)</button>
+      </div>
+      <button class="pill-btn active-blue" onclick="reopenOnboarding()" title="Xem lại màn hình Mở App Lần Đầu">
+        🔄 Mở App Lần Đầu
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE APP SHELL -->
+  <div class="app-shell">
+
+    <!-- FIRST-LAUNCH ONBOARDING MODAL (HIỆN KHI MỚI TẢI APP VỀ LẦN ĐẦU) -->
+    <div id="onboardingOverlay" class="onboarding-overlay hidden">
+      <div class="onboarding-modal">
+        <div class="onboarding-badge">✨ RideProfit v4.1</div>
+        <h2 class="onboarding-title" id="uiOnboardTitle">Chào mừng đến với RideProfit</h2>
+        <p class="onboarding-sub" id="uiOnboardSub">
+          Chọn ngôn ngữ & đơn vị tiền tệ của bạn. Ứng dụng sẽ tự động ghi nhớ lựa chọn này cho mọi lần mở app tiếp theo:
+        </p>
+
+        <div class="onboarding-options">
+          <div id="onboardOptVi" class="onboard-option-item active" onclick="setLanguage('vi', true)">
+            <div class="onboard-left">
+              <span class="onboard-flag">🇻🇳</span>
+              <div>
+                <span class="onboard-lang-name">Tiếng Việt</span>
+                <span class="onboard-region-sub">Việt Nam • Định dạng 1.200.000 đ</span>
+              </div>
+            </div>
+            <span class="onboard-unit-pill">VNĐ • km</span>
+          </div>
+
+          <div id="onboardOptEn" class="onboard-option-item" onclick="setLanguage('en', true)">
+            <div class="onboard-left">
+              <span class="onboard-flag">🇺🇸</span>
+              <div>
+                <span class="onboard-lang-name">English</span>
+                <span class="onboard-region-sub">United States / Global • $240.00</span>
+              </div>
+            </div>
+            <span class="onboard-unit-pill">USD • mi</span>
+          </div>
+
+          <div id="onboardOptEs" class="onboard-option-item" onclick="setLanguage('es', true)">
+            <div class="onboard-left">
+              <span class="onboard-flag">🇪🇸</span>
+              <div>
+                <span class="onboard-lang-name">Español</span>
+                <span class="onboard-region-sub">España / Latinoamérica • €220.00</span>
+              </div>
+            </div>
+            <span class="onboard-unit-pill">EUR • km</span>
+          </div>
+        </div>
+
+        <button class="btn-submit" id="uiOnboardStartBtn" onclick="completeOnboarding()">
+          🚀 Bắt đầu sử dụng ngay
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. STICKY HEADER -->
+    <header class="app-header">
+      <div class="brand-box">
+        <h1 id="uiAppTitle">Sổ Thu Chi Tài Xế</h1>
+        <p id="uiAppSubtitle">Quản lý thu nhập ca chạy & Nhắc lịch bảo dưỡng xe</p>
+      </div>
+      <div class="header-badges">
+        <button class="unit-badge-btn" onclick="switchTab(3)" title="Change Language, Currency & Units">
+          <span id="uiHeaderFlag">🇻🇳</span>
+          <span id="uiHeaderUnitBadge">VNĐ • km</span>
+          <span>⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. MAIN SCROLLABLE BODY -->
+    <main class="app-body">
+
+      <!-- Toast Notification -->
+      <div id="toastBox" class="toast-banner">
+        <span id="toastText"></span>
+      </div>
+
+      <!-- ================= TAB 0: CA CHẠY / SHIFTS / TURNOS ================= -->
+      <section id="tab0" style="display:flex; flex-direction:column; gap:14px;">
+
+        <!-- HERO PROFIT CARD -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-label" id="uiTodayNetProfitLabel">Lãi ròng thực lĩnh ca gần nhất</span>
+            <span class="hero-shift-count" id="uiHeroShiftBadge">15 cuốc • 10h</span>
+          </div>
+          <div class="hero-amount" id="uiHeroNetAmount">750.000 đ</div>
+
+          <div class="hero-kpis">
+            <div class="kpi-pill">
+              <span id="uiKpiHourlyLabel">Thu nhập / giờ</span>
+              <strong id="uiKpiHourlyVal">75.000 đ/h</strong>
+            </div>
+            <div class="kpi-pill">
+              <span id="uiKpiPerDistLabel">Lãi / quãng đường</span>
+              <strong id="uiKpiPerDistVal">5.000 đ/km</strong>
+            </div>
+            <div class="kpi-pill">
+              <span id="uiKpiMarginLabel">Biên lợi nhuận</span>
+              <strong id="uiKpiMarginVal">62.5%</strong>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="hero-btn-primary" onclick="focusGrossInput()">
+              <span>➕</span>
+              <span id="uiHeroLogBtn">Nhập ca chạy</span>
+            </button>
+            <button class="hero-btn-secondary" onclick="shareLatestShift()">
+              <span>📤</span>
+              <span id="uiShareCardBtn">Chia sẻ thẻ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SHIFT ENTRY CARD (CLEAN, COMFORTABLE, AUTO-FORMATTED) -->
+        <div class="card" id="shiftFormCard">
+          <div class="card-header">
+            <div class="card-title">
+              <span>⚡</span>
+              <span id="uiFormTitle">Ghi nhận ca chạy mới</span>
+            </div>
+            <button class="text-btn" id="uiResetFormBtn" onclick="resetShiftForm()">Làm mới ô nhập</button>
+          </div>
+
+          <!-- Live Instant Profit Preview -->
+          <div class="live-preview-bar">
+            <span id="uiLivePreviewLabel">💡 Thực lĩnh dự kiến:</span>
+            <strong id="uiLivePreviewValue">750.000 đ (75.000 đ/h)</strong>
+          </div>
+
+          <!-- Gross Revenue Input -->
+          <div class="field-group">
+            <div class="field-label">
+              <span id="uiGrossRevenueLabel">Tổng thu cuốc xe</span>
+              <span id="uiGrossHint" style="color:var(--primary); font-weight:700;">Tự động phân cách hàng nghìn</span>
+            </div>
+            <div class="input-box lg">
+              <input id="inpGross" type="text" inputmode="decimal" value="1.200.000" oninput="onMoneyInput(this); updateLivePreview();" />
+              <span class="unit-tag" id="unitCurr1">đ</span>
+              <button class="clear-btn" onclick="clearInput('inpGross')" title="Clear">✕</button>
+            </div>
+            <div class="chip-row" id="grossPresetsRow">
+              <button type="button" class="chip" onclick="applyPresetGross(0)" id="presetBtn0">500k</button>
+              <button type="button" class="chip" onclick="applyPresetGross(1)" id="presetBtn1">800k</button>
+              <button type="button" class="chip active" onclick="applyPresetGross(2)" id="presetBtn2">1.2 Tr</button>
+              <button type="button" class="chip" onclick="applyPresetGross(3)" id="presetBtn3">1.5 Tr</button>
+            </div>
+          </div>
+
+          <!-- Platform Commission % -->
+          <div class="field-group">
+            <div class="field-label">
+              <span id="uiCommissionLabel">Chiết khấu ứng dụng (%)</span>
+              <span id="uiCommDeductedPreview" style="color:var(--warning);">-240.000 đ</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 95px 1fr; gap:8px; align-items:center;">
+              <div class="input-box">
+                <input id="inpComm" type="number" step="0.5" min="0" max="80" value="20" oninput="updateLivePreview()" />
+                <span class="unit-tag">%</span>
+              </div>
+              <div class="chip-row" style="margin-top:0;">
+                <button type="button" class="chip" onclick="setComm(0)">0%</button>
+                <button type="button" class="chip" onclick="setComm(15)">15%</button>
+                <button type="button" class="chip active" onclick="setComm(20)">20%</button>
+                <button type="button" class="chip" onclick="setComm(25)">25%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fuel & Meals Row -->
+          <div class="grid-2">
+            <div class="field-group">
+              <div class="field-label"><span id="uiFuelLabel">Tiền xăng / Sạc điện</span></div>
+              <div class="input-box expense">
+                <input id="inpFuel" type="text" inputmode="decimal" value="160.000" oninput="onMoneyInput(this); updateLivePreview();" />
+                <span class="unit-tag" id="unitCurr2">đ</span>
+                <button class="clear-btn" onclick="clearInput('inpFuel')">✕</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span id="uiMealLabel">Ăn uống / Cầu đường</span></div>
+              <div class="input-box expense">
+                <input id="inpMeal" type="text" inputmode="decimal" value="50.000" oninput="onMoneyInput(this); updateLivePreview();" />
+                <span class="unit-tag" id="unitCurr3">đ</span>
+                <button class="clear-btn" onclick="clearInput('inpMeal')">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours & Distance Row -->
+          <div class="grid-2">
+            <div class="field-group">
+              <div class="field-label"><span id="uiHoursLabel">Số giờ chạy</span></div>
+              <div class="input-box">
+                <input id="inpHours" type="number" step="0.5" min="0.5" value="10" oninput="updateLivePreview()" />
+                <span class="unit-tag">h</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span id="uiDistanceLabel">Quãng đường đã đi</span></div>
+              <div class="input-box">
+                <input id="inpDist" type="number" step="1" min="1" value="150" oninput="updateLivePreview()" />
+                <span class="unit-tag" id="unitDist1">km</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-submit" id="uiSaveShiftBtn" onclick="saveOrUpdateShift()">
+            💾 Lưu ca chạy & Cộng ODO
+          </button>
+        </div>
+
+        <!-- RECENT SHIFT HISTORY LIST -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📋</span>
+              <span id="uiRecentShiftsTitle">Lịch sử ca chạy gần đây</span>
+            </div>
+            <span id="uiShiftsCountPill" style="font-size:11.5px; color:var(--text-muted); font-weight:600;">2</span>
+          </div>
+          <div id="shiftsHistoryContainer" class="shift-list"></div>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB 1: BẢO DƯỠNG ODO / ODO CARE / MANTENIMIENTO ================= -->
+      <section id="tab1" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+
+        <!-- DIRECT ODOMETER CARD -->
+        <div class="odo-banner">
+          <div style="font-size:12px; font-weight:700; color:var(--accent-blue);" id="uiOdoCurrentLabel">
+            Số công-tơ-mét (ODO) hiện tại trên xe
+          </div>
+          <div class="odo-reading" id="uiCurrentOdoBig">24.650 km</div>
+          <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:8px;" id="uiOdoInputHint">
+            Nhập trực tiếp số ODO đang hiển thị trên đồng hồ xe:
+          </div>
+          <div class="odo-input-row">
+            <div class="input-box" style="flex:1; background:#FFFFFF;">
+              <input id="inpDirectOdo" type="text" inputmode="numeric" value="24.650" oninput="onMoneyInput(this)" />
+              <span class="unit-tag" id="unitDist2">km</span>
+            </div>
+            <button class="btn-blue" id="uiUpdateOdoBtn" onclick="applyDirectOdo()">Cập nhật ODO</button>
+          </div>
+          <div class="chip-row" style="margin-top:8px;">
+            <button type="button" class="chip" style="background:#FFFFFF;" onclick="quickAddOdo(50)">+50</button>
+            <button type="button" class="chip" style="background:#FFFFFF;" onclick="quickAddOdo(100)">+100</button>
+            <button type="button" class="chip" style="background:#FFFFFF;" onclick="quickAddOdo(250)">+250</button>
+          </div>
+        </div>
+
+        <!-- MAINTENANCE ITEMS CONTAINER (CLEAN + COLLAPSIBLE CYCLE EDITOR) -->
+        <div id="maintContainer"></div>
+
+        <!-- ADD CUSTOM MAINTENANCE ITEM -->
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">
+            <span>➕</span>
+            <span id="uiAddCustomMaintTitle">Thêm hạng mục nhắc bảo dưỡng riêng</span>
+          </div>
+          <div style="display:grid; grid-template-columns: 1.6fr 1fr; gap:8px; margin-bottom:10px;">
+            <div class="input-box">
+              <input id="inpNewMaintName" type="text" placeholder="Tên hạng mục (VD: Thay lốp)" style="font-size:13px; font-weight:600;" />
+            </div>
+            <div class="input-box">
+              <input id="inpNewMaintInterval" type="text" inputmode="numeric" value="5.000" oninput="onMoneyInput(this)" style="font-size:13px;" />
+              <span class="unit-tag" id="unitDist3">km</span>
+            </div>
+          </div>
+          <button class="btn-submit" style="background:#0F172A; height:42px; font-size:13px;" id="uiAddCustomMaintBtn" onclick="addCustomMaint()">
+            Thêm vào danh sách theo dõi
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB 2: BÁO CÁO / REPORTS / INFORMES ================= -->
+      <section id="tab2" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+
+        <div class="card">
+          <div class="card-title" id="uiReport30DaysTitle">Báo cáo hiệu suất 30 Ca Chạy</div>
+          <div style="font-size:31px; font-weight:800; color:var(--primary); margin-top:6px; font-variant-numeric:tabular-nums;" id="uiReportTotalNet">
+            1.520.000 đ
+          </div>
+
+          <!-- 3-Color Stacked Bar -->
+          <div class="stacked-bar">
+            <div id="barNet" style="width:65%; background:var(--primary);"></div>
+            <div id="barComm" style="width:20%; background:var(--warning);"></div>
+            <div id="barFuel" style="width:15%; background:var(--danger);"></div>
+          </div>
+          <div class="legend-row">
+            <span>🟢 <span id="uiLegendNet">Thực lĩnh bỏ túi</span> (<strong id="pctNet">65%</strong>)</span>
+            <span>🟠 <span id="uiLegendComm">Chiết khấu App</span> (<strong id="pctComm">20%</strong>)</span>
+            <span>🔴 <span id="uiLegendFuel">Xăng & Chi phí</span> (<strong id="pctFuel">15%</strong>)</span>
+          </div>
+
+          <div class="stat-line">
+            <span style="color:var(--text-sub);" id="uiAvgHourlyNetLabel">Trung bình thực lĩnh / giờ:</span>
+            <strong style="color:var(--accent-blue);" id="uiReportAvgHourly">78.000 đ/h</strong>
+          </div>
+          <div class="stat-line">
+            <span style="color:var(--text-sub);" id="uiTotalCommPaidLabel">Tổng chiết khấu ứng dụng đã trừ:</span>
+            <strong style="color:var(--warning);" id="uiReportTotalComm">-460.000 đ</strong>
+          </div>
+          <div class="stat-line">
+            <span style="color:var(--text-sub);" id="uiTotalFuelPaidLabel">Tổng chi phí xăng / sạc điện:</span>
+            <strong style="color:var(--warning);" id="uiReportTotalFuel">-310.000 đ</strong>
+          </div>
+          <div class="stat-line" style="border-bottom:none;">
+            <span style="color:var(--text-sub);" id="uiTotalMealPaidLabel">Tổng chi phí ăn uống / cầu đường:</span>
+            <strong style="color:var(--text-sub);" id="uiReportTotalMeal">-100.000 đ</strong>
+          </div>
+
+          <button class="btn-submit" style="background:var(--accent-blue); margin-top:12px;" id="uiExportCsvBtn" onclick="exportCsvReport()">
+            🎬 Xem 1 video ngắn để Xuất báo cáo Excel/CSV
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB 3: CÀI ĐẶT & PRO / SETTINGS / AJUSTES ================= -->
+      <section id="tab3" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+
+        <!-- 1. LANGUAGE SELECTOR (3 LANGUAGES: VI / EN / ES - AUTO MATCHES CURRENCY) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🌐</span>
+              <span id="uiSettingsLangTitle">Ngôn ngữ hiển thị (Language)</span>
+            </div>
+            <button class="text-btn" id="uiReopenOnboardBtn" onclick="reopenOnboarding()">🔄 Màn hình mở đầu</button>
+          </div>
+          <div class="option-grid-3">
+            <div id="cardLangVi" class="option-card-btn selected" onclick="setLanguage('vi', true)">
+              <strong>🇻🇳 Tiếng Việt</strong>
+              <span>VNĐ (đ) • km</span>
+            </div>
+            <div id="cardLangEn" class="option-card-btn" onclick="setLanguage('en', true)">
+              <strong>🇺🇸 English</strong>
+              <span>USD ($) • mi</span>
+            </div>
+            <div id="cardLangEs" class="option-card-btn" onclick="setLanguage('es', true)">
+              <strong>🇪🇸 Español</strong>
+              <span>EUR (€) • km</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. CURRENCY & DISTANCE UNITS (INDEPENDENT FROM LANGUAGE) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>💱</span>
+              <span id="uiSettingsUnitTitle">Đơn vị Tiền tệ & Quãng đường</span>
+            </div>
+          </div>
+
+          <div class="option-grid-3" style="margin-bottom:10px;">
+            <div id="cardCurrVND" class="option-card-btn selected-blue" onclick="setCurrency('VND')">
+              <strong>VNĐ (đ)</strong>
+              <span>1.200.000 đ</span>
+            </div>
+            <div id="cardCurrUSD" class="option-card-btn" onclick="setCurrency('USD')">
+              <strong>USD ($)</strong>
+              <span>$240.00</span>
+            </div>
+            <div id="cardCurrEUR" class="option-card-btn" onclick="setCurrency('EUR')">
+              <strong>EUR (€)</strong>
+              <span>€220.00</span>
+            </div>
+          </div>
+
+          <div class="option-grid-2">
+            <div id="cardUnitKm" class="option-card-btn selected-blue" onclick="setDistanceUnit('km')">
+              <strong>Kilometers (km)</strong>
+              <span>ODO: 24.650 km</span>
+            </div>
+            <div id="cardUnitMi" class="option-card-btn" onclick="setDistanceUnit('mi')">
+              <strong>Miles (mi)</strong>
+              <span>ODO: 15,310 mi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PRO LIFETIME UNLOCK CARD -->
+        <div class="card" style="background:#FFFBEB; border:1.5px solid #F59E0B;">
+          <div class="card-title" style="color:#92400E;" id="uiBuyProTitle">
+            💎 Nâng cấp RideProfit Pro (Không quảng cáo)
+          </div>
+          <p style="font-size:12.5px; color:#B45309; margin:6px 0 12px;" id="uiBuyProPrice">
+            Chỉ 29.000 đ ($1.99) • Mua 1 lần dùng trọn đời
+          </p>
+          <button class="btn-submit" style="background:#F59E0B; height:44px;" id="uiBuyProActionBtn" onclick="unlockPro()">
+            Mở khóa bản Pro ngay
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- 3. 4-TAB BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav" aria-label="Primary Bottom Navigation">
+      <button id="navBtn0" class="nav-item active" onclick="switchTab(0)">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label" id="uiNavShift">Ca chạy</span>
+      </button>
+      <button id="navBtn1" class="nav-item" onclick="switchTab(1)">
+        <span class="nav-icon">🔧</span>
+        <span class="nav-label" id="uiNavMaint">Bảo dưỡng</span>
+      </button>
+      <button id="navBtn2" class="nav-item" onclick="switchTab(2)">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label" id="uiNavReport">Báo cáo</span>
+      </button>
+      <button id="navBtn3" class="nav-item" onclick="switchTab(3)">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label" id="uiNavSettings">Cài đặt</span>
+      </button>
+    </nav>
+
+    <!-- 4. STICKY ADMOB SAFE TEST BANNER -->
+    <div id="adMobBanner" class="admob-strip">
+      🛡️ <span id="uiAdSafeModeBanner">Chế độ Quảng cáo Test (An toàn 100% cho kỳ 12 Testers)</span> • ca-app-pub-3940256099942544/6300978111
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 3-LANGUAGE DICTIONARY (VI / EN / ES) - ZERO HARDCODED STRINGS
+    // =========================================================================
+    const I18N = {
+      vi: {
+        flag: "🇻🇳",
+        AppTitle: "Sổ Thu Chi Tài Xế",
+        AppSubtitle: "Quản lý thu nhập ca chạy & Nhắc lịch bảo dưỡng xe",
+        NavShift: "Ca chạy",
+        NavMaint: "Bảo dưỡng",
+        NavReport: "Báo cáo",
+        NavSettings: "Cài đặt",
+        TodayNetProfit: "Lãi ròng thực lĩnh ca gần nhất",
+        HourlyRate: "Thu nhập / giờ",
+        PerKmRate: "Lãi / quãng đường",
+        ProfitMargin: "Biên lợi nhuận",
+        HeroLogBtn: "Nhập ca chạy",
+        ShareCardBtn: "Chia sẻ thẻ",
+        QuickAddTitle: "Ghi nhận ca chạy mới",
+        EditingShiftTitle: "Đang chỉnh sửa ca chạy",
+        ResetFormBtn: "Làm mới ô nhập",
+        LivePreviewPrefix: "💡 Thực lĩnh dự kiến:",
+        GrossRevenueLabel: "Tổng thu cuốc xe",
+        GrossHint: "Tự động phân cách hàng nghìn",
+        CommissionPercentLabel: "Chiết khấu ứng dụng (%)",
+        FuelCostLabel: "Tiền xăng / Sạc điện",
+        MealCostLabel: "Ăn uống / Cầu đường",
+        HoursWorkedLabel: "Số giờ chạy",
+        DistanceLabel: "Quãng đường đã đi",
+        SaveShiftBtn: "💾 Lưu ca chạy & Cộng ODO",
+        UpdateShiftBtn: "💾 Cập nhật ca chạy này",
+        RecentShiftsTitle: "Lịch sử ca chạy gần đây",
+        TripsWord: "cuốc",
+        GrossShort: "Thu",
+        FuelShort: "Xăng",
+        FeeShort: "CK",
+        EditBtn: "Sửa",
+        DeleteBtn: "Xóa",
+        OdoCurrentLabel: "Số công-tơ-mét (ODO) hiện tại trên xe",
+        OdoInputHint: "Nhập trực tiếp số ODO đang hiển thị trên đồng hồ xe:",
+        UpdateOdoBtn: "Cập nhật ODO",
+        LastServiceOdoLabel: "ODO lần thay trước",
+        ServiceIntervalLabel: "Chu kỳ thay",
+        AdjustCycleBtn: "⚙️ Tùy chỉnh mốc",
+        ResetServiceBtn: "✅ Vừa thay mới • Đặt về ODO hiện tại",
+        AddCustomMaintTitle: "Thêm hạng mục nhắc bảo dưỡng riêng",
+        AddCustomMaintPlaceholder: "Tên hạng mục (VD: Thay lốp, Bảo hiểm)",
+        AddCustomMaintBtn: "Thêm vào danh sách theo dõi",
+        StatusGood: "An toàn",
+        StatusDueSoon: "Sắp đến hạn",
+        StatusOverdue: "Quá hạn thay!",
+        DrivenLabel: "Đã đi",
+        NextDueLabel: "Thay tiếp ở",
+        Report30DaysTitle: "Báo cáo hiệu suất 30 Ca Chạy",
+        BreakdownNetLabel: "Thực lĩnh bỏ túi",
+        BreakdownCommLabel: "Chiết khấu App",
+        BreakdownFuelLabel: "Xăng & Chi phí",
+        AvgHourlyNetLabel: "Trung bình thực lĩnh / giờ:",
+        TotalCommissionPaidLabel: "Tổng chiết khấu ứng dụng đã trừ:",
+        TotalFuelPaidLabel: "Tổng chi phí xăng / sạc điện:",
+        TotalMealPaidLabel: "Tổng chi phí ăn uống / cầu đường:",
+        ExportCsvBtn: "🎬 Xem 1 video ngắn để Xuất báo cáo Excel/CSV",
+        SettingsLanguageTitle: "Ngôn ngữ hiển thị (Language)",
+        SettingsUnitTitle: "Đơn vị Tiền tệ & Quãng đường",
+        BuyProTitle: "💎 Nâng cấp RideProfit Pro (Không quảng cáo)",
+        BuyProPrice: "Chỉ 29.000 đ ($1.99) • Mua 1 lần dùng trọn đời",
+        BuyProActionBtn: "Mở khóa bản Pro ngay",
+        AdSafeModeBanner: "Chế độ Quảng cáo Test (An toàn 100% cho kỳ 12 Testers)",
+        ToastSaved: "✅ Đã lưu ca chạy & cộng số ODO thành công!",
+        ToastUpdated: "✅ Đã cập nhật ca chạy thành công!",
+        ToastEditing: "✏️ Đã nạp ca chạy lên form để chỉnh sửa.",
+        ToastDeleted: "🗑️ Đã xóa bản ghi ca chạy.",
+        ToastOdoUpdated: "✅ Đã cập nhật đồng hồ ODO: ",
+        ToastMaintReset: "✅ Đã đặt lại mốc bảo dưỡng về ODO hiện tại!",
+        ToastMaintAdded: "✅ Đã thêm hạng mục bảo dưỡng mới!",
+        ToastCsvExported: "🎬 Đã xuất file báo cáo CSV thành công!",
+        ToastProUnlocked: "💎 Chúc mừng! Đã kích hoạt RideProfit Pro (Tắt 100% quảng cáo).",
+        ToastShareCopied: "📤 Đã tạo & sao chép Thẻ Tổng Kết Ca Chạy!",
+        OnboardingTitle: "Chào mừng đến với RideProfit",
+        OnboardingSubtitle: "Chọn ngôn ngữ & đơn vị tiền tệ của bạn. Ứng dụng sẽ tự động ghi nhớ lựa chọn này cho mọi lần mở app tiếp theo:",
+        OnboardingStartBtn: "🚀 Bắt đầu sử dụng ngay",
+        ReopenOnboardBtn: "🔄 Chọn lại như mới tải"
+      },
+      en: {
+        flag: "🇺🇸",
+        AppTitle: "RideProfit Driver Log",
+        AppSubtitle: "Shift Profit Calculator & Vehicle ODO Care",
+        NavShift: "Shifts",
+        NavMaint: "ODO Care",
+        NavReport: "Reports",
+        NavSettings: "Settings",
+        TodayNetProfit: "Latest Shift Take-Home Profit",
+        HourlyRate: "Net / Hour",
+        PerKmRate: "Net / Distance",
+        ProfitMargin: "Profit Margin",
+        HeroLogBtn: "Log Shift",
+        ShareCardBtn: "Share Card",
+        QuickAddTitle: "Log New Shift",
+        EditingShiftTitle: "Editing Selected Shift",
+        ResetFormBtn: "Reset Form",
+        LivePreviewPrefix: "💡 Estimated Take-Home:",
+        GrossRevenueLabel: "Gross Trip Earnings",
+        GrossHint: "Auto-formatted number input",
+        CommissionPercentLabel: "Platform Commission (%)",
+        FuelCostLabel: "Gas / EV Charging Cost",
+        MealCostLabel: "Meals / Tolls / Other",
+        HoursWorkedLabel: "Hours Driven",
+        DistanceLabel: "Distance Driven",
+        SaveShiftBtn: "💾 Save Shift & Update ODO",
+        UpdateShiftBtn: "💾 Update Selected Shift",
+        RecentShiftsTitle: "Recent Shift History",
+        TripsWord: "trips",
+        GrossShort: "Gross",
+        FuelShort: "Gas",
+        FeeShort: "Fee",
+        EditBtn: "Edit",
+        DeleteBtn: "Delete",
+        OdoCurrentLabel: "Current Vehicle Odometer (ODO)",
+        OdoInputHint: "Enter the exact odometer reading shown on your dashboard:",
+        UpdateOdoBtn: "Update ODO",
+        LastServiceOdoLabel: "Last Service ODO",
+        ServiceIntervalLabel: "Service Interval",
+        AdjustCycleBtn: "⚙️ Edit Interval",
+        ResetServiceBtn: "✅ Mark Serviced • Reset to Current ODO",
+        AddCustomMaintTitle: "Add Custom Maintenance Reminder",
+        AddCustomMaintPlaceholder: "Item name (e.g. Tire Rotation, Insurance)",
+        AddCustomMaintBtn: "Add to Maintenance Tracker",
+        StatusGood: "Good",
+        StatusDueSoon: "Due Soon",
+        StatusOverdue: "Overdue!",
+        DrivenLabel: "Driven",
+        NextDueLabel: "Next due at",
+        Report30DaysTitle: "Last 30 Shifts Performance",
+        BreakdownNetLabel: "Take-Home Pay",
+        BreakdownCommLabel: "Platform Fee",
+        BreakdownFuelLabel: "Gas & Expenses",
+        AvgHourlyNetLabel: "Average Net Take-Home / Hour:",
+        TotalCommissionPaidLabel: "Total Platform Fees Deducted:",
+        TotalFuelPaidLabel: "Total Gas / EV Charging Cost:",
+        TotalMealPaidLabel: "Total Meals & Tolls Cost:",
+        ExportCsvBtn: "🎬 Watch 1 Short Ad to Export CSV Tax Report",
+        SettingsLanguageTitle: "App Display Language",
+        SettingsUnitTitle: "Currency & Distance Units",
+        BuyProTitle: "💎 Unlock RideProfit Pro (Ad-Free Forever)",
+        BuyProPrice: "Only $1.99 • One-time Lifetime Unlock",
+        BuyProActionBtn: "Unlock Pro Lifetime Now",
+        AdSafeModeBanner: "Google Test Ad Mode (100% Safe for 12-Tester Track)",
+        ToastSaved: "✅ Shift saved & ODO updated!",
+        ToastUpdated: "✅ Shift updated successfully!",
+        ToastEditing: "✏️ Shift loaded into form for editing.",
+        ToastDeleted: "🗑️ Shift entry removed.",
+        ToastOdoUpdated: "✅ Odometer updated to: ",
+        ToastMaintReset: "✅ Service interval reset to current ODO!",
+        ToastMaintAdded: "✅ Added custom maintenance item!",
+        ToastCsvExported: "🎬 CSV Tax Report generated & downloaded!",
+        ToastProUnlocked: "💎 RideProfit Pro Unlocked! All ads permanently removed.",
+        ToastShareCopied: "📤 Shift Summary Card generated!",
+        OnboardingTitle: "Welcome to RideProfit",
+        OnboardingSubtitle: "Choose your preferred language & currency. We will remember your selection automatically every time you open the app:",
+        OnboardingStartBtn: "🚀 Get Started Now",
+        ReopenOnboardBtn: "🔄 First-Launch Setup"
+      },
+      es: {
+        flag: "🇪🇸",
+        AppTitle: "RideProfit: Conductor",
+        AppSubtitle: "Ganancia Neta por Turno y Mantenimiento ODO",
+        NavShift: "Turnos",
+        NavMaint: "Cuidado ODO",
+        NavReport: "Informes",
+        NavSettings: "Ajustes",
+        TodayNetProfit: "Ganancia Neta del Último Turno",
+        HourlyRate: "Neto / Hora",
+        PerKmRate: "Neto / Distancia",
+        ProfitMargin: "Margen Neto",
+        HeroLogBtn: "Nuevo Turno",
+        ShareCardBtn: "Compartir",
+        QuickAddTitle: "Registrar Nuevo Turno",
+        EditingShiftTitle: "Editando Turno Seleccionado",
+        ResetFormBtn: "Limpiar",
+        LivePreviewPrefix: "💡 Ganancia Estimada:",
+        GrossRevenueLabel: "Ingresos Brutos del Turno",
+        GrossHint: "Formato numérico automático",
+        CommissionPercentLabel: "Comisión de App (%)",
+        FuelCostLabel: "Gasolina / Carga Eléctrica",
+        MealCostLabel: "Comida / Peajes / Otros",
+        HoursWorkedLabel: "Horas Trabajadas",
+        DistanceLabel: "Distancia Recorrida",
+        SaveShiftBtn: "💾 Guardar Turno y Sumar ODO",
+        UpdateShiftBtn: "💾 Actualizar Turno",
+        RecentShiftsTitle: "Historial de Turnos Recientes",
+        TripsWord: "viajes",
+        GrossShort: "Bruto",
+        FuelShort: "Gas",
+        FeeShort: "Com.",
+        EditBtn: "Editar",
+        DeleteBtn: "Borrar",
+        OdoCurrentLabel: "Odómetro Actual del Vehículo (ODO)",
+        OdoInputHint: "Ingrese la lectura actual del odómetro de su vehículo:",
+        UpdateOdoBtn: "Guardar ODO",
+        LastServiceOdoLabel: "ODO Último Servicio",
+        ServiceIntervalLabel: "Intervalo de Cambio",
+        AdjustCycleBtn: "⚙️ Ajustar Ciclo",
+        ResetServiceBtn: "✅ Servicio Realizado • Reiniciar ODO",
+        AddCustomMaintTitle: "Añadir Recordatorio de Mantenimiento",
+        AddCustomMaintPlaceholder: "Nombre (ej. Neumáticos, Seguro)",
+        AddCustomMaintBtn: "Añadir al Seguimiento",
+        StatusGood: "Óptimo",
+        StatusDueSoon: "Próximo",
+        StatusOverdue: "¡Vencido!",
+        DrivenLabel: "Recorrido",
+        NextDueLabel: "Próximo cambio",
+        Report30DaysTitle: "Rendimiento de Últimos 30 Turnos",
+        BreakdownNetLabel: "Ganancia Neta",
+        BreakdownCommLabel: "Comisión App",
+        BreakdownFuelLabel: "Combustible y Gastos",
+        AvgHourlyNetLabel: "Promedio Neto / Hora:",
+        TotalCommissionPaidLabel: "Total Comisiones Descontadas:",
+        TotalFuelPaidLabel: "Total Gasolina / Carga:",
+        TotalMealPaidLabel: "Total Comidas y Peajes:",
+        ExportCsvBtn: "🎬 Ver 1 Anuncio Corto para Exportar CSV",
+        SettingsLanguageTitle: "Idioma de la Aplicación",
+        SettingsUnitTitle: "Moneda y Unidad de Distancia",
+        BuyProTitle: "💎 Desbloquear RideProfit Pro (Sin Anuncios)",
+        BuyProPrice: "Solo $1.99 • Pago Único de por Vida",
+        BuyProActionBtn: "Desbloquear Versión Pro Ahora",
+        AdSafeModeBanner: "Modo de Prueba Google AdMob (Seguro para 12 Testers)",
+        ToastSaved: "✅ ¡Turno guardado y ODO actualizado!",
+        ToastUpdated: "✅ ¡Turno actualizado correctamente!",
+        ToastEditing: "✏️ Turno cargado para editar.",
+        ToastDeleted: "🗑️ Turno eliminado.",
+        ToastOdoUpdated: "✅ Odómetro actualizado a: ",
+        ToastMaintReset: "✅ ¡Servicio reiniciado al ODO actual!",
+        ToastMaintAdded: "✅ ¡Recordatorio añadido!",
+        ToastCsvExported: "🎬 ¡Informe CSV generado con éxito!",
+        ToastProUnlocked: "💎 ¡RideProfit Pro Desbloqueado! Sin anuncios.",
+        ToastShareCopied: "📤 ¡Tarjeta de resumen generada!",
+        OnboardingTitle: "Bienvenido a RideProfit",
+        OnboardingSubtitle: "Seleccione su idioma y moneda preferidos. La aplicación recordará su elección automáticamente cada vez que la abra:",
+        OnboardingStartBtn: "🚀 Comenzar Ahora",
+        ReopenOnboardBtn: "🔄 Selección Inicial"
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (REMEMBERS LAST OPTION ON APP LAUNCH)
+    // =========================================================================
+    const STORAGE_KEY = "rideprofit_user_prefs_v41";
+    let hasCompletedOnboarding = false;
+    let currentLang = "vi";       // "vi" | "en" | "es"
+    let currentCurrency = "VND";  // "VND" | "USD" | "EUR"
+    let currentUnit = "km";       // "km" | "mi"
+    let currentOdo = 24650;
+    let editingShiftId = null;
+    let openMaintDrawerCode = null;
+
+    function saveUserPreferences() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          hasCompletedOnboarding,
+          currentLang,
+          currentCurrency,
+          currentUnit,
+          currentOdo
+        }));
+      } catch (e) {}
+    }
+
+    function loadUserPreferences() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          hasCompletedOnboarding = !!parsed.hasCompletedOnboarding;
+          if (["vi", "en", "es"].includes(parsed.currentLang)) currentLang = parsed.currentLang;
+          if (["VND", "USD", "EUR"].includes(parsed.currentCurrency)) currentCurrency = parsed.currentCurrency;
+          if (["km", "mi"].includes(parsed.currentUnit)) currentUnit = parsed.currentUnit;
+          if (parsed.currentOdo > 0) currentOdo = parsed.currentOdo;
+        }
+      } catch (e) {}
+    }
+
+    function completeOnboarding() {
+      hasCompletedOnboarding = true;
+      saveUserPreferences();
+      document.getElementById("onboardingOverlay").classList.add("hidden");
+    }
+
+    function reopenOnboarding() {
+      document.getElementById("onboardingOverlay").classList.remove("hidden");
+    }
+
+    let shifts = [
+      { id: "s1", date: "03/11 18:30", gross: 1200000, commPct: 20, fuel: 160000, meal: 50000, hours: 10, dist: 150, trips: 15 },
+      { id: "s2", date: "02/11 21:15", gross: 1100000, commPct: 20, fuel: 150000, meal: 50000, hours: 9.5, dist: 138, trips: 14 }
+    ];
+
+    let maintItems = [
+      { code: "OIL", icon: "🛢️", nameVi: "Thay nhớt động cơ", nameEn: "Engine Oil Change", nameEs: "Cambio de Aceite de Motor", lastOdo: 22950, interval: 2000 },
+      { code: "GEAR", icon: "⚙️", nameVi: "Nhớt hộp số / Lọc dầu", nameEn: "Transmission Fluid / Filter", nameEs: "Aceite de Transmisión / Filtro", lastOdo: 20000, interval: 5000 },
+      { code: "BRAKE", icon: "🛞", nameVi: "Kiểm tra Má phanh & Lốp", nameEn: "Brake Pads & Tire Rotation", nameEs: "Pastillas de Freno y Neumáticos", lastOdo: 14500, interval: 10000 },
+      { code: "COOL", icon: "❄️", nameVi: "Nước làm mát & Lọc gió", nameEn: "Coolant & Air Filter Check", nameEs: "Refrigerante y Filtro de Aire", lastOdo: 16000, interval: 12000 }
+    ];
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.vi[key] || key;
+    }
+
+    function getCurrencySymbol() {
+      if (currentCurrency === "USD") return "$";
+      if (currentCurrency === "EUR") return "€";
+      return "đ";
+    }
+
+    function isVnd() {
+      return currentCurrency === "VND";
+    }
+
+    // Format number with thousand separators (1.200.000 for VND, 1,200 for USD/EUR)
+    function formatNumber(num) {
+      const n = Math.round(Number(num) || 0);
+      if (isVnd()) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+      return n.toLocaleString("en-US");
+    }
+
+    function formatCurrency(amount) {
+      const val = Number(amount) || 0;
+      if (isVnd()) {
+        return formatNumber(val) + " đ";
+      }
+      const sym = getCurrencySymbol();
+      return sym + val.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function parseFormattedNumber(str) {
+      if (!str) return 0;
+      const cleaned = String(str).replace(/[^\d]/g, "");
+      return cleaned ? parseInt(cleaned, 10) : 0;
+    }
+
+    function onMoneyInput(inputEl) {
+      const raw = parseFormattedNumber(inputEl.value);
+      inputEl.value = raw > 0 ? formatNumber(raw) : "";
+    }
+
+    function clearInput(id) {
+      const el = document.getElementById(id);
+      el.value = "";
+      el.focus();
+      updateLivePreview();
+    }
+
+    function focusGrossInput() {
+      switchTab(0);
+      const el = document.getElementById("inpGross");
+      el.focus();
+      el.select();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastText").innerText = msg;
+      box.style.display = "flex";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.style.display = "none";
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. TAB NAVIGATION & TRUE MULTI-LANGUAGE / CURRENCY SWITCHING
+    // =========================================================================
+    function switchTab(idx) {
+      [0, 1, 2, 3].forEach(i => {
+        document.getElementById("tab" + i).classList.toggle("hidden", i !== idx);
+        document.getElementById("navBtn" + i).classList.toggle("active", i === idx);
+      });
+    }
+
+    function setLanguage(lang, autoMatchUnits = true) {
+      currentLang = ["vi", "en", "es"].includes(lang) ? lang : "vi";
+      document.documentElement.lang = currentLang;
+
+      if (autoMatchUnits) {
+        const targetCurr = currentLang === "vi" ? "VND" : (currentLang === "en" ? "USD" : "EUR");
+        currentUnit = currentLang === "en" ? "mi" : "km";
+        setCurrency(targetCurr);
+        return;
+      }
+
+      saveUserPreferences();
+      renderAll();
+    }
+
+    function setCurrency(curr) {
+      const prevVnd = isVnd();
+      currentCurrency = ["VND", "USD", "EUR"].includes(curr) ? curr : "VND";
+      const nowVnd = isVnd();
+
+      // Convert sample scale gently only if switching between VND (thousands) and USD/EUR so numbers stay realistic, while preserving every shift in history!
+      if (prevVnd && !nowVnd) {
+        shifts = shifts.map(s => ({
+          ...s,
+          gross: Math.max(10, Math.round(s.gross / 5000)),
+          fuel: Math.max(2, Math.round(s.fuel / 5000)),
+          meal: Math.max(1, Math.round(s.meal / 5000))
+        }));
+        document.getElementById("inpGross").value = formatNumber(240);
+        document.getElementById("inpFuel").value = formatNumber(32);
+        document.getElementById("inpMeal").value = formatNumber(10);
+      } else if (!prevVnd && nowVnd) {
+        shifts = shifts.map(s => ({
+          ...s,
+          gross: Math.round(s.gross * 5000),
+          fuel: Math.round(s.fuel * 5000),
+          meal: Math.round(s.meal * 5000)
+        }));
+        document.getElementById("inpGross").value = formatNumber(1200000);
+        document.getElementById("inpFuel").value = formatNumber(160000);
+        document.getElementById("inpMeal").value = formatNumber(50000);
+      }
+
+      saveUserPreferences();
+      renderAll();
+    }
+
+    function setDistanceUnit(unit) {
+      currentUnit = unit === "mi" ? "mi" : "km";
+      saveUserPreferences();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 4. SHIFT LOGGING, EDITING & LIVE PREVIEW
+    // =========================================================================
+    function applyPresetGross(slot) {
+      const presets = isVnd()
+        ? [500000, 800000, 1200000, 1500000]
+        : [100, 180, 240, 320];
+      document.getElementById("inpGross").value = formatNumber(presets[slot] || presets[2]);
+      [0, 1, 2, 3].forEach(i => {
+        document.getElementById("presetBtn" + i).classList.toggle("active", i === slot);
+      });
+      updateLivePreview();
+    }
+
+    function setComm(pct) {
+      document.getElementById("inpComm").value = pct;
+      updateLivePreview();
+    }
+
+    function calcShiftMetrics(s) {
+      const comm = Math.round(s.gross * (s.commPct / 100));
+      const net = s.gross - comm - s.fuel - s.meal;
+      const hourly = s.hours > 0 ? Math.round(net / s.hours) : 0;
+      const perDist = s.dist > 0 ? Math.round(net / s.dist) : 0;
+      const margin = s.gross > 0 ? ((net / s.gross) * 100).toFixed(1) : "0.0";
+      return { comm, net, hourly, perDist, margin };
+    }
+
+    function updateLivePreview() {
+      const gross = parseFormattedNumber(document.getElementById("inpGross").value);
+      const commPct = Math.min(80, Math.max(0, parseFloat(document.getElementById("inpComm").value) || 0));
+      const fuel = parseFormattedNumber(document.getElementById("inpFuel").value);
+      const meal = parseFormattedNumber(document.getElementById("inpMeal").value);
+      const hours = parseFloat(document.getElementById("inpHours").value) || 8;
+      const dist = parseFloat(document.getElementById("inpDist").value) || 100;
+
+      const m = calcShiftMetrics({ gross, commPct, fuel, meal, hours, dist });
+      document.getElementById("uiCommDeductedPreview").innerText = "-" + formatCurrency(m.comm);
+      document.getElementById("uiLivePreviewValue").innerText = `${formatCurrency(m.net)} (${formatCurrency(m.hourly)}/h)`;
+    }
+
+    function resetShiftForm() {
+      editingShiftId = null;
+      document.getElementById("inpGross").value = formatNumber(isVnd() ? 1200000 : 240);
+      document.getElementById("inpComm").value = "20";
+      document.getElementById("inpFuel").value = formatNumber(isVnd() ? 160000 : 32);
+      document.getElementById("inpMeal").value = formatNumber(isVnd() ? 50000 : 10);
+      document.getElementById("inpHours").value = "10";
+      document.getElementById("inpDist").value = "150";
+      renderAll();
+    }
+
+    function saveOrUpdateShift() {
+      const gross = parseFormattedNumber(document.getElementById("inpGross").value);
+      const commPct = Math.min(80, Math.max(0, parseFloat(document.getElementById("inpComm").value) || 0));
+      const fuel = parseFormattedNumber(document.getElementById("inpFuel").value);
+      const meal = parseFormattedNumber(document.getElementById("inpMeal").value);
+      const hours = parseFloat(document.getElementById("inpHours").value) || 8;
+      const dist = parseFloat(document.getElementById("inpDist").value) || 100;
+
+      if (gross <= 0) return;
+
+      if (editingShiftId) {
+        const idx = shifts.findIndex(x => x.id === editingShiftId);
+        if (idx >= 0) {
+          shifts[idx] = { ...shifts[idx], gross, commPct, fuel, meal, hours, dist };
+        }
+        editingShiftId = null;
+        showToast(t("ToastUpdated"));
+      } else {
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        shifts.unshift({
+          id: "s_" + Date.now(),
+          date: dateStr,
+          gross, commPct, fuel, meal, hours, dist, trips: 14
+        });
+        currentOdo += dist;
+        document.getElementById("inpDirectOdo").value = formatNumber(currentOdo);
+        showToast(t("ToastSaved"));
+      }
+      renderAll();
+    }
+
+    function editShift(id) {
+      const target = shifts.find(x => x.id === id);
+      if (!target) return;
+      editingShiftId = target.id;
+      document.getElementById("inpGross").value = formatNumber(target.gross);
+      document.getElementById("inpComm").value = target.commPct;
+      document.getElementById("inpFuel").value = formatNumber(target.fuel);
+      document.getElementById("inpMeal").value = formatNumber(target.meal);
+      document.getElementById("inpHours").value = target.hours;
+      document.getElementById("inpDist").value = target.dist;
+      renderAll();
+      showToast(t("ToastEditing"));
+      document.getElementById("shiftFormCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function deleteShift(id) {
+      shifts = shifts.filter(x => x.id !== id);
+      if (editingShiftId === id) editingShiftId = null;
+      renderAll();
+      showToast(t("ToastDeleted"));
+    }
+
+    function shareLatestShift() {
+      showToast(t("ToastShareCopied"));
+    }
+
+    // =========================================================================
+    // 5. ODOMETER & MAINTENANCE FUNCTIONS
+    // =========================================================================
+    function applyDirectOdo() {
+      const val = parseFormattedNumber(document.getElementById("inpDirectOdo").value);
+      if (val > 0) {
+        currentOdo = val;
+        document.getElementById("inpDirectOdo").value = formatNumber(currentOdo);
+        renderAll();
+        showToast(t("ToastOdoUpdated") + formatNumber(currentOdo) + " " + currentUnit);
+      }
+    }
+
+    function quickAddOdo(delta) {
+      currentOdo = Math.max(0, currentOdo + delta);
+      document.getElementById("inpDirectOdo").value = formatNumber(currentOdo);
+      renderAll();
+      showToast(t("ToastOdoUpdated") + formatNumber(currentOdo) + " " + currentUnit);
+    }
+
+    function toggleMaintDrawer(code) {
+      openMaintDrawerCode = (openMaintDrawerCode === code) ? null : code;
+      renderMaintenanceList();
+    }
+
+    function updateMaintCycle(code) {
+      const item = maintItems.find(x => x.code === code);
+      if (!item) return;
+      const lastVal = parseFormattedNumber(document.getElementById("lastOdo_" + code).value);
+      const intVal = parseFormattedNumber(document.getElementById("intOdo_" + code).value);
+      if (lastVal >= 0) item.lastOdo = lastVal;
+      if (intVal >= 100) item.interval = intVal;
+      openMaintDrawerCode = null;
+      renderMaintenanceList();
+      showToast(t("ToastUpdated"));
+    }
+
+    function resetMaintOdo(code) {
+      const item = maintItems.find(x => x.code === code);
+      if (item) {
+        item.lastOdo = currentOdo;
+        renderMaintenanceList();
+        showToast(t("ToastMaintReset"));
+      }
+    }
+
+    function addCustomMaint() {
+      const nameEl = document.getElementById("inpNewMaintName");
+      const intEl = document.getElementById("inpNewMaintInterval");
+      const name = nameEl.value.trim();
+      const interval = parseFormattedNumber(intEl.value) || 5000;
+      if (!name) return;
+
+      maintItems.push({
+        code: "C_" + Date.now(),
+        icon: "🔧",
+        nameVi: name,
+        nameEn: name,
+        nameEs: name,
+        lastOdo: currentOdo,
+        interval
+      });
+      nameEl.value = "";
+      renderMaintenanceList();
+      showToast(t("ToastMaintAdded"));
+    }
+
+    function exportCsvReport() {
+      showToast(t("ToastCsvExported"));
+    }
+
+    function unlockPro() {
+      document.getElementById("adMobBanner").style.display = "none";
+      showToast(t("ToastProUnlocked"));
+    }
+
+    // =========================================================================
+    // 6. MASTER RENDER ENGINE (UPDATES 100% OF UI LABELS & DATA)
+    // =========================================================================
+    function renderMaintenanceList() {
+      const container = document.getElementById("maintContainer");
+      container.innerHTML = "";
+
+      maintItems.forEach(item => {
+        const used = Math.max(0, currentOdo - item.lastOdo);
+        const ratio = item.interval > 0 ? Math.min(1, used / item.interval) : 0;
+        const pct = Math.round((used / item.interval) * 100);
+        const nextDue = item.lastOdo + item.interval;
+
+        let color = "#059669";
+        let bgBadge = "#ECFDF5";
+        let statusLabel = `${t("StatusGood")} (${pct}%)`;
+        if (pct >= 100) {
+          color = "#DC2626";
+          bgBadge = "#FEE2E2";
+          statusLabel = `${t("StatusOverdue")} (${pct}%)`;
+        } else if (pct >= 80) {
+          color = "#D97706";
+          bgBadge = "#FEF3C7";
+          statusLabel = `${t("StatusDueSoon")} (${pct}%)`;
+        }
+
+        const localizedName = currentLang === "es" ? item.nameEs : (currentLang === "en" ? item.nameEn : item.nameVi);
+        const isOpen = openMaintDrawerCode === item.code;
+
+        const card = document.createElement("div");
+        card.className = "maint-card";
+        card.innerHTML = `
+          <div class="maint-top">
+            <div class="maint-name">${item.icon} ${localizedName}</div>
+            <span class="status-badge" style="color:${color}; background:${bgBadge};">${statusLabel}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.min(100, pct)}%; background:${color};"></div>
+          </div>
+          <div class="maint-detail">
+            ${t("DrivenLabel")}: <strong>${formatNumber(used)} / ${formatNumber(item.interval)} ${currentUnit}</strong>
+            • ${t("NextDueLabel")}: <strong>${formatNumber(nextDue)} ${currentUnit}</strong>
+          </div>
+          <div class="maint-btn-row">
+            <button class="btn-reset-odo" onclick="resetMaintOdo('${item.code}')">${t("ResetServiceBtn")}</button>
+            <button class="btn-toggle-cycle" onclick="toggleMaintDrawer('${item.code}')">${t("AdjustCycleBtn")}</button>
+          </div>
+          <div class="cycle-drawer ${isOpen ? "open" : ""}">
+            <div class="grid-2" style="margin-bottom:8px;">
+              <div>
+                <div class="field-label"><span>${t("LastServiceOdoLabel")} (${currentUnit})</span></div>
+                <div class="input-box" style="height:38px;">
+                  <input id="lastOdo_${item.code}" type="text" value="${formatNumber(item.lastOdo)}" oninput="onMoneyInput(this)" style="font-size:13px;" />
+                </div>
+              </div>
+              <div>
+                <div class="field-label"><span>${t("ServiceIntervalLabel")} (${currentUnit})</span></div>
+                <div class="input-box" style="height:38px;">
+                  <input id="intOdo_${item.code}" type="text" value="${formatNumber(item.interval)}" oninput="onMoneyInput(this)" style="font-size:13px;" />
+                </div>
+              </div>
+            </div>
+            <button class="btn-blue" style="width:100%; height:36px;" onclick="updateMaintCycle('${item.code}')">${t("UpdateOdoBtn")}</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      // 1. Update Top Inspector, Onboarding & Settings Active States
+      ["vi", "en", "es"].forEach(l => {
+        const cap = l.charAt(0).toUpperCase() + l.slice(1);
+        const topBtn = document.getElementById("topLang" + cap);
+        if (topBtn) topBtn.classList.toggle("active", currentLang === l);
+        document.getElementById("cardLang" + cap).classList.toggle("selected", currentLang === l);
+        const onbOpt = document.getElementById("onboardOpt" + cap);
+        if (onbOpt) onbOpt.classList.toggle("active", currentLang === l);
+      });
+      ["VND", "USD", "EUR"].forEach(c => {
+        const topC = document.getElementById("topCurr" + c);
+        if (topC) topC.classList.toggle("active-blue", currentCurrency === c);
+        document.getElementById("cardCurr" + c).classList.toggle("selected-blue", currentCurrency === c);
+      });
+      document.getElementById("cardUnitKm").classList.toggle("selected-blue", currentUnit === "km");
+      document.getElementById("cardUnitMi").classList.toggle("selected-blue", currentUnit === "mi");
+
+      document.getElementById("uiOnboardTitle").innerText = t("OnboardingTitle");
+      document.getElementById("uiOnboardSub").innerText = t("OnboardingSubtitle");
+      document.getElementById("uiOnboardStartBtn").innerText = t("OnboardingStartBtn");
+      document.getElementById("uiReopenOnboardBtn").innerText = t("ReopenOnboardBtn");
+
+      // 2. Update All Translated Labels (Zero Hardcoded Strings)
+      document.getElementById("uiAppTitle").innerText = t("AppTitle");
+      document.getElementById("uiAppSubtitle").innerText = t("AppSubtitle");
+      document.getElementById("uiHeaderFlag").innerText = t("flag");
+      document.getElementById("uiHeaderUnitBadge").innerText = `${currentCurrency} • ${currentUnit}`;
+
+      document.getElementById("uiNavShift").innerText = t("NavShift");
+      document.getElementById("uiNavMaint").innerText = t("NavMaint");
+      document.getElementById("uiNavReport").innerText = t("NavReport");
+      document.getElementById("uiNavSettings").innerText = t("NavSettings");
+
+      document.getElementById("uiTodayNetProfitLabel").innerText = t("TodayNetProfit");
+      document.getElementById("uiKpiHourlyLabel").innerText = t("HourlyRate");
+      document.getElementById("uiKpiPerDistLabel").innerText = t("PerKmRate");
+      document.getElementById("uiKpiMarginLabel").innerText = t("ProfitMargin");
+      document.getElementById("uiHeroLogBtn").innerText = t("HeroLogBtn");
+      document.getElementById("uiShareCardBtn").innerText = t("ShareCardBtn");
+
+      document.getElementById("uiFormTitle").innerText = editingShiftId ? t("EditingShiftTitle") : t("QuickAddTitle");
+      document.getElementById("uiResetFormBtn").innerText = t("ResetFormBtn");
+      document.getElementById("uiLivePreviewLabel").innerText = t("LivePreviewPrefix");
+      document.getElementById("uiGrossRevenueLabel").innerText = t("GrossRevenueLabel");
+      document.getElementById("uiGrossHint").innerText = t("GrossHint");
+      document.getElementById("uiCommissionLabel").innerText = t("CommissionPercentLabel");
+      document.getElementById("uiFuelLabel").innerText = t("FuelCostLabel");
+      document.getElementById("uiMealLabel").innerText = t("MealCostLabel");
+      document.getElementById("uiHoursLabel").innerText = t("HoursWorkedLabel");
+      document.getElementById("uiDistanceLabel").innerText = t("DistanceLabel");
+      document.getElementById("uiSaveShiftBtn").innerText = editingShiftId ? t("UpdateShiftBtn") : t("SaveShiftBtn");
+      document.getElementById("uiRecentShiftsTitle").innerText = t("RecentShiftsTitle");
+
+      document.getElementById("uiOdoCurrentLabel").innerText = t("OdoCurrentLabel");
+      document.getElementById("uiOdoInputHint").innerText = t("OdoInputHint");
+      document.getElementById("uiUpdateOdoBtn").innerText = t("UpdateOdoBtn");
+      document.getElementById("uiAddCustomMaintTitle").innerText = t("AddCustomMaintTitle");
+      document.getElementById("inpNewMaintName").placeholder = t("AddCustomMaintPlaceholder");
+      document.getElementById("uiAddCustomMaintBtn").innerText = t("AddCustomMaintBtn");
+
+      document.getElementById("uiReport30DaysTitle").innerText = t("Report30DaysTitle");
+      document.getElementById("uiLegendNet").innerText = t("BreakdownNetLabel");
+      document.getElementById("uiLegendComm").innerText = t("BreakdownCommLabel");
+      document.getElementById("uiLegendFuel").innerText = t("BreakdownFuelLabel");
+      document.getElementById("uiAvgHourlyNetLabel").innerText = t("AvgHourlyNetLabel");
+      document.getElementById("uiTotalCommPaidLabel").innerText = t("TotalCommissionPaidLabel");
+      document.getElementById("uiTotalFuelPaidLabel").innerText = t("TotalFuelPaidLabel");
+      document.getElementById("uiTotalMealPaidLabel").innerText = t("TotalMealPaidLabel");
+      document.getElementById("uiExportCsvBtn").innerText = t("ExportCsvBtn");
+
+      document.getElementById("uiSettingsLangTitle").innerText = t("SettingsLanguageTitle");
+      document.getElementById("uiSettingsUnitTitle").innerText = t("SettingsUnitTitle");
+      document.getElementById("uiBuyProTitle").innerText = t("BuyProTitle");
+      document.getElementById("uiBuyProPrice").innerText = t("BuyProPrice");
+      document.getElementById("uiBuyProActionBtn").innerText = t("BuyProActionBtn");
+      document.getElementById("uiAdSafeModeBanner").innerText = t("AdSafeModeBanner");
+
+      // 3. Update Unit Suffixes & Quick Preset Chips
+      const sym = getCurrencySymbol();
+      document.getElementById("unitCurr1").innerText = sym;
+      document.getElementById("unitCurr2").innerText = sym;
+      document.getElementById("unitCurr3").innerText = sym;
+      document.getElementById("unitDist1").innerText = currentUnit;
+      document.getElementById("unitDist2").innerText = currentUnit;
+      document.getElementById("unitDist3").innerText = currentUnit;
+
+      const chipLabels = isVnd()
+        ? ["500k", "800k", "1.2 Tr", "1.5 Tr"]
+        : [sym + "100", sym + "180", sym + "240", sym + "320"];
+      chipLabels.forEach((lbl, idx) => {
+        document.getElementById("presetBtn" + idx).innerText = lbl;
+      });
+
+      // 4. Update Hero Card from Latest Shift
+      if (shifts.length > 0) {
+        const latest = shifts[0];
+        const m = calcShiftMetrics(latest);
+        document.getElementById("uiHeroShiftBadge").innerText = `${latest.trips} ${t("TripsWord")} • ${latest.hours}h`;
+        document.getElementById("uiHeroNetAmount").innerText = formatCurrency(m.net);
+        document.getElementById("uiKpiHourlyVal").innerText = `${formatCurrency(m.hourly)}/h`;
+        document.getElementById("uiKpiPerDistVal").innerText = `${formatCurrency(m.perDist)}/${currentUnit}`;
+        document.getElementById("uiKpiMarginVal").innerText = `${m.margin}%`;
+      }
+
+      // 5. Render Recent Shifts List
+      const listEl = document.getElementById("shiftsHistoryContainer");
+      listEl.innerHTML = "";
+      document.getElementById("uiShiftsCountPill").innerText = `${shifts.length}`;
+
+      shifts.forEach(s => {
+        const m = calcShiftMetrics(s);
+        const row = document.createElement("div");
+        row.className = "shift-item";
+        row.innerHTML = `
+          <div class="shift-info">
+            <div class="shift-top-line">
+              <span class="shift-net">${formatCurrency(m.net)}</span>
+              <span class="shift-hourly-pill">${formatCurrency(m.hourly)}/h</span>
+            </div>
+            <div class="shift-sub">
+              ${t("GrossShort")}: ${formatCurrency(s.gross)} • ${t("FuelShort")}: -${formatCurrency(s.fuel)} • ${t("FeeShort")} ${s.commPct}%
+            </div>
+            <div class="shift-meta">
+              🕒 ${s.date} • ${s.hours}h • ${s.dist} ${currentUnit}
+            </div>
+          </div>
+          <div class="shift-actions">
+            <button class="action-btn edit" onclick="editShift('${s.id}')">${t("EditBtn")}</button>
+            <button class="action-btn del" onclick="deleteShift('${s.id}')">${t("DeleteBtn")}</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      // 6. Update ODO & Maintenance
+      document.getElementById("uiCurrentOdoBig").innerText = `${formatNumber(currentOdo)} ${currentUnit}`;
+      renderMaintenanceList();
+
+      // 7. Update 30-Shift Report
+      let totalGross = 0, totalComm = 0, totalFuel = 0, totalMeal = 0, totalNet = 0, totalHours = 0;
+      shifts.forEach(s => {
+        const m = calcShiftMetrics(s);
+        totalGross += s.gross;
+        totalComm += m.comm;
+        totalFuel += s.fuel;
+        totalMeal += s.meal;
+        totalNet += m.net;
+        totalHours += s.hours;
+      });
+      const avgHourly = totalHours > 0 ? Math.round(totalNet / totalHours) : 0;
+      const pNet = totalGross > 0 ? Math.max(0, Math.round((totalNet / totalGross) * 100)) : 65;
+      const pComm = totalGross > 0 ? Math.max(0, Math.round((totalComm / totalGross) * 100)) : 20;
+      const pFuel = Math.max(0, 100 - pNet - pComm);
+
+      document.getElementById("uiReportTotalNet").innerText = formatCurrency(totalNet);
+      document.getElementById("uiReportAvgHourly").innerText = `${formatCurrency(avgHourly)}/h`;
+      document.getElementById("uiReportTotalComm").innerText = "-" + formatCurrency(totalComm);
+      document.getElementById("uiReportTotalFuel").innerText = "-" + formatCurrency(totalFuel);
+      document.getElementById("uiReportTotalMeal").innerText = "-" + formatCurrency(totalMeal);
+
+      document.getElementById("barNet").style.width = pNet + "%";
+      document.getElementById("barComm").style.width = pComm + "%";
+      document.getElementById("barFuel").style.width = pFuel + "%";
+      document.getElementById("pctNet").innerText = pNet + "%";
+      document.getElementById("pctComm").innerText = pComm + "%";
+      document.getElementById("pctFuel").innerText = pFuel + "%";
+
+      updateLivePreview();
+    }
+
+    // Initialize on load: Restore last saved option or show First-Launch Onboarding if first time!
+    loadUserPreferences();
+    if (currentCurrency !== "VND") {
+      // Ensure initial shifts match restored non-VND currency
+      shifts = shifts.map(s => s.gross > 5000 ? ({
+        ...s,
+        gross: Math.max(10, Math.round(s.gross / 5000)),
+        fuel: Math.max(2, Math.round(s.fuel / 5000)),
+        meal: Math.max(1, Math.round(s.meal / 5000))
+      }) : s);
+      document.getElementById("inpGross").value = formatNumber(240);
+      document.getElementById("inpFuel").value = formatNumber(32);
+      document.getElementById("inpMeal").value = formatNumber(10);
+    }
+    if (!hasCompletedOnboarding) {
+      document.getElementById("onboardingOverlay").classList.remove("hidden");
+    }
+    renderAll();
+  </script>
+</body>
+</html>
