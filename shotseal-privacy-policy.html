@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ShotSeal: Photo &amp; Screenshot Privacy Shield</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+    h1, h2 { color: #0f172a; }
+    h1 { margin-top: 12px; font-size: 28px; }
+    h2 { margin-top: 28px; font-size: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .meta {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #334155;
+      margin: 16px 0 24px 0;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: #0284c7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">100% On-Device Processing • Zero Cloud Upload</span>
+  <h1>Privacy Policy — ShotSeal: Blur &amp; Redact Photo</h1>
+  <div class="meta">
+    <strong>Effective Date:</strong> December 4, 2026<br />
+    <strong>Bundle ID / Package Name:</strong> <code>dev.hakhang.shotseal</code><br />
+    <strong>Developer:</strong> Ha Khang (HaKhang Mobile Studio / TapCraft Labs)<br />
+    <strong>Support Email:</strong> <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>
+  </div>
+
+  <h2>1. 100% On-Device Photo &amp; Screenshot Processing (Zero Servers)</h2>
+  <p><strong>ShotSeal</strong> ("the App") is engineered strictly as an <strong>offline, on-device privacy utility</strong> for still images (photos and screenshots). All core security operations run exclusively on your device's local processor and memory:</p>
+  <ul>
+    <li><strong>Face Detection, Text OCR &amp; QR/Barcode Scanning:</strong> Executed locally using on-device system frameworks (Apple Vision on iOS; Google ML Kit on-device bundled models on Android).</li>
+    <li><strong>Sensitive Information (PII) Detection:</strong> Pattern and checksum detection for payment card numbers, phone numbers, email addresses, IDs, bank accounts, postal codes, and license plates executes 100% locally in app memory.</li>
+    <li><strong>Pixel-Baked Redaction &amp; 0-Byte EXIF Stripping:</strong> Pixel destruction and complete removal of embedded GPS coordinates, camera model, timestamps, and EXIF/XMP/IPTC metadata happen strictly on your device.</li>
+  </ul>
+  <p><strong>We do NOT operate backend servers to upload, store, inspect, log, or train AI models on your photos, screenshots, detected text, faces, QR codes, or GPS coordinates.</strong> The App works fully in Airplane Mode.</p>
+
+  <h2>2. Photo Library Access &amp; Minimal Permissions</h2>
+  <ul>
+    <li><strong>Android:</strong> ShotSeal uses the zero-permission <strong>Android System Photo Picker</strong>, <strong>Android Share Sheet (Intent)</strong>, and <strong>Scoped Storage</strong> to open only the specific photos you explicitly select and save clean redacted copies. ShotSeal does <strong>not</strong> request broad gallery permissions (<code>READ_MEDIA_IMAGES</code>).</li>
+    <li><strong>iOS:</strong> Photo Library access (<code>NSPhotoLibraryUsageDescription</code> and <code>NSPhotoLibraryAddUsageDescription</code>) is used solely to open your selected photo/latest screenshot on-device and save your redacted clean copy back to your local Photos library without modifying your original image.</li>
+  </ul>
+
+  <h2>3. No Account Registration &amp; Local Preferences</h2>
+  <p>ShotSeal does not require account creation, login, email verification, or personal profile information. Simple app preferences (such as selected language, remaining free export counter, and Lifetime Pro unlock status) are saved solely in local app storage on your device.</p>
+
+  <h2>4. Third-Party Advertising (Google AdMob)</h2>
+  <p>To offer free clean exports without watermarks, the free tier of ShotSeal displays advertisements served by <strong>Google AdMob</strong> (Publisher ID: <code>pub-7554839059172986</code>). Users who unlock <strong>Lifetime Pro</strong> have all advertisements permanently disabled.</p>
+  <p>When ads are displayed on the free tier, Google AdMob may collect limited technical data—such as the Android Advertising ID or iOS IDFA (only if you grant permission via Apple's App Tracking Transparency prompt), coarse IP-based location, and ad diagnostic/crash metrics—in accordance with regional consent regulations (including GDPR/UMP where applicable).</p>
+  <p>Learn more about how Google handles advertising data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Partner Sites Privacy Policy</a>.</p>
+
+  <h2>5. In-App Purchases (Apple App Store &amp; Google Play Billing)</h2>
+  <p>ShotSeal offers an optional one-time non-consumable purchase (<strong>Lifetime Pro</strong>, SKU <code>shotseal_pro_lifetime</code>) with no recurring subscriptions. All payment processing, receipts, tax handling, and purchase restoration are managed directly and securely by <strong>Apple App Store (StoreKit)</strong> or <strong>Google Play Billing</strong>. We never receive or store your credit card or payment credentials.</p>
+
+  <h2>6. Children's Privacy</h2>
+  <p>ShotSeal is a general-audience photo privacy utility and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction). Because we do not collect user accounts or upload images, no user image data is ever retained by us.</p>
+
+  <h2>7. Data Deletion &amp; Your Control</h2>
+  <p>Because all processed images and app settings remain exclusively on your device, you have full control at all times. Uninstalling ShotSeal or clearing its app storage in your device settings permanently removes all local app preferences and temporary cache files.</p>
+
+  <h2>8. Changes to This Policy &amp; Contact</h2>
+  <p>We may update this Privacy Policy if app capabilities or store requirements change. Any updates will be published at this URL with an updated Effective Date.</p>
+  <p>If you have questions regarding this Privacy Policy or ShotSeal's on-device architecture, please contact us at <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>.</p>
+
+  <footer>
+    &copy; 2026 HaKhang Mobile Studio (TapCraft Labs) — ShotSeal (<code>dev.hakhang.shotseal</code>).
+  </footer>
+</body>
+</html>
