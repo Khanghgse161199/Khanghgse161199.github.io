@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — SnagSeal: Photo Report &amp; GPS</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+    h1, h2 { color: #0f172a; }
+    h1 { margin-top: 12px; font-size: 28px; }
+    h2 { margin-top: 28px; font-size: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .meta {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #334155;
+      margin: 16px 0 24px 0;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: #0284c7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">Offline Photo Report &bull; Local SHA-256 &bull; Zero Cloud Upload</span>
+  <h1>Privacy Policy — SnagSeal: Photo Report &amp; GPS</h1>
+  <div class="meta">
+    <strong>Effective Date:</strong> December 8, 2026<br />
+    <strong>Bundle ID / Package Name:</strong> <code>dev.hakhang.snagseal</code><br />
+    <strong>Developer:</strong> Ha Khang (HaKhang Mobile Studio / TapCraft Labs)<br />
+    <strong>Support Email:</strong> <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a><br />
+    <strong>Terms of Use (EULA):</strong> <a href="https://khanghgse161199.github.io/snagseal-terms.html">snagseal-terms.html</a>
+  </div>
+
+  <h2>1. 100% On-Device Photo, GPS &amp; PDF Processing (Zero Servers)</h2>
+  <p><strong>SnagSeal</strong> ("the App") is engineered as an <strong>offline-first field inspection and Before/After photo reporting utility</strong>. All project creation, GPS coordinate stamping, local SHA-256 integrity hashing, photo annotations, vector signatures, and PDF report generation happen <strong>exclusively on your device</strong>:</p>
+  <ul>
+    <li><strong>Photos &amp; Annotations:</strong> Stored strictly inside your device's local app sandbox until you explicitly export or share a file.</li>
+    <li><strong>GPS Location (When-In-Use Only):</strong> If you grant location permission while capturing a photo, SnagSeal reads your device's foreground location strictly at capture time to write coordinates onto your local report. We <strong>never</strong> track your location in the background and <strong>never</strong> transmit GPS coordinates to our servers. You may also deny location access and enter site notes manually.</li>
+    <li><strong>Local SHA-256 Fingerprints:</strong> Calculated locally on your raw image bytes to help detect post-capture file modification. No cryptographic keys or files leave your device.</li>
+    <li><strong>PDF &amp; Stamped Photo Exports:</strong> Generated locally and shared only through your operating system's standard Share Sheet or local storage actions initiated by you.</li>
+  </ul>
+  <p><strong>We do NOT operate backend servers to collect, upload, read, sell, or train AI models on your inspection photos, GPS data, signatures, or PDF reports.</strong></p>
+
+  <h2>2. Minimal System Permissions</h2>
+  <ul>
+    <li><strong>Camera:</strong> Used solely when you tap capture to take a Before, After, or standalone site photo.</li>
+    <li><strong>Location (When-In-Use Only):</strong> Optional. Used solely to record coordinates and horizontal accuracy while the app is open during photo capture. SnagSeal does <strong>not</strong> request background location access (<code>ACCESS_BACKGROUND_LOCATION</code>).</li>
+    <li><strong>Photo Selection &amp; Export (Android):</strong> Uses the zero-permission <strong>Android System Photo Picker</strong> and <strong>Scoped Storage (MediaStore)</strong>. SnagSeal does <strong>not</strong> request broad storage or gallery permissions (<code>READ_MEDIA_IMAGES</code>, <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>).</li>
+    <li><strong>Photo Library (iOS):</strong> Used strictly to import photos you select via the system picker and optionally save stamped copies using minimal add-only access.</li>
+  </ul>
+
+  <h2>3. No Account Required &amp; Local Storage</h2>
+  <p>SnagSeal does not require account registration, login, email, or phone verification. App preferences (selected language, free PDF export counter, local project metadata, and cached Pro entitlement state for offline use) remain stored locally on your device.</p>
+
+  <h2>4. Advertising on the Free Tier (Google AdMob)</h2>
+  <p>The free tier of SnagSeal displays a non-intrusive banner advertisement on idle screens served by <strong>Google AdMob</strong> (Publisher ID: <code>pub-7554839059172986</code>). We do <strong>not</strong> interrupt active field photo capture with full-screen ads. Upgrading to <strong>SnagSeal Pro</strong> (Annual or Lifetime) removes all advertisements.</p>
+  <p>When ads are displayed on the free tier, Google AdMob may process limited technical identifiers such as the Android Advertising ID or iOS IDFA (only if you grant consent via Apple's App Tracking Transparency dialog), coarse IP-derived region, and ad diagnostic data in accordance with applicable regional consent laws.</p>
+  <p>For details on Google's ad privacy practices, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Partner Sites Privacy Policy</a>.</p>
+
+  <h2>5. In-App Purchases &amp; Subscriptions</h2>
+  <p>SnagSeal offers two optional upgrades: <strong>SnagSeal Pro Annual</strong> (auto-renewable subscription, SKU <code>snagseal_pro_annual</code>) and <strong>SnagSeal Pro Lifetime</strong> (one-time non-consumable purchase, SKU <code>snagseal_pro_lifetime</code>). All billing, currency conversion, taxes, renewals, cancellations, refunds, and purchase restoration are handled directly by <strong>Apple App Store (StoreKit)</strong> or <strong>Google Play Billing</strong>. We never access or store your payment card details.</p>
+
+  <h2>6. Children's Privacy</h2>
+  <p>SnagSeal is a general-audience inspection and documentation utility and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
+
+  <h2>7. Data Retention &amp; Deletion</h2>
+  <p>All projects, photos, signatures, and settings reside solely on your device. You may delete any individual project inside SnagSeal at any time, or uninstall the App / clear its local app storage to permanently remove all local files.</p>
+
+  <h2>8. Policy Updates &amp; Contact</h2>
+  <p>We may update this Privacy Policy to reflect feature or regulatory changes. Any revised version will be posted at this URL with an updated Effective Date.</p>
+  <p>Questions? Contact us at <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>.</p>
+
+  <footer>
+    &copy; 2026 HaKhang Mobile Studio (TapCraft Labs) — SnagSeal (<code>dev.hakhang.snagseal</code>).
+  </footer>
+</body>
+</html>
