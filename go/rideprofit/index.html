@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>RideProfit: Driver Expense Log | TapCraft Labs</title>
+  <meta name="description" content="Calculate real net pay in 3 seconds &amp; track vehicle oil-change ODO. 100% offline, no sign-up, zero GPS battery drain." />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #0F172A;
+      --border: #1E293B;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --soft: #CBD5E1;
+      --emerald: #10B981;
+      --emerald-hi: #34D399;
+      --emerald-ink: #022C22;
+      --amber: #F59E0B;
+      --amber-soft: #FDE68A;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", "Noto Sans KR", "Noto Sans TC", sans-serif;
+    }
+    html, body {
+      background: radial-gradient(circle at 50% -10%, #1E293B 0%, #0B1120 58%);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+    }
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--soft);
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .back-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .studio-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--emerald-hi);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--emerald-ink);
+    }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.48);
+    }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 17px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0F172A;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.2);
+    }
+    .app-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.26;
+      word-wrap: break-word;
+    }
+    .app-sub {
+      font-size: 12.6px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #D1FAE5;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-size: 14.2px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.3;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .btn:active {
+      transform: scale(0.985);
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--emerald-hi);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-weight: 700;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--soft);
+      border: 1px dashed var(--border-strong);
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 11px 14px;
+    }
+    .btn-highlight {
+      outline: 2px solid var(--emerald-hi);
+      outline-offset: 2px;
+    }
+    .note-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 13px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      font-size: 12.2px;
+      color: var(--amber-soft);
+      line-height: 1.48;
+    }
+    .features {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.8px;
+      color: var(--soft);
+    }
+    .feat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.42;
+    }
+    .check {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald-hi);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11.8px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .footer a {
+      color: var(--soft);
+      text-decoration: underline;
+    }
+    @media (max-width: 360px) {
+      body { padding: 14px 10px 28px; }
+      .hero-card { padding: 16px 14px; }
+      .app-title { font-size: 17.5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="nav-row">
+        <a class="back-link" id="uiBackLink" href="../index.html">← All Apps</a>
+        <span class="studio-badge">TAPCRAFT LABS</span>
+      </div>
+      <nav class="lang-bar" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">PT</button>
+        <button type="button" class="lang-btn" data-lang="zh-Hant">繁中</button>
+      </nav>
+    </header>
+
+    <section class="hero-card">
+      <div class="app-head">
+        <div class="app-icon" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="13" fill="#052E24" stroke="#10B981" stroke-width="2.2"/>
+            <path d="M12.2 18.6L16.2 22.5L24.2 13.8" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title" id="uiTitle">RideProfit: Driver Expense Log</h1>
+          <p class="app-sub" id="uiSub">Net Pay, Fuel &amp; Oil-Change ODO Tracker</p>
+        </div>
+      </div>
+
+      <div class="pills">
+        <span class="pill" id="p1">100% Offline</span>
+        <span class="pill" id="p2">Zero Sign-Up</span>
+        <span class="pill" id="p3">Zero GPS Drain</span>
+      </div>
+
+      <div class="cta-stack" id="ctaStack">
+        <a id="btnIos" class="btn btn-primary" href="https://apps.apple.com/app/id6840813584" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/>
+          </svg>
+          <span id="uiIosLabel">Download on the App Store (iOS)</span>
+        </a>
+
+        <a id="btnAndroid" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=dev.hakhang.driverlog" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+          </svg>
+          <span id="uiAndroidLabel">Get it on Google Play (Android)</span>
+        </a>
+
+        <a id="btnAndroidGroup" class="btn btn-secondary" href="https://groups.google.com/g/rideprofit-testers" rel="noopener noreferrer" style="display:none;">
+          <span id="uiGroupLabel">Step 1: Join Early Access Group (Free)</span>
+        </a>
+
+        <a id="btnWebSim" class="btn btn-outline" href="../../index.html">
+          <span id="uiWebLabel">Try Instant Web Calculator (No Install) →</span>
+        </a>
+      </div>
+
+      <div class="note-box" id="androidEarlyBox" style="display:none;"></div>
+
+      <div class="features">
+        <div class="feat-row"><span class="check">✓</span><span id="f1">3-second thumb math: Gross minus platform fee, fuel &amp; tolls → Instant real net pay per hour.</span></div>
+        <div class="feat-row"><span class="check">✓</span><span id="f2">Auto-tracks vehicle ODO with Green / Yellow / Red engine oil, transmission &amp; brake alerts.</span></div>
+        <div class="feat-row"><span class="check">✓</span><span id="f3">30-shift summary breakdown &amp; 1-tap CSV spreadsheet export for tax records.</span></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a id="uiPrivacy" href="https://khanghgse161199.github.io/privacy-policy.html" rel="noopener noreferrer">Privacy Policy</a>
+      • <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>
+      • <span id="uiStorage">100% On-Device</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // RIDEPROFIT RELEASE CONFIG (Flip ANDROID_IN_EARLY_ACCESS = false once Play Production opens on 18/12/2026!)
+      // =========================================================================
+      var CONFIG = {
+        IOS_STORE_URL: "https://apps.apple.com/app/id6840813584",
+        ANDROID_PLAY_URL: "https://play.google.com/store/apps/details?id=dev.hakhang.driverlog",
+        ANDROID_TESTER_GROUP_URL: "https://groups.google.com/g/rideprofit-testers",
+        ANDROID_IN_EARLY_ACCESS: true,
+        WEB_SIM_URL: "../../index.html",
+        PRIVACY_URL: "https://khanghgse161199.github.io/privacy-policy.html"
+      };
+
+      var COPY = {
+        "en": {
+          back: "← All Apps",
+          title: "RideProfit: Driver Expense Log",
+          sub: "Net Pay, Fuel & Oil-Change ODO Tracker",
+          p1: "100% Offline", p2: "Zero Sign-Up", p3: "Zero GPS Drain",
+          ios: "Download on the App Store (iOS)",
+          androidProd: "Get it on Google Play (Android)",
+          androidEarly: "Step 2: Open Google Play (Android)",
+          groupBtn: "Step 1: Join Android Early Access Group (Free)",
+          web: "Try Instant Web Calculator (No Install) →",
+          earlyNote: "Android is in final Closed Testing before public launch. Join the Early Access Group in Step 1, then open Google Play in Step 2 to download.",
+          f1: "3-second thumb math: Gross minus platform cut, fuel & tolls → Instant real net pay per hour.",
+          f2: "Auto-increments vehicle ODO with Green / Yellow / Red engine oil, transmission & brake alerts.",
+          f3: "30-shift breakdown & 1-tap CSV export ready for personal expense and tax records.",
+          privacy: "Privacy Policy",
+          storage: "100% On-Device"
+        },
+        "vi": {
+          back: "← Tất cả app",
+          title: "Sổ Thu Chi Tài Xế: RideProfit",
+          sub: "Nhẩm lãi ròng 3 giây • Tính xăng & Nhắc thay nhớt ODO",
+          p1: "100% Offline", p2: "Không đăng ký", p3: "Không hao pin GPS",
+          ios: "Tải trên App Store (iOS)",
+          androidProd: "Tải trên Google Play (Android)",
+          androidEarly: "Bước 2: Mở Google Play (Android)",
+          groupBtn: "Bước 1: Tham gia nhóm dùng sớm Android (0đ)",
+          web: "Dùng thử nhanh trên trình duyệt (1 giây) →",
+          earlyNote: "Bản Android đang ở tuần kiểm thử kín cuối trước khi mở công khai toàn cầu. Bấm Bước 1 tham gia nhóm dùng sớm, rồi bấm Bước 2 để tải trên Google Play.",
+          f1: "Bấm 1 ngón cái trong 3 giây: Tổng thu trừ chiết khấu, xăng, ăn uống → Ra ngay Thực lĩnh & thu nhập/giờ.",
+          f2: "Tự cộng dồn Km vào công-tơ-mét (ODO), báo 3 màu Xanh – Vàng – Đỏ cho nhớt máy, nhớt hộp số & má phanh.",
+          f3: "Thống kê 30 ca chạy, tạo thẻ tổng kết thu nhập & xuất file bảng tính CSV 1 chạm.",
+          privacy: "Chính sách bảo mật",
+          storage: "100% Tại máy"
+        },
+        "ja": {
+          back: "← アプリ一覧",
+          title: "RideProfit: ドライバー収支＆ODO管理",
+          sub: "実質手取り・給油・オイル交換ODOトラッカー",
+          p1: "100%オフライン", p2: "登録不要", p3: "GPS消費ゼロ",
+          ios: "App Storeでダウンロード (iOS)",
+          androidProd: "Google Playで入手 (Android)",
+          androidEarly: "手順2: Google Playを開く (Android)",
+          groupBtn: "手順1: 先行テストグループに参加（無料）",
+          web: "ブラウザ版を今すぐ試す（インストール不要） →",
+          earlyNote: "Android版は公開前の最終クローズドテスト中です。手順1でグループ参加後、手順2からGoogle Playでインストールできます。",
+          f1: "3秒で計算：売上から手数料・燃料費・通行料を引いた実質時給を即表示。",
+          f2: "走行距離（ODO）を自動加算し、エンジンオイル・ブレーキの交換時期を3色通知。",
+          f3: "直近30シフトの集計と確定申告に便利なCSVワンタップ出力に対応。",
+          privacy: "プライバシーポリシー",
+          storage: "100%端末内保存"
+        },
+        "ko": {
+          back: "← 전체 앱",
+          title: "RideProfit: 드라이버 수익·지출 기록",
+          sub: "순수익 · 주유비 · ODO 오일 교체 알림",
+          p1: "100% 오프라인", p2: "가입 불필요", p3: "GPS 소모 없음",
+          ios: "App Store에서 다운로드 (iOS)",
+          androidProd: "Google Play에서 받기 (Android)",
+          androidEarly: "2단계: Google Play 열기 (Android)",
+          groupBtn: "1단계: Android 사전 체험 그룹 참여 (무료)",
+          web: "설치 없이 웹 계산기 바로 체험 →",
+          earlyNote: "Android 버전은 정식 출시 전 마지막 비공개 테스트 중입니다. 1단계 그룹 참여 후 2단계 Google Play에서 다운로드하세요.",
+          f1: "3초 계산: 총매출에서 수수료·주유비·식비를 뺀 실제 시간당 순수익을 바로 확인.",
+          f2: "주행거리(ODO) 자동 누적 및 엔진오일·미션오일·브레이크 3색 교체 알림.",
+          f3: "30회 운행 요약 통계 및 세무 정리용 CSV 파일 1탭 내보내기 지원.",
+          privacy: "개인정보 처리방침",
+          storage: "100% 기기 내 저장"
+        },
+        "de": {
+          back: "← Alle Apps",
+          title: "RideProfit: Fahrer-Ausgaben & ODO",
+          sub: "Netto-Stundenlohn, Kraftstoff & Ölwechsel-Tracker",
+          p1: "100% Offline", p2: "Ohne Konto", p3: "Kein GPS-Verbrauch",
+          ios: "Im App Store laden (iOS)",
+          androidProd: "Bei Google Play holen (Android)",
+          androidEarly: "Schritt 2: Google Play öffnen (Android)",
+          groupBtn: "Schritt 1: Android-Testgruppe beitreten (Gratis)",
+          web: "Web-Rechner direkt testen (ohne Installation) →",
+          earlyNote: "Android befindet sich in der letzten Testphase vor dem öffentlichen Start. Erst Gruppe beitreten (Schritt 1), dann Google Play öffnen (Schritt 2).",
+          f1: "In 3 Sekunden rechnen: Umsatz minus Gebühren & Kraftstoff → Echter Netto-Stundenlohn.",
+          f2: "Automatischer Kilometerzähler (ODO) mit Grün/Gelb/Rot-Warnung für Öl & Bremsen.",
+          f3: "30-Schichten-Übersicht & 1-Tipp-CSV-Export für Ausgaben und Steuerunterlagen.",
+          privacy: "Datenschutzerklärung",
+          storage: "100% Lokal"
+        },
+        "pt-BR": {
+          back: "← Todos os apps",
+          title: "RideProfit: Ganhos de Motorista",
+          sub: "Lucro Líquido, Combustível e Controle de ODO",
+          p1: "100% Offline", p2: "Sem cadastro", p3: "Sem gastar GPS",
+          ios: "Baixar na App Store (iOS)",
+          androidProd: "Baixar no Google Play (Android)",
+          androidEarly: "Passo 2: Abrir Google Play (Android)",
+          groupBtn: "Passo 1: Entrar no grupo de testes Android (Grátis)",
+          web: "Testar calculadora web agora (sem instalar) →",
+          earlyNote: "O Android está na semana final de testes fechados. Entre no grupo no Passo 1 e depois abra o Google Play no Passo 2 para baixar.",
+          f1: "Cálculo em 3 segundos: Bruto menos taxa, combustível e pedágio → Lucro real por hora.",
+          f2: "Soma automática de quilometragem (ODO) com alertas Verde/Amarelo/Vermelho de óleo e freios.",
+          f3: "Resumo de 30 turnos e exportação de planilha CSV em 1 toque.",
+          privacy: "Política de Privacidade",
+          storage: "100% No aparelho"
+        },
+        "zh-Hant": {
+          back: "← 所有應用",
+          title: "RideProfit: 司機收支與里程紀錄",
+          sub: "淨利試算、油資紀錄與機油保養 ODO 提醒",
+          p1: "100% 離線", p2: "免註冊", p3: "不耗 GPS 電量",
+          ios: "前往 App Store 下載 (iOS)",
+          androidProd: "前往 Google Play 下載 (Android)",
+          androidEarly: "步驟 2：開啟 Google Play (Android)",
+          groupBtn: "步驟 1：加入 Android 測試群組（免費）",
+          web: "立即試用網頁版計算機（免安裝） →",
+          earlyNote: "Android 版正處於公開上架前最後封閉測試階段。請先點擊步驟 1 加入測試群組，再點擊步驟 2 開啟 Google Play 下載。",
+          f1: "3 秒單手計算：總收入扣除抽成、油費與過路費 → 立即顯示真實時薪與淨利。",
+          f2: "自動累計里程表（ODO），以綠／黃／紅三色提醒機油、變速箱油與煞車保養。",
+          f3: "支援 30 班次統計總覽與一鍵匯出 CSV 報表方便記帳報稅。",
+          privacy: "隱私權政策",
+          storage: "100% 本機儲存"
+        },
+        "es": {
+          back: "← Todas las apps",
+          title: "RideProfit: Gastos de Conductor",
+          sub: "Ganancia Neta, Combustible y Control ODO",
+          p1: "100% Sin Internet", p2: "Sin Registro", p3: "Sin gasto GPS",
+          ios: "Descargar en App Store (iOS)",
+          androidProd: "Disponible en Google Play (Android)",
+          androidEarly: "Paso 2: Abrir Google Play (Android)",
+          groupBtn: "Paso 1: Unirse al grupo de pruebas (Gratis)",
+          web: "Probar calculadora web al instante →",
+          earlyNote: "Android está en su última fase de pruebas cerradas. Únete primero al grupo (Paso 1) y luego abre Google Play (Paso 2) para descargar.",
+          f1: "Cálculo en 3 segundos: ingreso bruto menos comisión y combustible → ganancia neta real por hora.",
+          f2: "Suma automática de ODO con alertas Verde/Amarillo/Rojo de aceite, transmisión y frenos.",
+          f3: "Resumen de 30 turnos y exportación CSV en 1 toque.",
+          privacy: "Política de Privacidad",
+          storage: "100% En el dispositivo"
+        }
+      };
+
+      function resolveLang(raw) {
+        if (!raw) return "en";
+        var n = String(raw).trim().replace("_", "-").toLowerCase();
+        if (n.indexOf("vi") === 0) return "vi";
+        if (n.indexOf("ja") === 0) return "ja";
+        if (n.indexOf("ko") === 0) return "ko";
+        if (n.indexOf("de") === 0) return "de";
+        if (n.indexOf("pt") === 0) return "pt-BR";
+        if (n.indexOf("zh") === 0) return "zh-Hant";
+        if (n.indexOf("es") === 0) return "es";
+        return "en";
+      }
+
+      var params = new URLSearchParams(window.location.search || "");
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      if (params.get("auto") === "1") {
+        if (isIOS) {
+          window.location.replace(CONFIG.IOS_STORE_URL);
+          return;
+        }
+        if (isAndroid && !CONFIG.ANDROID_IN_EARLY_ACCESS) {
+          window.location.replace(CONFIG.ANDROID_PLAY_URL);
+          return;
+        }
+      }
+
+      var btnIos = document.getElementById("btnIos");
+      var btnAndroid = document.getElementById("btnAndroid");
+      var btnGroup = document.getElementById("btnAndroidGroup");
+      var btnWeb = document.getElementById("btnWebSim");
+      var ctaStack = document.getElementById("ctaStack");
+      var earlyBox = document.getElementById("androidEarlyBox");
+
+      btnIos.href = CONFIG.IOS_STORE_URL;
+      btnAndroid.href = CONFIG.ANDROID_PLAY_URL;
+      btnGroup.href = CONFIG.ANDROID_TESTER_GROUP_URL;
+      btnWeb.href = CONFIG.WEB_SIM_URL;
+      document.getElementById("uiPrivacy").href = CONFIG.PRIVACY_URL;
+
+      if (isAndroid) {
+        if (CONFIG.ANDROID_IN_EARLY_ACCESS) {
+          btnGroup.style.display = "flex";
+          btnGroup.className = "btn btn-primary btn-highlight";
+          btnAndroid.className = "btn btn-secondary";
+          btnIos.className = "btn btn-secondary";
+          ctaStack.appendChild(btnGroup);
+          ctaStack.appendChild(btnAndroid);
+          ctaStack.appendChild(btnIos);
+          ctaStack.appendChild(btnWeb);
+        } else {
+          btnAndroid.className = "btn btn-primary btn-highlight";
+          btnIos.className = "btn btn-secondary";
+          ctaStack.appendChild(btnAndroid);
+          ctaStack.appendChild(btnIos);
+          ctaStack.appendChild(btnWeb);
+        }
+      } else if (isIOS) {
+        btnIos.className = "btn btn-primary btn-highlight";
+        btnAndroid.className = "btn btn-secondary";
+      } else if (CONFIG.ANDROID_IN_EARLY_ACCESS) {
+        btnGroup.style.display = "flex";
+        ctaStack.appendChild(btnIos);
+        ctaStack.appendChild(btnGroup);
+        ctaStack.appendChild(btnAndroid);
+        ctaStack.appendChild(btnWeb);
+      }
+
+      var langButtons = document.querySelectorAll(".lang-btn");
+
+      function setLang(code) {
+        var lang = resolveLang(code);
+        var c = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+
+        var activeChip = lang === "es" ? "en" : lang;
+        for (var i = 0; i < langButtons.length; i++) {
+          langButtons[i].classList.toggle("active", langButtons[i].getAttribute("data-lang") === activeChip);
+        }
+
+        document.getElementById("uiBackLink").textContent = c.back;
+        document.getElementById("uiBackLink").href = "../index.html?lang=" + encodeURIComponent(activeChip);
+        document.getElementById("uiTitle").textContent = c.title;
+        document.getElementById("uiSub").textContent = c.sub;
+        document.getElementById("p1").textContent = c.p1;
+        document.getElementById("p2").textContent = c.p2;
+        document.getElementById("p3").textContent = c.p3;
+        document.getElementById("uiIosLabel").textContent = c.ios;
+        document.getElementById("uiAndroidLabel").textContent = CONFIG.ANDROID_IN_EARLY_ACCESS ? c.androidEarly : c.androidProd;
+        document.getElementById("uiGroupLabel").textContent = c.groupBtn;
+        document.getElementById("uiWebLabel").textContent = c.web;
+        document.getElementById("f1").textContent = c.f1;
+        document.getElementById("f2").textContent = c.f2;
+        document.getElementById("f3").textContent = c.f3;
+        document.getElementById("uiPrivacy").textContent = c.privacy;
+        document.getElementById("uiStorage").textContent = c.storage;
+
+        if (CONFIG.ANDROID_IN_EARLY_ACCESS && !isIOS) {
+          earlyBox.style.display = "block";
+          earlyBox.textContent = c.earlyNote;
+        } else {
+          earlyBox.style.display = "none";
+        }
+      }
+
+      for (var i = 0; i < langButtons.length; i++) {
+        langButtons[i].addEventListener("click", function () {
+          setLang(this.getAttribute("data-lang"));
+        });
+      }
+
+      setLang(params.get("lang") || navigator.language || "en");
+    })();
+  </script>
+</body>
+</html>

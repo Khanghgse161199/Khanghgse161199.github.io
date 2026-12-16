@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>TapCraft Labs — Offline Utility Apps</title>
+  <meta name="description" content="Fast, private, 100% offline mobile utilities by TapCraft Labs: SnagSeal, ShotSeal &amp; RideProfit. Zero cloud uploads, zero account sign-up." />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #0F172A;
+      --border: #1E293B;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --soft: #CBD5E1;
+      --emerald: #10B981;
+      --emerald-hi: #34D399;
+      --emerald-dim: #059669;
+      --emerald-ink: #022C22;
+      --amber: #F59E0B;
+      --amber-soft: #FDE68A;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", "Noto Sans KR", "Noto Sans TC", sans-serif;
+    }
+    html, body {
+      background: radial-gradient(circle at 50% -10%, #1E293B 0%, #0B1120 58%);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+    }
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--emerald-hi);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .studio-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    .os-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--soft);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .lang-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--emerald-ink);
+    }
+    .hero-head {
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .app-card.featured {
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: #090D16;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
+    }
+    .app-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .app-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--text);
+      word-wrap: break-word;
+    }
+    .app-tag {
+      font-size: 12.2px;
+      color: var(--muted);
+      line-height: 1.38;
+      margin-top: 3px;
+      word-wrap: break-word;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #D1FAE5;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 13.8px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.28;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .btn:active {
+      transform: scale(0.985);
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--emerald-hi);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-weight: 700;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-compact {
+      padding: 10px 10px;
+      font-size: 12.2px;
+      font-weight: 700;
+    }
+    .btn-highlight {
+      outline: 2px solid var(--emerald-hi);
+      outline-offset: 2px;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .card-foot a {
+      color: #6EE7B7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .card-foot a:hover {
+      text-decoration: underline;
+    }
+    .early-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .footer a {
+      color: var(--soft);
+      text-decoration: underline;
+    }
+    @media (max-width: 360px) {
+      body { padding: 14px 10px 28px; }
+      .hero-title { font-size: 20px; }
+      .app-card { padding: 15px 13px; }
+      .btn-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand-row">
+        <span class="studio-badge"><span class="studio-dot"></span>TAPCRAFT LABS</span>
+        <span class="os-pill" id="uiOsBadge">iOS &amp; Android</span>
+      </div>
+      <nav class="lang-bar" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">PT</button>
+        <button type="button" class="lang-btn" data-lang="zh-Hant">繁中</button>
+      </nav>
+    </header>
+
+    <section class="hero-head">
+      <h1 class="hero-title" id="uiHubTitle">Fast, Private Offline Apps</h1>
+      <p class="hero-sub" id="uiHubSub">100% on-device utilities. No cloud uploads, no account sign-up, zero weekly subscription traps.</p>
+    </section>
+
+    <section class="cards">
+      <!-- App 1 Card (LIVE iOS): SnagSeal -->
+      <article class="app-card featured">
+        <div class="app-head">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <rect x="5" y="6" width="26" height="24" rx="5" fill="#052E24" stroke="#10B981" stroke-width="2.2"/>
+              <line x1="18" y1="6" x2="18" y2="30" stroke="#34D399" stroke-width="2"/>
+              <circle cx="18" cy="18" r="3.4" fill="#10B981" stroke="#F8FAFC" stroke-width="1.5"/>
+              <path d="M9.5 14H14M9.5 18.5H13.2M22 14H26.5M22 18.5H26.5" stroke="#A7F3D0" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="app-meta">
+            <h2 class="app-name" id="snTitle">SnagSeal: Photo Report &amp; GPS</h2>
+            <p class="app-tag" id="snSub">Signed Before → After PDF reports in 3 taps with GPS &amp; SHA-256</p>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill" id="snP1">100% Offline</span>
+          <span class="pill" id="snP2">GPS &amp; SHA-256</span>
+          <span class="pill" id="snP3">2 Free PDFs</span>
+        </div>
+
+        <div class="btn-stack" id="snBtnStack">
+          <a id="snIosBtn" class="btn btn-primary" href="https://apps.apple.com/app/id6846974812" rel="noopener noreferrer">
+            <span id="snIosText">Download on App Store (iOS)</span>
+          </a>
+          <div class="btn-row">
+            <a id="snAndroidBtn" class="btn btn-secondary btn-compact" href="./snagseal/index.html">
+              <span id="snAndroidText">Android (Early Access)</span>
+            </a>
+            <a id="snDetailsBtn" class="btn btn-secondary btn-compact" href="./snagseal/index.html">
+              <span id="snDetailsText">View Details →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span class="early-chip" id="snAndroidChip">iOS Live • Android Early Access</span>
+          <a id="snPrivacy" href="https://khanghgse161199.github.io/snagseal-privacy-policy.html" rel="noopener noreferrer">Privacy Policy</a>
+        </div>
+      </article>
+
+      <!-- App 2 Card: ShotSeal -->
+      <article class="app-card">
+        <div class="app-head">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <path d="M18 3L6 8V17.5C6 25.1 11.1 31.8 18 33.8C24.9 31.8 30 25.1 30 17.5V8L18 3Z" fill="#052E24" stroke="#10B981" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="11" y="13" width="14" height="4" rx="1.5" fill="#F8FAFC"/>
+              <rect x="12.5" y="14.2" width="5" height="1.6" rx="0.6" fill="#EF4444"/>
+              <rect x="18.8" y="14.2" width="4.7" height="1.6" rx="0.6" fill="#10B981"/>
+              <rect x="11" y="19.5" width="14" height="3.6" rx="1.4" fill="#34D399"/>
+            </svg>
+          </div>
+          <div class="app-meta">
+            <h2 class="app-name" id="ssTitle">ShotSeal: Blur &amp; Redact Photo</h2>
+            <p class="app-tag" id="ssSub">Auto-hide faces, QR codes &amp; sensitive text + 0-byte EXIF strip</p>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill" id="ssP1">100% On-Device</span>
+          <span class="pill" id="ssP2">Pixel-Baked</span>
+          <span class="pill" id="ssP3">0-Byte EXIF</span>
+        </div>
+
+        <div class="btn-stack" id="ssBtnStack">
+          <a id="ssIosBtn" class="btn btn-primary" href="https://apps.apple.com/app/id6843886973" rel="noopener noreferrer">
+            <span id="ssIosText">Download on App Store (iOS)</span>
+          </a>
+          <div class="btn-row">
+            <a id="ssAndroidBtn" class="btn btn-secondary btn-compact" href="./shotseal/index.html">
+              <span id="ssAndroidText">Android (Early Access)</span>
+            </a>
+            <a id="ssDetailsBtn" class="btn btn-secondary btn-compact" href="./shotseal/index.html">
+              <span id="ssDetailsText">View Details →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span class="early-chip" id="ssAndroidChip">Android: Early Access</span>
+          <a id="ssPrivacy" href="https://khanghgse161199.github.io/shotseal-privacy-policy.html" rel="noopener noreferrer">Privacy Policy</a>
+        </div>
+      </article>
+
+      <!-- App 2 Card: RideProfit -->
+      <article class="app-card">
+        <div class="app-head">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="13" fill="#052E24" stroke="#10B981" stroke-width="2.2"/>
+              <path d="M12.2 18.6L16.2 22.5L24.2 13.8" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="app-meta">
+            <h2 class="app-name" id="rpTitle">RideProfit: Driver Expense Log</h2>
+            <p class="app-tag" id="rpSub">3-second net pay calculator, gas log &amp; oil-change ODO alerts</p>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill" id="rpP1">100% Offline</span>
+          <span class="pill" id="rpP2">No Sign-Up</span>
+          <span class="pill" id="rpP3">Zero GPS Drain</span>
+        </div>
+
+        <div class="btn-stack" id="rpBtnStack">
+          <a id="rpIosBtn" class="btn btn-primary" href="https://apps.apple.com/app/id6840813584" rel="noopener noreferrer">
+            <span id="rpIosText">Download on App Store (iOS)</span>
+          </a>
+          <div class="btn-row">
+            <a id="rpAndroidBtn" class="btn btn-secondary btn-compact" href="./rideprofit/index.html">
+              <span id="rpAndroidText">Android (Early Access)</span>
+            </a>
+            <a id="rpDetailsBtn" class="btn btn-secondary btn-compact" href="./rideprofit/index.html">
+              <span id="rpDetailsText">View Details →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span class="early-chip" id="rpAndroidChip">Android: Early Access</span>
+          <a id="rpPrivacy" href="https://khanghgse161199.github.io/privacy-policy.html" rel="noopener noreferrer">Privacy Policy</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div id="uiFooterNote">All processing stays strictly on your device.</div>
+      <div>
+        <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>
+        • <a id="ftSnPriv" href="https://khanghgse161199.github.io/snagseal-privacy-policy.html" rel="noopener noreferrer">SnagSeal Privacy</a>
+        • <a id="ftSnTerms" href="https://khanghgse161199.github.io/snagseal-terms.html" rel="noopener noreferrer">Terms</a>
+        • <a id="ftSsPriv" href="https://khanghgse161199.github.io/shotseal-privacy-policy.html" rel="noopener noreferrer">ShotSeal Privacy</a>
+        • <a id="ftRpPriv" href="https://khanghgse161199.github.io/privacy-policy.html" rel="noopener noreferrer">RideProfit Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // CENTRAL D+1 RELEASE CONFIG (Flip *_ANDROID_PRODUCTION = true once live!)
+      // =========================================================================
+      var CONFIG = {
+        SNAGSEAL: {
+          IOS_URL: "https://apps.apple.com/app/id6846974812",
+          ANDROID_PLAY_URL: "https://play.google.com/store/apps/details?id=dev.hakhang.snagseal",
+          ANDROID_PRODUCTION: false,
+          PAGE_URL: "./snagseal/index.html",
+          PRIVACY_URL: "https://khanghgse161199.github.io/snagseal-privacy-policy.html"
+        },
+        SHOTSEAL: {
+          IOS_URL: "https://apps.apple.com/app/id6843886973",
+          ANDROID_PLAY_URL: "https://play.google.com/store/apps/details?id=dev.hakhang.shotseal",
+          ANDROID_PRODUCTION: false,
+          PAGE_URL: "./shotseal/index.html",
+          PRIVACY_URL: "https://khanghgse161199.github.io/shotseal-privacy-policy.html"
+        },
+        RIDEPROFIT: {
+          IOS_URL: "https://apps.apple.com/app/id6840813584",
+          ANDROID_PLAY_URL: "https://play.google.com/store/apps/details?id=dev.hakhang.driverlog",
+          ANDROID_PRODUCTION: false,
+          PAGE_URL: "./rideprofit/index.html",
+          PRIVACY_URL: "https://khanghgse161199.github.io/privacy-policy.html"
+        }
+      };
+
+      // Optional shortcut forwarding: /go/?app=snagseal, shotseal, or rideprofit
+      var params = new URLSearchParams(window.location.search || "");
+      var appParam = (params.get("app") || "").toLowerCase();
+      if (appParam === "snagseal" || appParam === "shotseal" || appParam === "rideprofit") {
+        params.delete("app");
+        var qs = params.toString();
+        window.location.replace("./" + appParam + "/index.html" + (qs ? "?" + qs : ""));
+        return;
+      }
+
+      var COPY = {
+        "en": {
+          hubTitle: "Fast, Private Offline Apps",
+          hubSub: "100% on-device utilities. No cloud uploads, no account sign-up, zero weekly subscription traps.",
+          osIos: "Detected: iOS",
+          osAndroid: "Detected: Android",
+          osBoth: "iOS & Android",
+          iosBtn: "Download on App Store (iOS)",
+          androidProd: "Google Play (Android)",
+          androidEarly: "Android (Early Access)",
+          androidChipProd: "Android: Live on Play",
+          androidChipEarly: "Android: Early Access",
+          details: "View Details →",
+          privacy: "Privacy Policy",
+          footer: "All processing stays strictly on your device.",
+          snTitle: "SnagSeal: Photo Report & GPS",
+          snSub: "Signed Before → After PDF reports in 3 taps with GPS & SHA-256",
+          snP1: "100% Offline", snP2: "GPS & SHA-256", snP3: "2 Free PDFs",
+          ssTitle: "ShotSeal: Blur & Redact Photo",
+          ssSub: "Auto-hide faces, QR codes & sensitive info + 0-byte EXIF strip",
+          ssP1: "100% On-Device", ssP2: "Pixel-Baked", ssP3: "0-Byte EXIF",
+          rpTitle: "RideProfit: Driver Expense Log",
+          rpSub: "3-second net pay calculator, gas log & oil-change ODO alerts",
+          rpP1: "100% Offline", rpP2: "No Sign-Up", rpP3: "Zero GPS Drain"
+        },
+        "vi": {
+          hubTitle: "Ứng Dụng Offline Riêng Tư",
+          hubSub: "100% xử lý ngay trên máy. Không đẩy lên cloud, không cần tài khoản, không bẫy thuê bao tuần.",
+          osIos: "Thiết bị: iOS",
+          osAndroid: "Thiết bị: Android",
+          osBoth: "iOS & Android",
+          iosBtn: "Tải trên App Store (iOS)",
+          androidProd: "Google Play (Android)",
+          androidEarly: "Android (Dùng sớm)",
+          androidChipProd: "Android: Đã phát hành",
+          androidChipEarly: "Android: Thử nghiệm kín",
+          details: "Xem chi tiết →",
+          privacy: "Chính sách bảo mật",
+          footer: "Mọi dữ liệu được xử lý và lưu hoàn toàn trên thiết bị của bạn.",
+          snTitle: "SnagSeal: Báo Cáo Ảnh & GPS",
+          snSub: "Báo cáo PDF Trước → Sau 3 chạm kèm dấu GPS, chữ ký & SHA-256",
+          snP1: "100% Offline", snP2: "GPS & SHA-256", snP3: "2 PDF Miễn phí",
+          ssTitle: "ShotSeal: Che Ảnh & Làm Mờ Mặt",
+          ssSub: "Tự động che mặt, mã QR, SĐT, STK & xóa sạch 0 byte EXIF",
+          ssP1: "100% Tại máy", ssP2: "Hủy pixel cứng", ssP3: "0-Byte EXIF",
+          rpTitle: "Sổ Thu Chi Tài Xế: RideProfit",
+          rpSub: "Nhẩm lãi ròng 3 giây, ghi xăng xe & nhắc thay nhớt theo ODO",
+          rpP1: "100% Offline", rpP2: "Không đăng ký", rpP3: "Không hao pin GPS"
+        },
+        "ja": {
+          hubTitle: "高速・安全なオフラインアプリ",
+          hubSub: "100%端末内処理。クラウド送信なし・アカウント不要・月額課金の罠なし。",
+          osIos: "検出: iOS",
+          osAndroid: "検出: Android",
+          osBoth: "iOS & Android",
+          iosBtn: "App Storeでダウンロード (iOS)",
+          androidProd: "Google Play (Android)",
+          androidEarly: "Android (先行テスト)",
+          androidChipProd: "Android: 公開中",
+          androidChipEarly: "Android: 先行テスト中",
+          details: "詳細を見る →",
+          privacy: "プライバシーポリシー",
+          footer: "すべての処理はお使いの端末内で完結します。",
+          snTitle: "SnagSeal: 現場写真・PDF報告書",
+          snSub: "3タップで署名付き施工前後PDF報告書を作成（GPS・SHA-256対応）",
+          snP1: "100%オフライン", snP2: "GPS・SHA-256", snP3: "2件無料",
+          ssTitle: "ShotSeal: 写真モザイク・個人情報隠し",
+          ssSub: "顔・QR・電話・口座を自動隠し＆EXIF 0バイト完全削除",
+          ssP1: "100%端末内", ssP2: "ピクセル完全破壊", ssP3: "EXIF 0バイト",
+          rpTitle: "RideProfit: ドライバー収支＆ODO管理",
+          rpSub: "3秒で実質手取り計算・給油記録＆オイル交換リマインダー",
+          rpP1: "完全オフライン", rpP2: "登録不要", rpP3: "GPS消費ゼロ"
+        },
+        "ko": {
+          hubTitle: "빠르고 안전한 오프라인 앱",
+          hubSub: "100% 기기 내 처리. 서버 전송 없음, 회원가입 없음, 정기 구독 함정 없음.",
+          osIos: "감지됨: iOS",
+          osAndroid: "감지됨: Android",
+          osBoth: "iOS & Android",
+          iosBtn: "App Store에서 다운로드 (iOS)",
+          androidProd: "Google Play (Android)",
+          androidEarly: "Android (사전 체험)",
+          androidChipProd: "Android: 출시됨",
+          androidChipEarly: "Android: 비공개 테스트",
+          details: "자세히 보기 →",
+          privacy: "개인정보 처리방침",
+          footer: "모든 데이터는 사용자의 기기 안에서만 처리됩니다.",
+          snTitle: "SnagSeal: 현장사진 PDF 보고서",
+          snSub: "3탭으로 서명 포함 전→후 비교 PDF 보고서 완성 (GPS·SHA-256)",
+          snP1: "100% 오프라인", snP2: "GPS·SHA-256", snP3: "무료 PDF 2건",
+          ssTitle: "ShotSeal: 사진 모자이크·개인정보 가리기",
+          ssSub: "얼굴·QR·송장·계좌번호 자동 가리기 & EXIF 0바이트 삭제",
+          ssP1: "100% 기기 내", ssP2: "픽셀 완전 파괴", ssP3: "EXIF 0바이트",
+          rpTitle: "RideProfit: 드라이버 수익·지출 기록",
+          rpSub: "3초 순수익 계산, 주유 기록 & ODO 엔진오일 교체 알림",
+          rpP1: "100% 오프라인", rpP2: "가입 불필요", rpP3: "GPS 소모 없음"
+        },
+        "de": {
+          hubTitle: "Schnelle, private Offline-Apps",
+          hubSub: "100 % lokal auf dem Gerät. Kein Cloud-Upload, kein Konto, keine Abo-Fallen.",
+          osIos: "Erkannt: iOS",
+          osAndroid: "Erkannt: Android",
+          osBoth: "iOS & Android",
+          iosBtn: "Im App Store laden (iOS)",
+          androidProd: "Google Play (Android)",
+          androidEarly: "Android (Vorabtest)",
+          androidChipProd: "Android: Live",
+          androidChipEarly: "Android: Vorabtest",
+          details: "Details →",
+          privacy: "Datenschutz",
+          footer: "Alle Daten bleiben vollständig lokal auf Ihrem Gerät.",
+          snTitle: "SnagSeal: Fotoprotokoll & GPS",
+          snSub: "Vorher → Nachher PDF-Berichte offline mit GPS & SHA-256",
+          snP1: "100% Offline", snP2: "GPS & SHA-256", snP3: "2 Gratis-PDFs",
+          ssTitle: "ShotSeal: Screenshot Schwärzen",
+          ssSub: "IBAN, QR, Gesichter & Chats automatisch schwärzen + 0-Byte EXIF",
+          ssP1: "100% Lokal", ssP2: "Pixel-Baked", ssP3: "0-Byte EXIF",
+          rpTitle: "RideProfit: Fahrer-Ausgaben & ODO",
+          rpSub: "Nettolohn in 3 Sek., Kraftstoff & Ölwechsel-Erinnerungen",
+          rpP1: "100% Offline", rpP2: "Ohne Konto", rpP3: "Kein GPS-Akkuverbrauch"
+        },
+        "pt-BR": {
+          hubTitle: "Apps Offline Rápidos e Privados",
+          hubSub: "100% no aparelho. Sem nuvem, sem cadastro e sem armadilhas de assinatura semanal.",
+          osIos: "Detectado: iOS",
+          osAndroid: "Detectado: Android",
+          osBoth: "iOS & Android",
+          iosBtn: "Baixar na App Store (iOS)",
+          androidProd: "Google Play (Android)",
+          androidEarly: "Android (Acesso Antecipado)",
+          androidChipProd: "Android: Disponível",
+          androidChipEarly: "Android: Teste Fechado",
+          details: "Ver detalhes →",
+          privacy: "Privacidade",
+          footer: "Todo o processamento permanece apenas no seu aparelho.",
+          snTitle: "SnagSeal: Relatório de Obra",
+          snSub: "PDF Antes → Depois em 3 toques com carimbo GPS e SHA-256",
+          snP1: "100% Offline", snP2: "GPS & SHA-256", snP3: "2 PDFs Grátis",
+          ssTitle: "ShotSeal: Ocultar Dados e Fotos",
+          ssSub: "Oculte rostos, QR, CPF e dados + remova EXIF para 0 byte",
+          ssP1: "100% No aparelho", ssP2: "Pixels destruídos", ssP3: "EXIF 0-Byte",
+          rpTitle: "RideProfit: Ganhos de Motorista",
+          rpSub: "Lucro líquido em 3s, combustível e alertas de troca de óleo",
+          rpP1: "100% Offline", rpP2: "Sem cadastro", rpP3: "Sem gastar GPS"
+        },
+        "zh-Hant": {
+          hubTitle: "快速、私密的離線工具",
+          hubSub: "100% 本機處理。零雲端上傳、免註冊帳號、無每週訂閱陷阱。",
+          osIos: "偵測裝置：iOS",
+          osAndroid: "偵測裝置：Android",
+          osBoth: "iOS & Android",
+          iosBtn: "前往 App Store 下載 (iOS)",
+          androidProd: "Google Play (Android)",
+          androidEarly: "Android（搶先測試）",
+          androidChipProd: "Android：已上架",
+          androidChipEarly: "Android：封閉測試中",
+          details: "查看詳情 →",
+          privacy: "隱私權政策",
+          footer: "所有資料均完全保留於您的裝置本機處理。",
+          snTitle: "SnagSeal：驗屋與工程照片報告",
+          snSub: "3 步驟產出前後對比 PDF 報告，內建 GPS 與本機 SHA-256",
+          snP1: "100% 離線", snP2: "GPS & SHA-256", snP3: "免費 2 份 PDF",
+          ssTitle: "ShotSeal: 照片馬賽克與個資遮蔽",
+          ssSub: "自動隱藏人臉、QR 碼與個資 + 清除 EXIF 至 0 位元組",
+          ssP1: "100% 本機", ssP2: "不可逆像素銷毀", ssP3: "0 位元組 EXIF",
+          rpTitle: "RideProfit: 司機收支與里程紀錄",
+          rpSub: "3 秒試算淨利、油費紀錄與機油保養里程提醒",
+          rpP1: "100% 離線", rpP2: "免註冊", rpP3: "不耗 GPS 電量"
+        }
+      };
+
+      function resolveLang(raw) {
+        if (!raw) return "en";
+        var n = String(raw).trim().replace("_", "-").toLowerCase();
+        if (n.indexOf("vi") === 0) return "vi";
+        if (n.indexOf("ja") === 0) return "ja";
+        if (n.indexOf("ko") === 0) return "ko";
+        if (n.indexOf("de") === 0) return "de";
+        if (n.indexOf("pt") === 0) return "pt-BR";
+        if (n.indexOf("zh") === 0) return "zh-Hant";
+        return "en";
+      }
+
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      function wireApp(prefix, cfg, lang) {
+        var iosBtn = document.getElementById(prefix + "IosBtn");
+        var andBtn = document.getElementById(prefix + "AndroidBtn");
+        var detBtn = document.getElementById(prefix + "DetailsBtn");
+        var priv = document.getElementById(prefix + "Privacy");
+        var langQs = "?lang=" + encodeURIComponent(lang);
+
+        iosBtn.href = cfg.IOS_URL;
+        andBtn.href = cfg.ANDROID_PRODUCTION ? cfg.ANDROID_PLAY_URL : (cfg.PAGE_URL + langQs);
+        if (cfg.ANDROID_PRODUCTION) {
+          andBtn.setAttribute("rel", "noopener noreferrer");
+        } else {
+          andBtn.removeAttribute("rel");
+        }
+        detBtn.href = cfg.PAGE_URL + langQs;
+        priv.href = cfg.PRIVACY_URL;
+
+        iosBtn.className = "btn " + (isAndroid ? "btn-secondary" : "btn-primary") + (isIOS ? " btn-highlight" : "");
+        andBtn.className = "btn btn-compact " + (isAndroid ? "btn-primary btn-highlight" : "btn-secondary");
+      }
+
+      var buttons = document.querySelectorAll(".lang-btn");
+
+      function setLang(code) {
+        var lang = resolveLang(code);
+        var c = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].classList.toggle("active", buttons[i].getAttribute("data-lang") === lang);
+        }
+
+        document.getElementById("uiOsBadge").textContent = isIOS ? c.osIos : (isAndroid ? c.osAndroid : c.osBoth);
+        document.getElementById("uiHubTitle").textContent = c.hubTitle;
+        document.getElementById("uiHubSub").textContent = c.hubSub;
+        document.getElementById("uiFooterNote").textContent = c.footer;
+
+        document.getElementById("snTitle").textContent = c.snTitle;
+        document.getElementById("snSub").textContent = c.snSub;
+        document.getElementById("snP1").textContent = c.snP1;
+        document.getElementById("snP2").textContent = c.snP2;
+        document.getElementById("snP3").textContent = c.snP3;
+        document.getElementById("snIosText").textContent = c.iosBtn;
+        document.getElementById("snAndroidText").textContent = CONFIG.SNAGSEAL.ANDROID_PRODUCTION ? c.androidProd : c.androidEarly;
+        document.getElementById("snAndroidChip").textContent = CONFIG.SNAGSEAL.ANDROID_PRODUCTION ? c.androidChipProd : c.androidChipEarly;
+        document.getElementById("snDetailsText").textContent = c.details;
+        document.getElementById("snPrivacy").textContent = c.privacy;
+
+        document.getElementById("ssTitle").textContent = c.ssTitle;
+        document.getElementById("ssSub").textContent = c.ssSub;
+        document.getElementById("ssP1").textContent = c.ssP1;
+        document.getElementById("ssP2").textContent = c.ssP2;
+        document.getElementById("ssP3").textContent = c.ssP3;
+        document.getElementById("ssIosText").textContent = c.iosBtn;
+        document.getElementById("ssAndroidText").textContent = CONFIG.SHOTSEAL.ANDROID_PRODUCTION ? c.androidProd : c.androidEarly;
+        document.getElementById("ssAndroidChip").textContent = CONFIG.SHOTSEAL.ANDROID_PRODUCTION ? c.androidChipProd : c.androidChipEarly;
+        document.getElementById("ssDetailsText").textContent = c.details;
+        document.getElementById("ssPrivacy").textContent = c.privacy;
+
+        document.getElementById("rpTitle").textContent = c.rpTitle;
+        document.getElementById("rpSub").textContent = c.rpSub;
+        document.getElementById("rpP1").textContent = c.rpP1;
+        document.getElementById("rpP2").textContent = c.rpP2;
+        document.getElementById("rpP3").textContent = c.rpP3;
+        document.getElementById("rpIosText").textContent = c.iosBtn;
+        document.getElementById("rpAndroidText").textContent = CONFIG.RIDEPROFIT.ANDROID_PRODUCTION ? c.androidProd : c.androidEarly;
+        document.getElementById("rpAndroidChip").textContent = CONFIG.RIDEPROFIT.ANDROID_PRODUCTION ? c.androidChipProd : c.androidChipEarly;
+        document.getElementById("rpDetailsText").textContent = c.details;
+        document.getElementById("rpPrivacy").textContent = c.privacy;
+
+        wireApp("sn", CONFIG.SNAGSEAL, lang);
+        wireApp("ss", CONFIG.SHOTSEAL, lang);
+        wireApp("rp", CONFIG.RIDEPROFIT, lang);
+      }
+
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function () {
+          setLang(this.getAttribute("data-lang"));
+        });
+      }
+
+      setLang(params.get("lang") || navigator.language || "en");
+    })();
+  </script>
+</body>
+</html>

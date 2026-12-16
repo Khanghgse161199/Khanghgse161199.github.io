@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>ShotSeal: Blur &amp; Redact Photo | TapCraft Labs</title>
+  <meta name="description" content="Auto-hide faces, QR codes, card &amp; phone numbers and strip hidden GPS/EXIF to 0 bytes. 100% on-device photo &amp; screenshot privacy shield." />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #0F172A;
+      --border: #1E293B;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --soft: #CBD5E1;
+      --emerald: #10B981;
+      --emerald-hi: #34D399;
+      --emerald-ink: #022C22;
+      --amber: #F59E0B;
+      --amber-soft: #FDE68A;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", "Noto Sans KR", "Noto Sans TC", sans-serif;
+    }
+    html, body {
+      background: radial-gradient(circle at 50% -10%, #134E4A 0%, #0B1120 56%);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+    }
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--soft);
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .back-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .studio-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--emerald-hi);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--emerald-ink);
+    }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.48);
+    }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 17px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #090D16;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.22);
+    }
+    .app-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.26;
+      word-wrap: break-word;
+    }
+    .app-sub {
+      font-size: 12.6px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #D1FAE5;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-size: 14.2px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.3;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .btn:active {
+      transform: scale(0.985);
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--emerald-hi);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-weight: 700;
+    }
+    .btn-highlight {
+      outline: 2px solid var(--emerald-hi);
+      outline-offset: 2px;
+    }
+    .note-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 13px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      font-size: 12.2px;
+      color: var(--amber-soft);
+      line-height: 1.48;
+    }
+    .note-box a {
+      color: var(--emerald-hi);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .features {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.8px;
+      color: var(--soft);
+    }
+    .feat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.42;
+    }
+    .check {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald-hi);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .scope-note {
+      margin-top: 13px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11.8px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .footer a {
+      color: var(--soft);
+      text-decoration: underline;
+    }
+    @media (max-width: 360px) {
+      body { padding: 14px 10px 28px; }
+      .hero-card { padding: 16px 14px; }
+      .app-title { font-size: 17.5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="nav-row">
+        <a class="back-link" id="uiBackLink" href="../index.html">← All Apps</a>
+        <span class="studio-badge">TAPCRAFT LABS</span>
+      </div>
+      <nav class="lang-bar" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">PT</button>
+        <button type="button" class="lang-btn" data-lang="zh-Hant">繁中</button>
+      </nav>
+    </header>
+
+    <section class="hero-card">
+      <div class="app-head">
+        <div class="app-icon" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none">
+            <path d="M18 3L6 8V17.5C6 25.1 11.1 31.8 18 33.8C24.9 31.8 30 25.1 30 17.5V8L18 3Z" fill="#052E24" stroke="#10B981" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="11" y="13" width="14" height="4" rx="1.5" fill="#F8FAFC"/>
+            <rect x="12.5" y="14.2" width="5" height="1.6" rx="0.6" fill="#EF4444"/>
+            <rect x="18.8" y="14.2" width="4.7" height="1.6" rx="0.6" fill="#10B981"/>
+            <rect x="11" y="19.5" width="14" height="3.6" rx="1.4" fill="#34D399"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title" id="uiTitle">ShotSeal: Blur &amp; Redact Photo</h1>
+          <p class="app-sub" id="uiSub">Photo &amp; Screenshot Privacy Shield • Pixel-Baked</p>
+        </div>
+      </div>
+
+      <div class="pills">
+        <span class="pill" id="p1">100% On-Device</span>
+        <span class="pill" id="p2">Zero Cloud</span>
+        <span class="pill" id="p3">0-Byte EXIF</span>
+        <span class="pill" id="p4">No Subscriptions</span>
+      </div>
+
+      <div class="cta-stack" id="ctaStack">
+        <a id="btnIos" class="btn btn-primary" href="https://apps.apple.com/app/id6843886973" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/>
+          </svg>
+          <span id="uiIosLabel">Download on the App Store (iOS)</span>
+        </a>
+
+        <a id="btnAndroid" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=dev.hakhang.shotseal" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+          </svg>
+          <span id="uiAndroidLabel">Get it on Google Play (Android)</span>
+        </a>
+
+        <a id="btnAndroidGroup" class="btn btn-secondary" href="https://groups.google.com/g/testers-community" rel="noopener noreferrer" style="display:none;">
+          <span id="uiGroupLabel">Step 1: Join Early Access Group (Free)</span>
+        </a>
+      </div>
+
+      <div class="note-box" id="androidEarlyBox" style="display:none;"></div>
+
+      <div class="features">
+        <div class="feat-row"><span class="check">✓</span><span id="f1">1-tap on-device detection for faces, QR/barcodes, card &amp; bank numbers, phones, emails and IDs.</span></div>
+        <div class="feat-row"><span class="check">✓</span><span id="f2">Irreversible Pixel-Baked redaction: permanently destroys underlying pixels (cannot be AI-unblurred).</span></div>
+        <div class="feat-row"><span class="check">✓</span><span id="f3">Strips 100% hidden GPS coordinates, camera model &amp; EXIF metadata down to 0 bytes.</span></div>
+        <div class="feat-row"><span class="check">✓</span><span id="f4">3 free clean exports (0 watermark), built-in Demo sample, and optional one-time Lifetime Pro.</span></div>
+      </div>
+
+      <p class="scope-note" id="uiScopeNote">Note: Designed exclusively for Photos &amp; Screenshots (still images). Zero photo library scanning permissions needed.</p>
+    </section>
+
+    <footer class="footer">
+      <a id="uiPrivacy" href="https://khanghgse161199.github.io/shotseal-privacy-policy.html" rel="noopener noreferrer">Privacy Policy</a>
+      • <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>
+      • <span id="uiStorage">100% On-Device</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // SHOTSEAL RELEASE CONFIG (Flip ANDROID_IN_EARLY_ACCESS = false when Play Production opens!)
+      // =========================================================================
+      var CONFIG = {
+        IOS_STORE_URL: "https://apps.apple.com/app/id6843886973",
+        ANDROID_PLAY_URL: "https://play.google.com/store/apps/details?id=dev.hakhang.shotseal",
+        ANDROID_TESTER_GROUP_URL: "https://groups.google.com/g/testers-community",
+        ANDROID_IN_EARLY_ACCESS: true,
+        PRIVACY_URL: "https://khanghgse161199.github.io/shotseal-privacy-policy.html"
+      };
+
+      var COPY = {
+        "en": {
+          back: "← All Apps",
+          title: "ShotSeal: Blur & Redact Photo",
+          sub: "Photo & Screenshot Privacy Shield • Pixel-Baked",
+          p1: "100% On-Device", p2: "Zero Cloud", p3: "0-Byte EXIF", p4: "No Subscriptions",
+          ios: "Download on the App Store (iOS)",
+          androidProd: "Get it on Google Play (Android)",
+          androidEarly: "Step 2: Open Google Play (Android)",
+          groupBtn: "Step 1: Join Android Tester Group (Free)",
+          earlyNote: "Android is in Closed Testing before global public launch. Join the tester group first, then open Google Play to install cleanly.",
+          f1: "1-tap on-device detection for faces, QR/barcodes, card & bank numbers, phones, emails and IDs.",
+          f2: "Irreversible Pixel-Baked redaction: permanently destroys target pixels (cannot be AI-unblurred).",
+          f3: "Strips 100% hidden GPS coordinates, camera model & EXIF metadata down to 0 bytes.",
+          f4: "3 free clean exports (0 watermark), built-in Demo sample, plus optional one-time Lifetime Pro.",
+          scope: "Note: Designed exclusively for Photos & Screenshots (still images). Does not edit videos.",
+          privacy: "Privacy Policy",
+          storage: "100% On-Device"
+        },
+        "vi": {
+          back: "← Tất cả app",
+          title: "ShotSeal: Che Ảnh & Làm Mờ Mặt",
+          sub: "Bảo mật Ảnh & Chụp màn hình • Hủy pixel cứng",
+          p1: "100% Tại máy", p2: "Không Cloud", p3: "0-Byte EXIF", p4: "Không thuê bao",
+          ios: "Tải trên App Store (iOS)",
+          androidProd: "Tải trên Google Play (Android)",
+          androidEarly: "Bước 2: Mở Google Play (Android)",
+          groupBtn: "Bước 1: Tham gia nhóm dùng sớm Android (0đ)",
+          earlyNote: "Bản Android đang trong kỳ thử nghiệm kín 14 ngày trước khi mở công khai. Hãy bấm Bước 1 tham gia nhóm tester, rồi bấm Bước 2 để tải trên Google Play.",
+          f1: "Quét tự động 1 chạm ngay trên máy: Khuôn mặt, Mã QR/vạch, Thẻ, STK, SĐT, Email & CCCD.",
+          f2: "Hủy pixel cứng vĩnh viễn: không thể tăng sáng hay bị AI giải mờ đọc lại thông tin gốc.",
+          f3: "Xóa sạch 100% tọa độ GPS, tên máy, ngày giờ & siêu dữ liệu EXIF ẩn về 0 byte.",
+          f4: "Tặng 3 lượt xuất sạch (0 logo), có sẵn ảnh mẫu Demo & tùy chọn mua đứt Lifetime Pro 1 lần.",
+          scope: "Lưu ý: Chuyên dụng cho Ảnh chụp & Ảnh chụp màn hình (ảnh tĩnh), không chỉnh sửa video.",
+          privacy: "Chính sách bảo mật",
+          storage: "100% Tại máy"
+        },
+        "ja": {
+          back: "← アプリ一覧",
+          title: "ShotSeal: 写真モザイク・個人情報隠し",
+          sub: "写真＆スクショ専用プライバシー保護 • ピクセル完全破壊",
+          p1: "100%端末内", p2: "クラウドなし", p3: "EXIF 0バイト", p4: "サブスクなし",
+          ios: "App Storeでダウンロード (iOS)",
+          androidProd: "Google Playで入手 (Android)",
+          androidEarly: "手順2: Google Playを開く (Android)",
+          groupBtn: "手順1: 先行テストグループに参加（無料）",
+          earlyNote: "Android版は公開前のクローズドテスト中です。手順1でグループ参加後、手順2からGoogle Playでインストールできます。",
+          f1: "顔・QR/バーコード・カード・口座番号・電話・メール・〒を端末内で1タップ自動検出。",
+          f2: "復元不可のピクセル破壊（Pixel-Baked）：AI復元や明るさ調整でも読み取れません。",
+          f3: "隠れたGPS位置情報・機種名・撮影日時などEXIFを0バイトまで完全除去。",
+          f4: "最初の3枚は透かしなしで無料。デモ画像付き・買い切りProプラン対応。",
+          scope: "※ご注意：静止画（写真・スクリーンショット）専用です。動画編集には非対応です。",
+          privacy: "プライバシーポリシー",
+          storage: "100%端末内処理"
+        },
+        "ko": {
+          back: "← 전체 앱",
+          title: "ShotSeal: 사진 모자이크·개인정보 가리기",
+          sub: "사진·스크린샷 전용 프라이버시 보호 • 픽셀 완전 파괴",
+          p1: "100% 기기 내", p2: "서버 전송 없음", p3: "EXIF 0바이트", p4: "구독 없음",
+          ios: "App Store에서 다운로드 (iOS)",
+          androidProd: "Google Play에서 받기 (Android)",
+          androidEarly: "2단계: Google Play 열기 (Android)",
+          groupBtn: "1단계: Android 테스터 그룹 참여 (무료)",
+          earlyNote: "Android 버전은 정식 출시 전 비공개 테스트 중입니다. 1단계 그룹 참여 후 2단계 Google Play 링크로 설치해 주세요.",
+          f1: "얼굴, QR/바코드, 카드·계좌번호, 전화번호, 이메일, 주민번호 패턴을 기기 내에서 1탭 자동 감지.",
+          f2: "복구 불가 픽셀 완전 파괴: 밝기 조절이나 AI 복원 도구로도 원본을 되돌릴 수 없습니다.",
+          f3: "숨겨진 GPS 위치, 기기 모델, 촬영 시각 등 EXIF 메타데이터를 0바이트로 완전 삭제.",
+          f4: "첫 3장 워터마크 없이 무료 저장, 내장 데모 제공 및 1회성 평생 Pro 옵션.",
+          scope: "※ 안내: 사진 및 스크린샷(정지 이미지) 전용이며 동영상 편집은 지원하지 않습니다.",
+          privacy: "개인정보 처리방침",
+          storage: "100% 기기 내 처리"
+        },
+        "de": {
+          back: "← Alle Apps",
+          title: "ShotSeal: Screenshot Schwärzen",
+          sub: "Datenschutz für Fotos & Screenshots • Pixel-Baked",
+          p1: "100% Lokal", p2: "Keine Cloud", p3: "0-Byte EXIF", p4: "Kein Abo",
+          ios: "Im App Store laden (iOS)",
+          androidProd: "Bei Google Play holen (Android)",
+          androidEarly: "Schritt 2: Google Play öffnen (Android)",
+          groupBtn: "Schritt 1: Android-Testgruppe beitreten (Gratis)",
+          earlyNote: "Android befindet sich im geschlossenen Vorabtest. Treten Sie zuerst der Testgruppe bei und öffnen Sie dann Google Play zum Installieren.",
+          f1: "1-Tipp-Erkennung lokal: IBAN, QR/Barcodes, Gesichter, Karten, Telefon, E-Mail & Kennzeichen.",
+          f2: "Unumkehrbare Pixel-Baked-Schwärzung: zerstört Originalpixel dauerhaft (kein KI-Unblur).",
+          f3: "Entfernt 100 % aller versteckten GPS-Daten, Kameramodelle & EXIF-Metadaten auf 0 Byte.",
+          f4: "3 saubere Exporte gratis (0 Wasserzeichen), integrierte Demo & fairer Einmalkauf Pro.",
+          scope: "Hinweis: Ausschließlich für Fotos & Screenshots (Standbilder) — bearbeitet keine Videos.",
+          privacy: "Datenschutzerklärung",
+          storage: "100% Lokal"
+        },
+        "pt-BR": {
+          back: "← Todos os apps",
+          title: "ShotSeal: Ocultar Dados e Fotos",
+          sub: "Privacidade para Fotos & Prints • Pixels Destruídos",
+          p1: "100% No aparelho", p2: "Sem nuvem", p3: "EXIF 0-Byte", p4: "Sem assinatura",
+          ios: "Baixar na App Store (iOS)",
+          androidProd: "Baixar no Google Play (Android)",
+          androidEarly: "Passo 2: Abrir Google Play (Android)",
+          groupBtn: "Passo 1: Entrar no grupo de testes Android (Grátis)",
+          earlyNote: "O Android está em teste fechado antes do lançamento público. Entre no grupo no Passo 1 e depois abra o Google Play no Passo 2 para instalar.",
+          f1: "Detecção local em 1 toque: rostos, QR/códigos, CPF, cartões, telefones, e-mails e IBAN.",
+          f2: "Censura irreversível nos pixels: impossível reverter com aumento de brilho ou IA.",
+          f3: "Remove 100% de GPS oculto, modelo da câmera e metadados EXIF para 0 byte.",
+          f4: "3 exportações grátis limpas (sem marca d'água), exemplo Demo e Pro Vitalício opcional.",
+          scope: "Aviso: Feito exclusivamente para fotos e capturas de tela (imagens estáticas), não edita vídeos.",
+          privacy: "Política de Privacidade",
+          storage: "100% No aparelho"
+        },
+        "zh-Hant": {
+          back: "← 所有應用",
+          title: "ShotSeal: 照片馬賽克與個資遮蔽",
+          sub: "照片與截圖隱私防護 • 不可逆像素銷毀",
+          p1: "100% 本機", p2: "零雲端", p3: "0 位元組 EXIF", p4: "免訂閱",
+          ios: "前往 App Store 下載 (iOS)",
+          androidProd: "前往 Google Play 下載 (Android)",
+          androidEarly: "步驟 2：開啟 Google Play (Android)",
+          groupBtn: "步驟 1：加入 Android 測試群組（免費）",
+          earlyNote: "Android 版正處於公開上架前的封閉測試階段。請先點擊步驟 1 加入測試群組，再點擊步驟 2 前往 Google Play 安裝。",
+          f1: "本機一鍵自動偵測人臉、QR/條碼、卡號、銀行帳號、電話、Email 與證件號碼。",
+          f2: "不可逆像素銷毀：永久覆寫原始像素，無法透過調亮或 AI 去模糊還原。",
+          f3: "100% 清除隱藏 GPS 定位、裝置型號與 EXIF 中繼資料至 0 位元組。",
+          f4: "提供 3 次免費無浮水印匯出、內建範例測試，以及一次買斷終身 Pro 選項。",
+          scope: "備註：專為照片與截圖（靜態圖片）設計，不支援影片編輯。",
+          privacy: "隱私權政策",
+          storage: "100% 本機處理"
+        }
+      };
+
+      function resolveLang(raw) {
+        if (!raw) return "en";
+        var n = String(raw).trim().replace("_", "-").toLowerCase();
+        if (n.indexOf("vi") === 0) return "vi";
+        if (n.indexOf("ja") === 0) return "ja";
+        if (n.indexOf("ko") === 0) return "ko";
+        if (n.indexOf("de") === 0) return "de";
+        if (n.indexOf("pt") === 0) return "pt-BR";
+        if (n.indexOf("zh") === 0) return "zh-Hant";
+        return "en";
+      }
+
+      var params = new URLSearchParams(window.location.search || "");
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      // Optional explicit redirect mode (?auto=1) for direct bio shortlinks
+      if (params.get("auto") === "1") {
+        if (isIOS) {
+          window.location.replace(CONFIG.IOS_STORE_URL);
+          return;
+        }
+        if (isAndroid && !CONFIG.ANDROID_IN_EARLY_ACCESS) {
+          window.location.replace(CONFIG.ANDROID_PLAY_URL);
+          return;
+        }
+      }
+
+      var btnIos = document.getElementById("btnIos");
+      var btnAndroid = document.getElementById("btnAndroid");
+      var btnGroup = document.getElementById("btnAndroidGroup");
+      var ctaStack = document.getElementById("ctaStack");
+      var earlyBox = document.getElementById("androidEarlyBox");
+
+      btnIos.href = CONFIG.IOS_STORE_URL;
+      btnAndroid.href = CONFIG.ANDROID_PLAY_URL;
+      btnGroup.href = CONFIG.ANDROID_TESTER_GROUP_URL;
+      document.getElementById("uiPrivacy").href = CONFIG.PRIVACY_URL;
+
+      if (isAndroid) {
+        if (CONFIG.ANDROID_IN_EARLY_ACCESS) {
+          btnGroup.style.display = "flex";
+          btnGroup.className = "btn btn-primary btn-highlight";
+          btnAndroid.className = "btn btn-secondary";
+          btnIos.className = "btn btn-secondary";
+          ctaStack.appendChild(btnGroup);
+          ctaStack.appendChild(btnAndroid);
+          ctaStack.appendChild(btnIos);
+        } else {
+          btnAndroid.className = "btn btn-primary btn-highlight";
+          btnIos.className = "btn btn-secondary";
+          ctaStack.appendChild(btnAndroid);
+          ctaStack.appendChild(btnIos);
+        }
+      } else if (isIOS) {
+        btnIos.className = "btn btn-primary btn-highlight";
+        btnAndroid.className = "btn btn-secondary";
+      } else if (CONFIG.ANDROID_IN_EARLY_ACCESS) {
+        btnGroup.style.display = "flex";
+        ctaStack.insertBefore(btnGroup, btnAndroid);
+      }
+
+      var langButtons = document.querySelectorAll(".lang-btn");
+
+      function setLang(code) {
+        var lang = resolveLang(code);
+        var c = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+
+        for (var i = 0; i < langButtons.length; i++) {
+          langButtons[i].classList.toggle("active", langButtons[i].getAttribute("data-lang") === lang);
+        }
+
+        document.getElementById("uiBackLink").textContent = c.back;
+        document.getElementById("uiBackLink").href = "../index.html?lang=" + encodeURIComponent(lang);
+        document.getElementById("uiTitle").textContent = c.title;
+        document.getElementById("uiSub").textContent = c.sub;
+        document.getElementById("p1").textContent = c.p1;
+        document.getElementById("p2").textContent = c.p2;
+        document.getElementById("p3").textContent = c.p3;
+        document.getElementById("p4").textContent = c.p4;
+        document.getElementById("uiIosLabel").textContent = c.ios;
+        document.getElementById("uiAndroidLabel").textContent = CONFIG.ANDROID_IN_EARLY_ACCESS ? c.androidEarly : c.androidProd;
+        document.getElementById("uiGroupLabel").textContent = c.groupBtn;
+        document.getElementById("f1").textContent = c.f1;
+        document.getElementById("f2").textContent = c.f2;
+        document.getElementById("f3").textContent = c.f3;
+        document.getElementById("f4").textContent = c.f4;
+        document.getElementById("uiScopeNote").textContent = c.scope;
+        document.getElementById("uiPrivacy").textContent = c.privacy;
+        document.getElementById("uiStorage").textContent = c.storage;
+
+        if (CONFIG.ANDROID_IN_EARLY_ACCESS && !isIOS) {
+          earlyBox.style.display = "block";
+          earlyBox.textContent = c.earlyNote;
+        } else {
+          earlyBox.style.display = "none";
+        }
+      }
+
+      for (var i = 0; i < langButtons.length; i++) {
+        langButtons[i].addEventListener("click", function () {
+          setLang(this.getAttribute("data-lang"));
+        });
+      }
+
+      setLang(params.get("lang") || navigator.language || "en");
+    })();
+  </script>
+</body>
+</html>
