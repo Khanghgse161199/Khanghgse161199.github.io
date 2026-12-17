@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>Move-Out Inspection Photo Report PDF (Protect Security Deposits) | SnagSeal</title>
+  <meta name="description" content="Build a clean, timestamped move-in and move-out inspection photo report PDF on iPhone—100% offline with GPS stamps, Before/After pairs, and local SHA-256 hashes." />
+  <link rel="canonical" href="https://khanghgse161199.github.io/snagseal/move-out-inspection-photo-report/" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TapCraft Labs" />
+  <meta property="og:title" content="Move-Out Inspection Photo Report PDF for Landlords &amp; Tenants" />
+  <meta property="og:description" content="Document move-in and move-out rental condition room by room with GPS, timestamps, vector callouts, signatures, and local SHA-256 photo hashes." />
+  <meta property="og:url" content="https://khanghgse161199.github.io/snagseal/move-out-inspection-photo-report/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Move-Out Inspection Photo Report PDF | SnagSeal" />
+  <meta name="twitter:description" content="Create signed move-in &amp; move-out condition photo PDFs offline on iPhone. 2 free watermark-free PDFs, no account required." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Move-Out Inspection Photo Report PDF: How Landlords and Tenants Document Condition Clearly",
+        "description": "Step-by-step room checklist and offline iPhone workflow to generate clean Before and After move-in and move-out inspection PDF reports.",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "TapCraft Labs",
+          "url": "https://khanghgse161199.github.io/go/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "TapCraft Labs",
+          "url": "https://khanghgse161199.github.io/go/"
+        },
+        "mainEntityOfPage": "https://khanghgse161199.github.io/snagseal/move-out-inspection-photo-report/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SnagSeal: Photo Report & GPS",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "iOS 15.0 or later",
+        "downloadUrl": "https://apps.apple.com/app/id6846974812",
+        "url": "https://khanghgse161199.github.io/go/snagseal/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is a single move-out PDF better than sending loose photos in a text message?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Messaging apps compress photos, strip metadata, and scatter images across long chat threads without room labels or timestamps. A structured A4 PDF pairs each move-in and move-out photo side by side with dates, location labels, arrows pointing to wear or damage, and optional dual signatures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a tenant use SnagSeal free for a single apartment move-out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. SnagSeal includes a built-in Demo project to practice and 2 free clean, watermark-free PDF exports (up to 6 photos per PDF) with zero credit card or account sign-up. Larger whole-house walkthroughs up to 50 photos per PDF and dual signatures are available in optional Annual or one-time Lifetime Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a local SHA-256 hash make my move-out report legally notarized?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Local SHA-256 hashes, timestamps, and GPS stamps are on-device workflow documentation records that let you verify whether a photo file's bytes changed since capture or import. They do not replace independent third-party legal notarization."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does SnagSeal upload tenant or property photos to a cloud server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. All photos, annotations, signatures, and PDFs stay 100% on your iPhone until you choose to email or share the finished PDF yourself."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #0F172A;
+      --border: #1E293B;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --soft: #CBD5E1;
+      --emerald: #10B981;
+      --emerald-hi: #34D399;
+      --emerald-ink: #022C22;
+      --amber-soft: #FDE68A;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html, body {
+      background: radial-gradient(circle at 50% -8%, #134E4A 0%, #0B1120 48%);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      padding: 18px 14px 48px;
+      display: flex;
+      justify-content: center;
+    }
+    .page {
+      width: 100%;
+      max-width: 780px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--soft);
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .chip-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--emerald-hi);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-hi);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--soft);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.3;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--emerald-hi);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-weight: 700;
+    }
+    .btn-secondary:hover {
+      border-color: var(--emerald);
+    }
+    .status-strip {
+      font-size: 12px;
+      color: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 11px;
+      padding: 9px 12px;
+      line-height: 1.48;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--emerald-hi);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    p {
+      font-size: 14.2px;
+      color: var(--soft);
+      line-height: 1.66;
+      margin-bottom: 11px;
+    }
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--soft);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+    li {
+      margin-bottom: 7px;
+    }
+    strong {
+      color: var(--text);
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .room-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .room-box h3 {
+      margin-top: 0;
+      font-size: 14px;
+    }
+    .room-box ul {
+      margin-bottom: 0;
+      font-size: 13px;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    details.faq-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--emerald-hi);
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+    .faq-ans {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 13.4px;
+      color: var(--soft);
+      line-height: 1.58;
+    }
+    .scope-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .related-link {
+      display: block;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+    .related-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .related-link span {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    footer a {
+      color: var(--soft);
+      text-decoration: underline;
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 22px; }
+      .hero, .card { padding: 17px 15px; }
+      .checklist-grid, .related-grid { grid-template-columns: 1fr; }
+      .cta-row .btn { width: 100%; }
+    }
+    @media (max-width: 360px) {
+      body { padding: 14px 10px 36px; }
+      h1 { font-size: 20px; }
+      h2 { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav" aria-label="Breadcrumb navigation">
+      <div class="nav-links">
+        <a class="chip-link" href="../../go/snagseal/index.html">← SnagSeal Overview</a>
+        <a class="chip-link" href="../verify-photo-sha256/index.html">Free SHA-256 Verifier</a>
+      </div>
+      <span class="brand-pill">TAPCRAFT LABS</span>
+    </nav>
+
+    <header class="hero">
+      <div class="kicker">Landlord &amp; Tenant Handover Guide</div>
+      <h1>Move-Out Inspection Photo Report PDF: Document Rental Condition &amp; Protect Security Deposits</h1>
+      <p class="lead">Security deposit disagreements rarely happen because people want a fight—they happen because 40 unlabeled camera-roll photos sit scattered across text threads with stripped dates and no side-by-side baseline. A single clean, dated Before &amp; After PDF settles the record in minutes.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6846974812" rel="noopener noreferrer">Download SnagSeal on App Store (iOS)</a>
+        <a class="btn btn-secondary" href="../../go/snagseal/index.html">Explore SnagSeal Details →</a>
+      </div>
+      <div class="status-strip">
+        <strong>Platform availability:</strong> Live now on the Apple App Store for iPhone (iOS 15+) in <strong>147 countries/regions outside the EU</strong> (App ID 6846974812). Android is currently in Google Play Closed Testing ahead of public release.
+      </div>
+    </header>
+
+    <article class="card">
+      <h2>Why Loose Camera Roll Photos Fail at Move-Out</h2>
+      <p>Whether you are a tenant handing back keys after a 12-month lease or an independent landlord turning over a rental unit, unstructured phone photos create three immediate gaps:</p>
+      <ul>
+        <li><strong>No clear baseline comparison:</strong> Scrolling back a full year in a phone gallery to match a chipped baseboard or carpet stain against move-in day is slow and hard to share clearly.</li>
+        <li><strong>Compressed images without context:</strong> Texting photos often strips capture timestamps and blurs fine scuffs, while leaving out which room or closet each image shows.</li>
+        <li><strong>No sign-off record:</strong> Without a shared PDF document summarizing room status and optional handwritten signatures at handover, memories diverge days later when keys are already returned.</li>
+      </ul>
+      <p>With <strong>SnagSeal</strong>, you build an organized room-by-room condition report directly on your iPhone—100% offline, with no account sign-up and zero cloud uploads of private home interiors.</p>
+    </article>
+
+    <article class="card">
+      <h2>Essential Move-In / Move-Out Photo Checklist</h2>
+      <p>Walk the unit clockwise and capture wide-angle room shots first, then close-ups of any pre-existing scuffs, chipped tile, or cleaned appliances. Pair move-in and move-out shots in SnagSeal to generate an instant two-column PDF:</p>
+      <div class="checklist-grid">
+        <div class="room-box">
+          <h3>Kitchen &amp; Appliances</h3>
+          <ul>
+            <li>Countertops, backsplash grout, and sink edges</li>
+            <li>Inside oven racks, stovetop burners, and range hood filter</li>
+            <li>Refrigerator shelves, freezer gasket, and under-sink pipes</li>
+            <li>Cabinet doors, hinges, and flooring seams</li>
+          </ul>
+        </div>
+        <div class="room-box">
+          <h3>Bathrooms &amp; Plumbing</h3>
+          <ul>
+            <li>Tub/shower caulking, glass door mineral marks, and drain</li>
+            <li>Vanity top, mirror corners, and faucet aerator</li>
+            <li>Toilet base seal and drywall around exhaust fan</li>
+            <li>Towel bars, hooks, and tile grout lines</li>
+          </ul>
+        </div>
+        <div class="room-box">
+          <h3>Living Areas &amp; Bedrooms</h3>
+          <ul>
+            <li>Walls under natural light (nail holes, paint scuffs)</li>
+            <li>Baseboards, door frames, and closet sliding tracks</li>
+            <li>Carpet traffic lanes, hardwood scratches, and window blinds</li>
+            <li>Light fixtures, outlets, and thermostat reading</li>
+          </ul>
+        </div>
+        <div class="room-box">
+          <h3>Keys, Meters &amp; Exterior</h3>
+          <ul>
+            <li>All keys, fobs, mailbox keys, and garage remotes on a counter</li>
+            <li>Electric, gas, and water utility meter dials on handover day</li>
+            <li>Patio, balcony floor, storage locker, and parking stall</li>
+            <li>HVAC filter slot and laundry hookup area</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>How SnagSeal Turns Your Walkthrough Into a Clean PDF</h2>
+      <ol>
+        <li><strong>Pair Move-In and Move-Out Shots:</strong> Import move-in photos via the private system photo picker (no broad photo-library scanning required) and capture move-out photos side by side. Drag the live split slider on screen during the walkthrough to review differences together.</li>
+        <li><strong>Stamp Date, Time, GPS &amp; Room Label:</strong> Burn visible date/time stamps, room names, and status badges (Open, Fixed, Pass) onto each frame. Underground garages or thick apartment walls will never freeze capture thanks to a 4-second GPS timeout.</li>
+        <li><strong>Mark Exact Spots with Vector Arrows:</strong> Circle pre-existing drywall marks or cleaned oven racks with crisp vector arrows and 1-tap Undo so nobody guesses what the photo highlights.</li>
+        <li><strong>Local SHA-256 Photo Hash &amp; On-Site Sign-Off:</strong> SnagSeal computes each original photo's SHA-256 fingerprint locally on your device. Anyone receiving the PDF can double-check a photo file offline using SnagSeal or our free browser-local <a href="../verify-photo-sha256/index.html" style="color:#6EE7B7;">SHA-256 Photo Verifier</a>. Optional Pro adds handwritten landlord &amp; tenant signatures directly onto the PDF.</li>
+      </ol>
+      <p>Try the workflow with zero commitment: open the built-in <strong>Sample Demo</strong> immediately, then export <strong>2 clean, watermark-free PDFs</strong> (up to 6 photos each) free with no card required. For full multi-room properties (up to 50 photos per PDF + dual signatures + custom company header), choose transparent Annual Pro or one-time Lifetime Pro—and your exported PDFs remain readable offline forever.</p>
+      <div class="cta-row" style="margin-top:14px;">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6846974812" rel="noopener noreferrer">Download SnagSeal on App Store</a>
+        <a class="btn btn-secondary" href="../verify-photo-sha256/index.html">Verify a Photo SHA-256 Free →</a>
+      </div>
+      <div class="scope-box">
+        <strong>Honest Scope Note:</strong> SnagSeal is an offline photo documentation tool. Timestamps, GPS coordinates, and local SHA-256 hashes reflect on-device sensor data and file bytes at capture or import for practical handover record-keeping; they do not replace independent third-party legal notarization.
+      </div>
+    </article>
+
+    <section class="card" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why use a PDF report instead of texting move-out photos?</summary>
+          <p class="faq-ans">Text messages compress resolution, strip EXIF timestamps, and scramble photo order. A SnagSeal PDF keeps every room labeled, dated, paired side by side, and easy to archive or email in one attachment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use SnagSeal free for a one-time apartment move-out?</summary>
+          <p class="faq-ans">Yes. You get 2 clean, watermark-free PDF reports (up to 6 photos per PDF) completely free with no card or login required, plus a built-in Demo project. For full 20–50 photo house walkthroughs and dual signatures, optional Annual or one-time Lifetime Pro is available with zero trial traps.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are my home photos uploaded to any cloud server?</summary>
+          <p class="faq-ans">No. SnagSeal runs 100% locally on your iPhone with no account and no external file server. You decide who receives your exported PDF.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is SnagSeal available on Android yet?</summary>
+          <p class="faq-ans">SnagSeal is live now on the Apple App Store for iPhone (iOS 15+) in 147 countries/regions outside the EU. The Android edition is currently in Google Play Closed Testing ahead of public launch.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Related Guides">
+      <h2>More SnagSeal Guides &amp; Free Tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="../offline-punch-list-pdf-iphone/index.html">
+          Offline Punch List PDF App for iPhone
+          <span>Field defect &amp; walkthrough PDFs in zero-signal basements.</span>
+        </a>
+        <a class="related-link" href="../contractor-before-after-photo-app/index.html">
+          Contractor Before &amp; After Photo App
+          <span>Signed closeout PDFs for HVAC, plumbing, electrical &amp; cleaning.</span>
+        </a>
+        <a class="related-link" href="../verify-photo-sha256/index.html">
+          Free Offline Photo SHA-256 Verifier
+          <span>Check or compare photo SHA-256 hashes locally in your browser.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <a href="../../go/snagseal/index.html">SnagSeal Home</a> •
+      <a href="../../go/index.html">TapCraft Labs</a> •
+      <a href="../../snagseal-privacy-policy.html">Privacy Policy</a> •
+      <a href="../../snagseal-terms.html">Terms of Use</a> •
+      <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>Offline Punch List PDF App for iPhone (No Cloud Subscription) | SnagSeal</title>
+  <meta name="description" content="Create clean, GPS-stamped Before &amp; After punch list PDF reports 100% offline on iPhone. No login, no underground signal freeze, and no mandatory monthly cloud fee." />
+  <link rel="canonical" href="https://khanghgse161199.github.io/snagseal/offline-punch-list-pdf-iphone/" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TapCraft Labs" />
+  <meta property="og:title" content="Offline Punch List PDF App for iPhone (No Cloud Subscription)" />
+  <meta property="og:description" content="How solo inspectors, site supervisors, and contractors export signed Before &amp; After punch list PDFs offline in basements and remote sites." />
+  <meta property="og:url" content="https://khanghgse161199.github.io/snagseal/offline-punch-list-pdf-iphone/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Offline Punch List PDF App for iPhone | SnagSeal" />
+  <meta name="twitter:description" content="Generate clean A4 punch list &amp; snag list PDFs offline on iPhone with GPS, timestamps, arrows, signatures, and local SHA-256 hashes." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Offline Punch List PDF App for iPhone: How to Document Site Walkthroughs Without Signal or Monthly Cloud Fees",
+        "description": "A practical guide to building crisp, GPS-stamped Before and After punch list PDF reports offline on iPhone using SnagSeal.",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "TapCraft Labs",
+          "url": "https://khanghgse161199.github.io/go/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "TapCraft Labs",
+          "url": "https://khanghgse161199.github.io/go/"
+        },
+        "mainEntityOfPage": "https://khanghgse161199.github.io/snagseal/offline-punch-list-pdf-iphone/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SnagSeal: Photo Report & GPS",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "iOS 15.0 or later",
+        "downloadUrl": "https://apps.apple.com/app/id6846974812",
+        "url": "https://khanghgse161199.github.io/go/snagseal/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do most punch list apps fail in basements or concrete mechanical rooms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cloud-first field apps try to upload high-resolution photos or query live map APIs while you shoot. When cellular bars drop inside basements, garages, or concrete cores, queues stall or cameras hang waiting on GPS locks. SnagSeal keeps 100% of storage and PDF rendering on-device and uses a 4-second GPS timeout so capture never freezes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many photos fit into a single punch list PDF without crashing iPhone memory?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free tier exports 2 clean, watermark-free PDFs with up to 6 photos (3 Before/After pairs) per report. Optional Pro plans unlock unlimited PDFs and up to 50 photos per PDF using streaming image downsampling and automatic optimization for reports over 25 photos so files stay compact and email-friendly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can clients verify that a punch list photo was not edited after the walkthrough?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. SnagSeal calculates a local SHA-256 hash of each original photo on your iPhone at capture or import and records it in the PDF report. Anyone can check the photo file offline inside SnagSeal or in the free browser-local SHA-256 verifier tool. Note that this is local workflow documentation, not third-party legal notarization."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SnagSeal available on both iOS and Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SnagSeal is live now on the Apple App Store for iPhone across 147 countries and regions outside the EU. The Android version is currently in Google Play Closed Testing ahead of public release."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #0F172A;
+      --border: #1E293B;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --soft: #CBD5E1;
+      --emerald: #10B981;
+      --emerald-hi: #34D399;
+      --emerald-ink: #022C22;
+      --amber-soft: #FDE68A;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html, body {
+      background: radial-gradient(circle at 50% -8%, #134E4A 0%, #0B1120 48%);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      padding: 18px 14px 48px;
+      display: flex;
+      justify-content: center;
+    }
+    .page {
+      width: 100%;
+      max-width: 780px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--soft);
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .chip-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--emerald-hi);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-hi);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--soft);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.3;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--emerald-hi);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-weight: 700;
+    }
+    .btn-secondary:hover {
+      border-color: var(--emerald);
+    }
+    .status-strip {
+      font-size: 12px;
+      color: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 11px;
+      padding: 9px 12px;
+      line-height: 1.48;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--emerald-hi);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    p {
+      font-size: 14.2px;
+      color: var(--soft);
+      line-height: 1.66;
+      margin-bottom: 11px;
+    }
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--soft);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+    li {
+      margin-bottom: 7px;
+    }
+    strong {
+      color: var(--text);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .mini-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .mini-box h3 {
+      margin-top: 0;
+      font-size: 14px;
+    }
+    .mini-box p {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 300px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--emerald-hi);
+      font-weight: 800;
+    }
+    td {
+      color: var(--soft);
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    details.faq-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--emerald-hi);
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+    .faq-ans {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 13.4px;
+      color: var(--soft);
+      line-height: 1.58;
+    }
+    .scope-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .related-link {
+      display: block;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+    .related-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .related-link span {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    footer a {
+      color: var(--soft);
+      text-decoration: underline;
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 22px; }
+      .hero, .card { padding: 17px 15px; }
+      .grid-2, .related-grid { grid-template-columns: 1fr; }
+      .cta-row .btn { width: 100%; }
+    }
+    @media (max-width: 360px) {
+      body { padding: 14px 10px 36px; }
+      h1 { font-size: 20px; }
+      h2 { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav" aria-label="Breadcrumb navigation">
+      <div class="nav-links">
+        <a class="chip-link" href="../../go/snagseal/index.html">← SnagSeal Overview</a>
+        <a class="chip-link" href="../verify-photo-sha256/index.html">Free SHA-256 Verifier</a>
+      </div>
+      <span class="brand-pill">TAPCRAFT LABS</span>
+    </nav>
+
+    <header class="hero">
+      <div class="kicker">iPhone Field Documentation Guide</div>
+      <h1>Offline Punch List PDF App for iPhone — No Signal Required, No Cloud Subscription</h1>
+      <p class="lead">If you walk mechanical rooms, basements, parking decks, or rural build sites, cloud-only punch list tools slow you down right when you need to finish and leave. Here is how to build clean, signed Before &amp; After punch list PDFs completely offline on your iPhone in three taps.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6846974812" rel="noopener noreferrer">Download SnagSeal on App Store (iOS)</a>
+        <a class="btn btn-secondary" href="../../go/snagseal/index.html">Open SnagSeal Hub &amp; Details →</a>
+      </div>
+      <div class="status-strip">
+        <strong>Platform availability:</strong> Live now on the Apple App Store for iPhone (iOS 15+) in <strong>147 countries/regions outside the EU</strong> (App ID 6846974812). Android is currently in Google Play Closed Testing ahead of public launch.
+      </div>
+    </header>
+
+    <article class="card">
+      <h2>Why Cloud Punch List Apps Break Down on Real Job Sites</h2>
+      <p>Most construction and property inspection software is designed for large office teams that pay per-seat monthly subscriptions to sync gigabytes of photos into a corporate cloud portal. That architecture works fine at a desk with fiber Wi-Fi, but solo inspectors, site supervisors, and handover technicians run into three recurring headaches in the field:</p>
+      <ul>
+        <li><strong>Zero-signal dead zones:</strong> Concrete basements, elevator shafts, utility closets, and unfinished high-rises block cellular uploads. Apps that wait for a server response stall your photo queue or drop captions.</li>
+        <li><strong>GPS lock hangs:</strong> Standard camera overlays wait indefinitely for a satellite fix indoors, making the shutter lag while the client or superintendent is standing next to you.</li>
+        <li><strong>Subscription bloat for simple PDFs:</strong> Paying heavy monthly team fees just to send a two-page Before &amp; After PDF closeout sheet makes zero sense for independent operators.</li>
+      </ul>
+      <p><strong>SnagSeal</strong> flips the workflow to 100% local-first execution. There is no account creation, no background photo syncing, and no broad gallery scan permission. You open the app, capture or pick your site photos, annotate defects, and generate a crisp A4 PDF directly on your iPhone.</p>
+    </article>
+
+    <article class="card">
+      <h2>3-Tap Offline Punch List Workflow on iPhone</h2>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h3>1. Capture Instant Before → After Pairs</h3>
+          <p>Log defects and completed fixes together in matched pairs. Use the live draggable split slider right on your screen to show the exact repair to a project manager or homeowner before exporting.</p>
+        </div>
+        <div class="mini-box">
+          <h3>2. Burn GPS, Timestamp &amp; Vector Markup</h3>
+          <p>Automatically stamp coordinates, accuracy radius, local/UTC time, room location, and status tags (Open, Fixed, Pass). A built-in 4-second GPS timeout ensures your camera never hangs underground.</p>
+        </div>
+        <div class="mini-box">
+          <h3>3. Add Local SHA-256 Integrity Hash</h3>
+          <p>At capture or import, SnagSeal computes the original file's 64-character SHA-256 hash locally on your iPhone so you or your client can later verify zero post-capture byte edits.</p>
+        </div>
+        <div class="mini-box">
+          <h3>4. Export Clean A4 PDF &amp; Sign On-Site</h3>
+          <p>Output structured two-column A4 PDFs ready for email or messaging apps. Optional Pro unlocks dual handwritten vector signatures, custom company header &amp; logo, and up to 50 photos per PDF.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>What Makes a Client-Ready Punch List PDF</h2>
+      <p>A punch list only gets work approved quickly when the recipient can scan every defect and resolution in seconds without zooming through twenty loose chat images. A well-structured closeout PDF should include:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Report Element</th>
+              <th>Why It Prevents Callbacks</th>
+              <th>How SnagSeal Handles It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Side-by-Side Before &amp; After</strong></td>
+              <td>Eliminates ambiguity about whether a snag was truly resolved.</td>
+              <td>Dedicated 2-column A4 layout with matched captions (up to 2 clean lines per image).</td>
+            </tr>
+            <tr>
+              <td><strong>Room &amp; Status Tags</strong></td>
+              <td>Lets subcontractors filter open items from passed items immediately.</td>
+              <td>Location notes plus color-coded Open, Fixed, and Pass status badges.</td>
+            </tr>
+            <tr>
+              <td><strong>Vector Arrows &amp; Callouts</strong></td>
+              <td>Highlights hairline cracks, loose conduits, or leaks clearly on small screens.</td>
+              <td>Fast vector arrows, circles, rectangles, and freehand marks with 1-tap Undo.</td>
+            </tr>
+            <tr>
+              <td><strong>Compact File Size</strong></td>
+              <td>Prevents email attachment bounces on 48MP iPhone camera shots.</td>
+              <td>Streaming downsampling with automatic 1080px optimization above 25 photos.</td>
+            </tr>
+            <tr>
+              <td><strong>Local SHA-256 Log</strong></td>
+              <td>Provides a clear on-device audit trail for photo file integrity.</td>
+              <td>Short hash on free PDFs; full 64-char SHA-256 table frame in Pro.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Want to test the layout before your next walkthrough? SnagSeal ships with a realistic <strong>built-in Sample Demo project</strong> (complete with Before/After pairs, GPS stamps, annotations, and sample PDF export) that does not touch your free quota.</p>
+    </article>
+
+    <article class="card">
+      <h2>Transparent Free Tier &amp; Fair Pricing (No Free-Trial Trap)</h2>
+      <p>Many utility apps advertise as free, then force you into a credit-card trial before you can inspect a single output file. SnagSeal takes a straightforward approach:</p>
+      <ul>
+        <li><strong>Free Plan (No Card Required):</strong> Export <strong>2 clean, watermark-free PDF reports</strong> (up to 6 photos / 3 Before-and-After pairs per PDF), plus unlimited exploration of the built-in Demo project.</li>
+        <li><strong>Optional Pro (Annual or One-Time Lifetime):</strong> Unlock unlimited PDFs, up to 50 photos per PDF, dual handwritten inspector &amp; client signatures, custom company name and logo header, full SHA-256 integrity table, and zero ads.</li>
+        <li><strong>Old PDFs Never Locked:</strong> Every PDF you export remains saved, readable, and shareable offline forever—even if you never renew an annual plan.</li>
+      </ul>
+      <div class="cta-row" style="margin-top:14px;">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6846974812" rel="noopener noreferrer">Get SnagSeal Free on iPhone</a>
+        <a class="btn btn-secondary" href="../verify-photo-sha256/index.html">Try Free Browser SHA-256 Verifier →</a>
+      </div>
+      <div class="scope-box">
+        <strong>Honest Scope Note:</strong> SnagSeal is an offline photo documentation tool. Timestamps, GPS coordinates, and local SHA-256 hashes reflect on-device sensor data and file bytes at the time of capture or import for practical workflow record-keeping; they do not replace independent third-party legal notarization.
+      </div>
+    </article>
+
+    <section class="card" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why do cloud punch list apps stall in basements or concrete plant rooms?</summary>
+          <p class="faq-ans">Cloud apps attempt live photo uploads or server API calls during capture. SnagSeal processes photos, markup, hashes, and PDFs 100% locally on your iPhone and caps GPS waits at 4 seconds so your workflow never stalls underground.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How many photos can I put in one punch list PDF?</summary>
+          <p class="faq-ans">Free exports support up to 6 photos (3 complete Before/After pairs) across 2 clean, watermark-free PDFs. Optional Pro plans support up to 50 photos per PDF with automatic image optimization so email attachments stay light.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can someone verify a SHA-256 hash printed in a SnagSeal PDF?</summary>
+          <p class="faq-ans">They can verify the original photo file offline inside SnagSeal's Verify screen or drop the photo into our free browser-local <a href="../verify-photo-sha256/index.html" style="color:#6EE7B7;">Photo SHA-256 Verifier</a> (zero server uploads).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where is SnagSeal available right now?</summary>
+          <p class="faq-ans">SnagSeal is live now on the Apple App Store for iPhone (iOS 15+) in 147 countries and regions outside the EU. The Android version is currently in Google Play Closed Testing.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Related Guides">
+      <h2>More SnagSeal Guides &amp; Free Tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="../move-out-inspection-photo-report/index.html">
+          Move-Out Inspection Photo Report PDF
+          <span>Room-by-room rental handover guide for landlords &amp; tenants.</span>
+        </a>
+        <a class="related-link" href="../contractor-before-after-photo-app/index.html">
+          Contractor Before &amp; After Photo App
+          <span>Fast closeout PDFs for HVAC, plumbing, electrical &amp; cleaning pros.</span>
+        </a>
+        <a class="related-link" href="../verify-photo-sha256/index.html">
+          Free Offline Photo SHA-256 Verifier
+          <span>Check or compare photo SHA-256 hashes locally in your browser.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <a href="../../go/snagseal/index.html">SnagSeal Home</a> •
+      <a href="../../go/index.html">TapCraft Labs</a> •
+      <a href="../../snagseal-privacy-policy.html">Privacy Policy</a> •
+      <a href="../../snagseal-terms.html">Terms of Use</a> •
+      <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>

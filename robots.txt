@@ -1,0 +1,42 @@
+# TapCraft Labs Public Site Crawler Rules
+User-agent: *
+Allow: /go/
+Allow: /snagseal/
+Allow: /snagseal-privacy-policy.html
+Allow: /snagseal-terms.html
+Allow: /app-ads.txt
+Disallow: /go/rideprofit/
+Disallow: /go/shotseal/
+
+# Explicitly welcome Google & AI Search crawlers for public SnagSeal pages
+User-agent: Googlebot
+Allow: /go/
+Allow: /snagseal/
+Disallow: /go/rideprofit/
+Disallow: /go/shotseal/
+
+User-agent: OAI-SearchBot
+Allow: /go/
+Allow: /snagseal/
+Disallow: /go/rideprofit/
+Disallow: /go/shotseal/
+
+User-agent: GPTBot
+Allow: /go/
+Allow: /snagseal/
+Disallow: /go/rideprofit/
+Disallow: /go/shotseal/
+
+User-agent: PerplexityBot
+Allow: /go/
+Allow: /snagseal/
+Disallow: /go/rideprofit/
+Disallow: /go/shotseal/
+
+User-agent: ClaudeBot
+Allow: /go/
+Allow: /snagseal/
+Disallow: /go/rideprofit/
+Disallow: /go/shotseal/
+
+Sitemap: https://khanghgse161199.github.io/sitemap.xml

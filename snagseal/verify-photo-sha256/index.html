@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>Free Offline Photo SHA-256 Hash Verifier &amp; Compare Tool (0 Upload) | SnagSeal</title>
+  <meta name="description" content="Compute any photo's exact SHA-256 hash locally in your browser with zero server upload. Verify a SnagSeal PDF photo hash or compare two photos byte-for-byte offline." />
+  <link rel="canonical" href="https://khanghgse161199.github.io/snagseal/verify-photo-sha256/" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TapCraft Labs" />
+  <meta property="og:title" content="Free Offline Photo SHA-256 Hash Verifier &amp; Compare Tool" />
+  <meta property="og:description" content="100% browser-local Web Crypto SHA-256 photo verifier. Zero uploads—verify SnagSeal PDF photo hashes or compare 2 photos byte-for-byte instantly." />
+  <meta property="og:url" content="https://khanghgse161199.github.io/snagseal/verify-photo-sha256/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free Offline Photo SHA-256 Verifier (Zero Upload) | SnagSeal" />
+  <meta name="twitter:description" content="Verify any photo's SHA-256 fingerprint locally in your browser using Web Crypto API. Compatible 100% with SnagSeal PDF reports." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Offline Photo SHA-256 Hash Verifier & Compare Tool",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any (Modern Web Browser)",
+        "url": "https://khanghgse161199.github.io/snagseal/verify-photo-sha256/",
+        "browserRequirements": "Requires JavaScript and Web Crypto API",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side browser tool using Web Crypto API (crypto.subtle.digest('SHA-256')) to compute photo SHA-256 hashes, verify hashes from SnagSeal PDF reports, and compare two photo files byte-for-byte with zero uploads.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "TapCraft Labs",
+          "url": "https://khanghgse161199.github.io/go/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server when I check their SHA-256 hash here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your file is read locally in browser memory and hashed directly on your device using the standard Web Crypto API (crypto.subtle.digest('SHA-256')). Zero bytes leave your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this web tool produce the exact same SHA-256 hash as the SnagSeal iPhone app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both compute standard lowercase 64-character SHA-256 over the raw file bytes and normalize pasted hashes by ignoring spaces, hyphens, colons, and letter casing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did two visually identical photos produce different SHA-256 hashes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SHA-256 checks exact file bytes. If a photo was re-saved, cropped, compressed by a messaging app, or had even a single EXIF metadata byte modified, its SHA-256 hash will change completely."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does SHA-256 verification act as legal notarization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Local SHA-256 hashing is a practical workflow documentation tool that detects post-capture byte edits; it does not replace independent third-party legal notarization."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #0F172A;
+      --border: #1E293B;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --soft: #CBD5E1;
+      --emerald: #10B981;
+      --emerald-hi: #34D399;
+      --emerald-ink: #022C22;
+      --red: #EF4444;
+      --red-soft: #FCA5A5;
+      --amber: #F59E0B;
+      --amber-soft: #FDE68A;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html, body {
+      background: radial-gradient(circle at 50% -8%, #134E4A 0%, #0B1120 48%);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      padding: 18px 14px 48px;
+      display: flex;
+      justify-content: center;
+    }
+    .page {
+      width: 100%;
+      max-width: 820px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--soft);
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .chip-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--emerald-hi);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44);
+      margin-bottom: 16px;
+    }
+    .kicker {
+      font-size: 11.2px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-hi);
+      margin-bottom: 7px;
+    }
+    h1 {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.018em;
+      margin-bottom: 9px;
+    }
+    .lead {
+      font-size: 14.2px;
+      color: var(--soft);
+      line-height: 1.58;
+    }
+    .privacy-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 13px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #D1FAE5;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tool-shell {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .tab-btn.active {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+    }
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+    .drop-zone {
+      position: relative;
+      border: 2px dashed var(--border-strong);
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--emerald-hi);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .drop-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .drop-sub {
+      font-size: 12.4px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+    .mini-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .mini-btn:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .result-box {
+      margin-top: 15px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      display: none;
+    }
+    .result-box.visible {
+      display: block;
+    }
+    .file-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #020617;
+      flex-shrink: 0;
+      display: none;
+    }
+    .thumb.visible {
+      display: block;
+    }
+    .file-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .file-name {
+      font-size: 13.8px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .file-stats {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .hash-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-hi);
+      margin-bottom: 5px;
+    }
+    .hash-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #ECFDF5;
+      background: #020617;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 10px 11px;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+    .short-fp {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .short-fp code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--emerald-hi);
+      font-weight: 700;
+    }
+    .input-group {
+      margin-top: 15px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 12.6px;
+      font-weight: 700;
+      color: var(--soft);
+      margin-bottom: 6px;
+    }
+    .hash-input {
+      width: 100%;
+      background: #020617;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .hash-input:focus {
+      border-color: var(--emerald-hi);
+    }
+    .verdict {
+      margin-top: 12px;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 13.2px;
+      font-weight: 700;
+      line-height: 1.48;
+      display: none;
+    }
+    .verdict.visible {
+      display: block;
+    }
+    .verdict.ok {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #D1FAE5;
+    }
+    .verdict.bad {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: var(--red-soft);
+    }
+    .verdict.warn {
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: var(--amber-soft);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .compare-col {
+      min-width: 0;
+    }
+    .col-head {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--emerald-hi);
+      margin-bottom: 7px;
+    }
+    .cta-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13) 0%, #111827 62%);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+    .cta-card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .cta-card p {
+      font-size: 13.8px;
+      color: var(--soft);
+      line-height: 1.58;
+      margin-bottom: 13px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 17px;
+      border-radius: 13px;
+      font-size: 13.8px;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.3;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--emerald-hi);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-weight: 700;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 13.8px;
+      color: var(--soft);
+      line-height: 1.62;
+      margin-bottom: 10px;
+    }
+    .scope-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 12.2px;
+      color: var(--muted);
+      line-height: 1.52;
+      margin-top: 12px;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    details.faq-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-size: 13.6px;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--emerald-hi);
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+    .faq-ans {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--soft);
+      line-height: 1.55;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .related-link {
+      display: block;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+    .related-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-hi);
+    }
+    .related-link span {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    footer a {
+      color: var(--soft);
+      text-decoration: underline;
+    }
+    @media (max-width: 680px) {
+      h1 { font-size: 21px; }
+      .compare-grid, .related-grid { grid-template-columns: 1fr; }
+      .cta-row .btn { width: 100%; }
+    }
+    @media (max-width: 360px) {
+      body { padding: 14px 10px 36px; }
+      .hero, .tool-shell, .cta-card, .card { padding: 15px 13px; }
+      .tabs { grid-template-columns: 1fr; }
+      h1 { font-size: 19.5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav" aria-label="Breadcrumb navigation">
+      <div class="nav-links">
+        <a class="chip-link" href="../../go/snagseal/index.html">← SnagSeal Overview</a>
+        <a class="chip-link" href="../offline-punch-list-pdf-iphone/index.html">Punch List Guide</a>
+      </div>
+      <span class="brand-pill">100% BROWSER-LOCAL</span>
+    </nav>
+
+    <header class="hero">
+      <div class="kicker">Free Offline Web Utility • Zero Server Upload</div>
+      <h1>Free Offline Photo SHA-256 Hash Verifier &amp; Compare Tool</h1>
+      <p class="lead">Drop any photo or file to compute its exact 64-character SHA-256 cryptographic hash right inside your browser using the Web Crypto API. Paste a SHA-256 hash from a SnagSeal PDF report to verify 0-byte integrity, or compare two photos side by side.</p>
+      <div class="privacy-pills">
+        <span class="pill">0 Bytes Uploaded</span>
+        <span class="pill">Web Crypto SHA-256</span>
+        <span class="pill">Works Offline After Load</span>
+        <span class="pill">Matches SnagSeal PDF Hashes 100%</span>
+      </div>
+    </header>
+
+    <section class="tool-shell" aria-label="SHA-256 Photo Verifier">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tabVerify" role="tab" aria-selected="true">1. Verify Photo &amp; PDF Hash</button>
+        <button type="button" class="tab-btn" id="tabCompare" role="tab" aria-selected="false">2. Compare 2 Photos</button>
+      </div>
+
+      <!-- TAB 1: SINGLE PHOTO + EXPECTED PDF HASH -->
+      <div class="panel active" id="panelVerify" role="tabpanel">
+        <div class="drop-zone" id="dropSingle">
+          <input type="file" id="fileSingle" accept="image/*,*/*" aria-label="Choose a photo or file to hash locally" />
+          <div class="drop-title">Drop a Photo Here or Click to Select</div>
+          <div class="drop-sub">JPG, PNG, HEIC, WebP, or any file — hashed 100% locally via <code>crypto.subtle.digest('SHA-256')</code>. Never uploaded.</div>
+        </div>
+
+        <div class="tool-actions">
+          <button type="button" class="mini-btn" id="btnSampleSingle">Try Built-in Sample Photo</button>
+          <button type="button" class="mini-btn" id="btnClearSingle">Clear</button>
+        </div>
+
+        <div class="result-box" id="singleResult">
+          <div class="file-meta-row">
+            <img id="singleThumb" class="thumb" alt="Selected photo preview" />
+            <div class="file-info">
+              <div class="file-name" id="singleName">—</div>
+              <div class="file-stats" id="singleStats">—</div>
+            </div>
+          </div>
+          <div class="hash-label">Computed SHA-256 (64-Char Lowercase Hex)</div>
+          <div class="hash-code" id="singleHash">—</div>
+          <div class="short-fp">
+            <span>SnagSeal Short Fingerprint: <code id="singleShort">—</code></span>
+            <button type="button" class="mini-btn" id="btnCopySingle">Copy SHA-256</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="expectedHash">Paste Expected SHA-256 Hash from a SnagSeal PDF (spaces, colons, hyphens &amp; case auto-cleaned):</label>
+          <input type="text" id="expectedHash" class="hash-input" placeholder="e.g. a1b2c3d4... (64 hex characters)" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="verdict" id="singleVerdict" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- TAB 2: COMPARE TWO PHOTOS -->
+      <div class="panel" id="panelCompare" role="tabpanel">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="col-head">Photo A (Original)</div>
+            <div class="drop-zone" id="dropA">
+              <input type="file" id="fileA" accept="image/*,*/*" aria-label="Choose Photo A" />
+              <div class="drop-title">Drop Photo A</div>
+              <div class="drop-sub">Original capture file</div>
+            </div>
+            <div class="result-box" id="resA">
+              <div class="file-meta-row">
+                <img id="thumbA" class="thumb" alt="Photo A preview" />
+                <div class="file-info">
+                  <div class="file-name" id="nameA">—</div>
+                  <div class="file-stats" id="statsA">—</div>
+                </div>
+              </div>
+              <div class="hash-label">SHA-256 A</div>
+              <div class="hash-code" id="hashA">—</div>
+            </div>
+          </div>
+
+          <div class="compare-col">
+            <div class="col-head">Photo B (Copy to Check)</div>
+            <div class="drop-zone" id="dropB">
+              <input type="file" id="fileB" accept="image/*,*/*" aria-label="Choose Photo B" />
+              <div class="drop-title">Drop Photo B</div>
+              <div class="drop-sub">Shared or archived file</div>
+            </div>
+            <div class="result-box" id="resB">
+              <div class="file-meta-row">
+                <img id="thumbB" class="thumb" alt="Photo B preview" />
+                <div class="file-info">
+                  <div class="file-name" id="nameB">—</div>
+                  <div class="file-stats" id="statsB">—</div>
+                </div>
+              </div>
+              <div class="hash-label">SHA-256 B</div>
+              <div class="hash-code" id="hashB">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-actions">
+          <button type="button" class="mini-btn" id="btnSampleCompare">Load Matching Sample Pair</button>
+          <button type="button" class="mini-btn" id="btnClearCompare">Clear Both</button>
+        </div>
+
+        <div class="verdict" id="compareVerdict" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="scope-box">
+        <strong>Privacy &amp; Honest Scope Note:</strong> All calculations run 100% inside your browser via <code>crypto.subtle.digest('SHA-256')</code>—zero photos or hashes are sent to any server. Local SHA-256 hashes verify on-device file byte integrity for workflow documentation; they do not replace independent third-party legal notarization.
+      </div>
+    </section>
+
+    <section class="cta-card">
+      <div class="kicker">Automate This in the Field</div>
+      <h2>Capture GPS-Stamped Before → After PDFs with Built-In SHA-256 on iPhone</h2>
+      <p><strong>SnagSeal</strong> automatically computes each original photo's local SHA-256 hash on your iPhone as you shoot, burns GPS &amp; timestamps (4s underground timeout), and exports clean 2-column A4 PDF reports 100% offline. Try the built-in Demo + <strong>2 free watermark-free PDFs</strong> with no account or card required.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6846974812" rel="noopener noreferrer">Download SnagSeal on App Store (iOS)</a>
+        <a class="btn btn-secondary" href="../../go/snagseal/index.html">Open SnagSeal Hub &amp; Details →</a>
+      </div>
+      <div class="scope-box" style="margin-top:12px;">
+        <strong>Availability:</strong> Live now on Apple App Store (iOS 15+) across <strong>147 countries/regions outside the EU</strong> (App ID 6846974812). Android is currently in Google Play Closed Testing ahead of public launch.
+      </div>
+    </section>
+
+    <section class="card" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Are my inspection photos uploaded to any cloud server?</summary>
+          <p class="faq-ans">No. This page is 100% static client-side JavaScript. Your photo stays strictly in local browser memory while Web Crypto API computes its SHA-256 digest.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does this match SnagSeal PDF SHA-256 hashes 100%?</summary>
+          <p class="faq-ans">Both SnagSeal on iOS and this browser verifier run standard SHA-256 directly over the raw file bytes and output 64-character lowercase hex, plus the same <code>FIRST8...LAST8</code> short fingerprint format.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do two photos that look identical sometimes show a mismatch?</summary>
+          <p class="faq-ans">Even a 1-byte difference—such as re-encoding JPEG quality, stripping EXIF tags in a chat app, or cropping 1 pixel—completely changes a SHA-256 hash. Always transfer the original photo file (e.g., via email attachment or Files) when verifying.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Related Guides">
+      <h2>SnagSeal Offline Field Guides</h2>
+      <div class="related-grid">
+        <a class="related-link" href="../offline-punch-list-pdf-iphone/index.html">
+          Offline Punch List PDF App for iPhone
+          <span>3-tap walkthrough PDFs with GPS stamps in zero-signal sites.</span>
+        </a>
+        <a class="related-link" href="../move-out-inspection-photo-report/index.html">
+          Move-Out Inspection Photo Report PDF
+          <span>Room-by-room rental handover checklist for deposits.</span>
+        </a>
+        <a class="related-link" href="../contractor-before-after-photo-app/index.html">
+          Contractor Before &amp; After Photo App
+          <span>Signed closeout PDFs for HVAC, electrical, plumbing &amp; cleaning.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <a href="../../go/snagseal/index.html">SnagSeal Home</a> •
+      <a href="../../go/index.html">TapCraft Labs</a> •
+      <a href="../../snagseal-privacy-policy.html">Privacy Policy</a> •
+      <a href="../../snagseal-terms.html">Terms of Use</a> •
+      <a href="mailto:labstapcraft@gmail.com">labstapcraft@gmail.com</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Pure-JS SHA-256 fallback ONLY if a browser disables crypto.subtle on local file:// preview
+      function sha256Fallback(bytes) {
+        var K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        var l = bytes.length;
+        var bitLenHi = Math.floor((l * 8) / 0x100000000);
+        var bitLenLo = (l * 8) >>> 0;
+        var paddedLen = Math.ceil((l + 9) / 64) * 64;
+        var buf = new Uint8Array(paddedLen);
+        buf.set(bytes);
+        buf[l] = 0x80;
+        var dv = new DataView(buf.buffer);
+        dv.setUint32(paddedLen - 8, bitLenHi, false);
+        dv.setUint32(paddedLen - 4, bitLenLo, false);
+        var W = new Uint32Array(64);
+        function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+        for (var i = 0; i < paddedLen; i += 64) {
+          for (var t = 0; t < 16; t++) W[t] = dv.getUint32(i + t * 4, false);
+          for (var t2 = 16; t2 < 64; t2++) {
+            var s0 = rotr(W[t2 - 15], 7) ^ rotr(W[t2 - 15], 18) ^ (W[t2 - 15] >>> 3);
+            var s1 = rotr(W[t2 - 2], 17) ^ rotr(W[t2 - 2], 19) ^ (W[t2 - 2] >>> 10);
+            W[t2] = (W[t2 - 16] + s0 + W[t2 - 7] + s1) >>> 0;
+          }
+          var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+          for (var j = 0; j < 64; j++) {
+            var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            var ch = (e & f) ^ ((~e) & g);
+            var temp1 = (h + S1 + ch + K[j] + W[j]) >>> 0;
+            var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            var maj = (a & b) ^ (a & c) ^ (b & c);
+            var temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        var out = "";
+        for (var k = 0; k < 8; k++) out += ("00000000" + H[k].toString(16)).slice(-8);
+        return out;
+      }
+
+      async function computeSha256Hex(arrayBuffer) {
+        if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+          var digest = await window.crypto.subtle.digest("SHA-256", arrayBuffer);
+          var arr = new Uint8Array(digest);
+          var hex = "";
+          for (var i = 0; i < arr.length; i++) {
+            hex += arr[i].toString(16).padStart(2, "0");
+          }
+          return hex;
+        }
+        return sha256Fallback(new Uint8Array(arrayBuffer));
+      }
+
+      function normalizeHex(raw) {
+        if (!raw) return "";
+        return String(raw).replace(/[\s\-:]+/g, "").toLowerCase();
+      }
+
+      function isValidSha256Hex(norm) {
+        return /^[0-9a-f]{64}$/.test(norm);
+      }
+
+      function formatShortFingerprint(hex) {
+        var norm = normalizeHex(hex);
+        if (norm.length < 16) return norm.toUpperCase();
+        return norm.slice(0, 8).toUpperCase() + "..." + norm.slice(-8).toUpperCase();
+      }
+
+      function formatBytes(n) {
+        if (n < 1024) return n + " B";
+        if (n < 1048576) return (n / 1024).toFixed(1) + " KB (" + n.toLocaleString() + " B)";
+        return (n / 1048576).toFixed(2) + " MB (" + n.toLocaleString() + " B)";
+      }
+
+      function loadImagePreview(file, imgEl, statsEl, baseStats) {
+        if (imgEl.dataset.objUrl) {
+          URL.revokeObjectURL(imgEl.dataset.objUrl);
+          delete imgEl.dataset.objUrl;
+        }
+        if (file.type && file.type.indexOf("image/") === 0) {
+          var url = URL.createObjectURL(file);
+          imgEl.dataset.objUrl = url;
+          imgEl.onload = function () {
+            statsEl.textContent = baseStats + " • " + imgEl.naturalWidth + " × " + imgEl.naturalHeight + " px";
+          };
+          imgEl.src = url;
+          imgEl.classList.add("visible");
+        } else {
+          imgEl.removeAttribute("src");
+          imgEl.classList.remove("visible");
+        }
+      }
+
+      // Tabs
+      var tabVerify = document.getElementById("tabVerify");
+      var tabCompare = document.getElementById("tabCompare");
+      var panelVerify = document.getElementById("panelVerify");
+      var panelCompare = document.getElementById("panelCompare");
+
+      function switchTab(mode) {
+        var isVerify = mode === "verify";
+        tabVerify.classList.toggle("active", isVerify);
+        tabCompare.classList.toggle("active", !isVerify);
+        tabVerify.setAttribute("aria-selected", String(isVerify));
+        tabCompare.setAttribute("aria-selected", String(!isVerify));
+        panelVerify.classList.toggle("active", isVerify);
+        panelCompare.classList.toggle("active", !isVerify);
+      }
+      tabVerify.addEventListener("click", function () { switchTab("verify"); });
+      tabCompare.addEventListener("click", function () { switchTab("compare"); });
+
+      // Drag highlight helper
+      function bindDropZone(zoneEl, inputEl, onFile) {
+        ["dragenter", "dragover"].forEach(function (ev) {
+          zoneEl.addEventListener(ev, function (e) {
+            e.preventDefault();
+            zoneEl.classList.add("drag-over");
+          });
+        });
+        ["dragleave", "drop"].forEach(function (ev) {
+          zoneEl.addEventListener(ev, function (e) {
+            e.preventDefault();
+            zoneEl.classList.remove("drag-over");
+          });
+        });
+        zoneEl.addEventListener("drop", function (e) {
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            onFile(e.dataTransfer.files[0]);
+          }
+        });
+        inputEl.addEventListener("change", function () {
+          if (inputEl.files && inputEl.files[0]) {
+            onFile(inputEl.files[0]);
+          }
+        });
+      }
+
+      // Single Verify State
+      var currentSingleHash = "";
+      var singleResult = document.getElementById("singleResult");
+      var singleThumb = document.getElementById("singleThumb");
+      var singleName = document.getElementById("singleName");
+      var singleStats = document.getElementById("singleStats");
+      var singleHash = document.getElementById("singleHash");
+      var singleShort = document.getElementById("singleShort");
+      var expectedInput = document.getElementById("expectedHash");
+      var singleVerdict = document.getElementById("singleVerdict");
+
+      function evaluateSingleVerdict() {
+        var rawExpected = expectedInput.value.trim();
+        if (!rawExpected) {
+          singleVerdict.className = "verdict";
+          singleVerdict.textContent = "";
+          return;
+        }
+        var norm = normalizeHex(rawExpected);
+        if (!isValidSha256Hex(norm)) {
+          singleVerdict.className = "verdict visible warn";
+          singleVerdict.textContent = "⚠ Invalid expected SHA-256 format (" + norm.length + "/64 hex characters). Paste the full 64-character SHA-256 hash from your SnagSeal PDF.";
+          return;
+        }
+        if (!currentSingleHash) {
+          singleVerdict.className = "verdict visible warn";
+          singleVerdict.textContent = "Valid 64-character SHA-256 entered. Drop or select a photo above to verify it.";
+          return;
+        }
+        if (currentSingleHash === norm) {
+          singleVerdict.className = "verdict visible ok";
+          singleVerdict.textContent = "✓ INTACT • Exact 0-Byte Match — This file matches the expected SHA-256 hash identically.";
+        } else {
+          singleVerdict.className = "verdict visible bad";
+          singleVerdict.textContent = "✕ MODIFIED • Hash Mismatch — File bytes differ from the expected SHA-256 hash (edited, re-saved, or compressed).";
+        }
+      }
+
+      async function handleSingleFile(file) {
+        var buf = await file.arrayBuffer();
+        var hex = await computeSha256Hex(buf);
+        currentSingleHash = hex;
+        var baseStats = formatBytes(file.size);
+        singleName.textContent = file.name;
+        singleStats.textContent = baseStats;
+        singleHash.textContent = hex;
+        singleShort.textContent = formatShortFingerprint(hex);
+        loadImagePreview(file, singleThumb, singleStats, baseStats);
+        singleResult.classList.add("visible");
+        evaluateSingleVerdict();
+      }
+
+      bindDropZone(document.getElementById("dropSingle"), document.getElementById("fileSingle"), handleSingleFile);
+      expectedInput.addEventListener("input", evaluateSingleVerdict);
+
+      document.getElementById("btnCopySingle").addEventListener("click", function () {
+        if (!currentSingleHash) return;
+        var btn = this;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentSingleHash).then(function () {
+            btn.textContent = "Copied ✓";
+            setTimeout(function () { btn.textContent = "Copy SHA-256"; }, 1600);
+          });
+        }
+      });
+
+      function makeSamplePngFile(name) {
+        // Tiny deterministic 1x1 emerald PNG (68 bytes) so users can test offline without picking a file
+        var b64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new File([bytes], name, { type: "image/png" });
+      }
+
+      document.getElementById("btnSampleSingle").addEventListener("click", async function () {
+        var sample = makeSamplePngFile("snagseal-sample-unit4b.png");
+        await handleSingleFile(sample);
+        expectedInput.value = currentSingleHash;
+        evaluateSingleVerdict();
+      });
+
+      document.getElementById("btnClearSingle").addEventListener("click", function () {
+        currentSingleHash = "";
+        document.getElementById("fileSingle").value = "";
+        expectedInput.value = "";
+        singleResult.classList.remove("visible");
+        singleVerdict.className = "verdict";
+      });
+
+      // Compare Two Photos State
+      var hashValA = "";
+      var hashValB = "";
+      var compareVerdict = document.getElementById("compareVerdict");
+
+      function evaluateCompareVerdict() {
+        if (!hashValA || !hashValB) {
+          compareVerdict.className = "verdict";
+          return;
+        }
+        if (hashValA === hashValB) {
+          compareVerdict.className = "verdict visible ok";
+          compareVerdict.textContent = "✓ IDENTICAL • Exact 0-Byte Match — Photo A and Photo B have the exact same SHA-256 hash.";
+        } else {
+          compareVerdict.className = "verdict visible bad";
+          compareVerdict.textContent = "✕ DIFFERENT • Bytes Do Not Match — Photo A and Photo B have different SHA-256 hashes.";
+        }
+      }
+
+      async function handleCompareFile(slot, file) {
+        var buf = await file.arrayBuffer();
+        var hex = await computeSha256Hex(buf);
+        var baseStats = formatBytes(file.size);
+        if (slot === "A") {
+          hashValA = hex;
+          document.getElementById("nameA").textContent = file.name;
+          document.getElementById("statsA").textContent = baseStats;
+          document.getElementById("hashA").textContent = hex;
+          loadImagePreview(file, document.getElementById("thumbA"), document.getElementById("statsA"), baseStats);
+          document.getElementById("resA").classList.add("visible");
+        } else {
+          hashValB = hex;
+          document.getElementById("nameB").textContent = file.name;
+          document.getElementById("statsB").textContent = baseStats;
+          document.getElementById("hashB").textContent = hex;
+          loadImagePreview(file, document.getElementById("thumbB"), document.getElementById("statsB"), baseStats);
+          document.getElementById("resB").classList.add("visible");
+        }
+        evaluateCompareVerdict();
+      }
+
+      bindDropZone(document.getElementById("dropA"), document.getElementById("fileA"), function (f) { handleCompareFile("A", f); });
+      bindDropZone(document.getElementById("dropB"), document.getElementById("fileB"), function (f) { handleCompareFile("B", f); });
+
+      document.getElementById("btnSampleCompare").addEventListener("click", async function () {
+        await handleCompareFile("A", makeSamplePngFile("before-original.png"));
+        await handleCompareFile("B", makeSamplePngFile("before-copy-verified.png"));
+      });
+
+      document.getElementById("btnClearCompare").addEventListener("click", function () {
+        hashValA = "";
+        hashValB = "";
+        document.getElementById("fileA").value = "";
+        document.getElementById("fileB").value = "";
+        document.getElementById("resA").classList.remove("visible");
+        document.getElementById("resB").classList.remove("visible");
+        compareVerdict.className = "verdict";
+      });
+
+      // Allow pre-filling expected hash via ?hash=<64hex>
+      var params = new URLSearchParams(window.location.search || "");
+      var qsHash = params.get("hash");
+      if (qsHash) {
+        expectedInput.value = qsHash;
+        evaluateSingleVerdict();
+      }
+    })();
+  </script>
+</body>
+</html>
