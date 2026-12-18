@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Printable Landlord Move-Out &amp; Contractor Before/After Checklist | SnagSeal</title>
+  <meta name="description" content="Free printable A4 Landlord Move-In/Move-Out Inspection Checklist and Contractor Before &amp; After Job Closeout Sheet. Print or save as PDF with zero sign-up." />
+  <style>
+    :root {
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --soft: #F8FAFC;
+      --accent: #047857;
+      --accent-dark: #064E3B;
+      --accent-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #E2E8F0;
+      color: var(--ink);
+      line-height: 1.38;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only Action Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0B1120;
+      color: #F8FAFC;
+      border-bottom: 2px solid #10B981;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.28);
+    }
+    .tb-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .tb-badge {
+      background: #10B981;
+      color: #052E16;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+    }
+    .tb-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+    .tb-sub {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    .tb-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-print {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      background: #10B981;
+      color: #052E16;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-print:hover { background: #34D399; }
+    .btn-app {
+      text-decoration: none;
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid #334155;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 9px;
+    }
+    .btn-app:hover { border-color: #34D399; color: #FFFFFF; }
+
+    /* A4 Sheet Layout */
+    .sheets-wrap {
+      padding: 24px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #FFFFFF;
+      padding: 10.5mm 12mm 9.5mm;
+      box-shadow: 0 10px 34px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Header */
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2.2px solid var(--ink);
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+      gap: 12px;
+    }
+    .eyebrow {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .sheet-header h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .sheet-header p {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .page-tag {
+      flex-shrink: 0;
+      text-align: right;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .page-tag span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 1px;
+    }
+
+    /* Meta Fill-in Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 10px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      margin-bottom: 9px;
+    }
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .meta-field.span-2 { grid-column: span 2; }
+    .meta-label {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .meta-line {
+      border-bottom: 1px solid #94A3B8;
+      height: 14px;
+      font-size: 10px;
+      color: var(--ink);
+    }
+    .inline-opts {
+      display: flex;
+      gap: 10px;
+      font-size: 9.8px;
+      font-weight: 600;
+      padding-top: 1px;
+    }
+
+    /* Section Grid (Page 1 Rooms & Page 2 Protocol) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    .card-head {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4.5px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-head span {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #6EE7B7;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .card-body {
+      padding: 6px 9px 7px;
+    }
+    .chk-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+    }
+    .chk-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .box {
+      width: 11px;
+      height: 11px;
+      border: 1.3px solid #334155;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 1.5px;
+      background: #FFFFFF;
+    }
+    .note-line {
+      margin-top: 6px;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 4px;
+      font-size: 8.8px;
+      color: var(--muted);
+    }
+
+    /* Table for Page 2 Itemized Log */
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section-title small {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 9px;
+      font-size: 9.5px;
+      break-inside: avoid;
+    }
+    table.log-table th {
+      background: #0F172A;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 5px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      border: 1px solid #0F172A;
+    }
+    table.log-table td {
+      border: 1px solid var(--border);
+      padding: 6px;
+      height: 25px;
+      vertical-align: middle;
+    }
+    table.log-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    /* Signatures */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+    .sig-box {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px 6px;
+      background: #FFFFFF;
+    }
+    .sig-label {
+      font-size: 8.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .sig-line {
+      border-top: 1px solid #475569;
+      padding-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.8px;
+      color: var(--muted);
+    }
+
+    /* Tip strip */
+    .pro-tip {
+      background: var(--amber-soft);
+      border: 1px solid #FCD34D;
+      border-left: 3.5px solid #D97706;
+      border-radius: 6px;
+      padding: 5.5px 9px;
+      font-size: 9.2px;
+      color: #78350F;
+      margin-bottom: 8px;
+    }
+
+    /* Footer QR CTA Banner */
+    .cta-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-soft);
+      border: 1.5px solid #34D399;
+      border-radius: 8px;
+      padding: 7px 10px;
+      break-inside: avoid;
+    }
+    .cta-copy {
+      flex: 1;
+    }
+    .cta-kicker {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent-dark);
+      margin-bottom: 2px;
+    }
+    .cta-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .cta-desc {
+      font-size: 9.3px;
+      color: #1E293B;
+      line-height: 1.32;
+    }
+    .cta-url {
+      margin-top: 3px;
+      font-size: 8.8px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .cta-qr {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: #FFFFFF;
+      border: 1px solid #A7F3D0;
+      border-radius: 6px;
+      padding: 4px;
+    }
+    .cta-qr small {
+      font-size: 7.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .legal-note {
+      margin-top: 5px;
+      font-size: 8px;
+      color: #64748B;
+      text-align: center;
+    }
+
+    /* Print Rules */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheets-wrap {
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .a4-sheet {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="tb-left">
+      <div class="tb-badge">FREE A4 PRINTABLE</div>
+      <div>
+        <div class="tb-title">Landlord Move-Out &amp; Contractor Before/After Checklist (2 Pages)</div>
+        <div class="tb-sub">Zero email gate • Print cleanly on A4/Letter or click Print → Save as PDF</div>
+      </div>
+    </div>
+    <div class="tb-actions">
+      <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
+      <a class="btn-app" href="https://khanghgse161199.github.io/go/snagseal/" target="_blank" rel="noopener">Get SnagSeal (iOS) →</a>
+    </div>
+  </div>
+
+  <main class="sheets-wrap">
+    <!-- ==================== PAGE 1: LANDLORD / TENANT MOVE-IN & MOVE-OUT ==================== -->
+    <section class="a4-sheet" id="page-1">
+      <div>
+        <header class="sheet-header">
+          <div>
+            <div class="eyebrow">TapCraft Labs • Free Field Documentation Sheet</div>
+            <h1>Landlord &amp; Tenant Move-In / Move-Out Checklist</h1>
+            <p>Walkthrough photo &amp; condition sheet to protect security deposits and prevent turnover disputes.</p>
+          </div>
+          <div class="page-tag">
+            PAGE 1 OF 2
+            <span>Rental &amp; Turnover</span>
+          </div>
+        </header>
+
+        <div class="meta-grid">
+          <div class="meta-field span-2">
+            <div class="meta-label">Property Address &amp; Unit #</div>
+            <div class="meta-line"></div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Inspection Date &amp; Time</div>
+            <div class="meta-line"></div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Landlord / Property Manager</div>
+            <div class="meta-line"></div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Tenant / Representative</div>
+            <div class="meta-line"></div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Walkthrough Type</div>
+            <div class="inline-opts">
+              <span>&#9744; Move-In</span>
+              <span>&#9744; Move-Out</span>
+              <span>&#9744; Turnover</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pro-tip">
+          <strong>Photo Proof Rule:</strong> Shoot 1 wide room shot + 1 close-up of every scratch, stain, or working appliance. Pair Move-In &amp; Move-Out shots side by side so condition changes are obvious in 2 seconds.
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">1. Entry, Living &amp; Dining Areas <span>Wide + Close-Up</span></div>
+            <div class="card-body">
+              <ul class="chk-list">
+                <li><span class="box"></span>Front door, deadbolt, frame &amp; weatherstripping intact</li>
+                <li><span class="box"></span>Walls, ceilings &amp; baseboards (note nail holes / scuffs)</li>
+                <li><span class="box"></span>Flooring / hardwood / carpet free of stains or burns</li>
+                <li><span class="box"></span>Windows, locks, screens &amp; blinds operate cleanly</li>
+                <li><span class="box"></span>Smoke &amp; CO detectors tested; light switches work</li>
+              </ul>
+              <div class="note-line">Notes / Photo #: _____________________________________________</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">2. Kitchen &amp; Appliances <span>Open &amp; Test All</span></div>
+            <div class="card-body">
+              <ul class="chk-list">
+                <li><span class="box"></span>Stove burners, oven interior, racks &amp; range hood clean</li>
+                <li><span class="box"></span>Refrigerator, freezer, seals &amp; crisper drawers intact</li>
+                <li><span class="box"></span>Sink, faucet, disposal &amp; under-sink pipes dry (0 leaks)</li>
+                <li><span class="box"></span>Countertops, backsplash, cabinets &amp; hinges undamaged</li>
+                <li><span class="box"></span>Dishwasher &amp; microwave interior clean and functional</li>
+              </ul>
+              <div class="note-line">Notes / Photo #: _____________________________________________</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">3. Bathrooms (All) <span>Check Seals &amp; Flow</span></div>
+            <div class="card-body">
+              <ul class="chk-list">
+                <li><span class="box"></span>Toilet flushes cleanly; base seal dry &amp; secure</li>
+                <li><span class="box"></span>Tub / shower tile, grout, caulking &amp; glass door clean</li>
+                <li><span class="box"></span>Vanity, sink, mirror, towel bars &amp; under-sink plumbing</li>
+                <li><span class="box"></span>Hot/cold water pressure &amp; drain speed checked</li>
+                <li><span class="box"></span>Exhaust fan &amp; GFCI outlet reset tested</li>
+              </ul>
+              <div class="note-line">Notes / Photo #: _____________________________________________</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">4. Bedrooms &amp; Closets <span>Walls &amp; Doors</span></div>
+            <div class="card-body">
+              <ul class="chk-list">
+                <li><span class="box"></span>Bedroom walls, paint condition &amp; trim documented</li>
+                <li><span class="box"></span>Interior doors, hinges, latches &amp; doorstops intact</li>
+                <li><span class="box"></span>Closet doors, tracks, shelves &amp; rods secure</li>
+                <li><span class="box"></span>Flooring / carpet corners checked for wear or odors</li>
+                <li><span class="box"></span>Ceiling fans, outlets, windows &amp; window coverings</li>
+              </ul>
+              <div class="note-line">Notes / Photo #: _____________________________________________</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">5. Utility, HVAC &amp; Exterior <span>Basement / Yard</span></div>
+            <div class="card-body">
+              <ul class="chk-list">
+                <li><span class="box"></span>HVAC heating/cooling tested; air filter status checked</li>
+                <li><span class="box"></span>Water heater &amp; laundry hookups dry (no drip pan water)</li>
+                <li><span class="box"></span>Patio, balcony, yard, fence &amp; exterior lighting intact</li>
+                <li><span class="box"></span>Garage floor, door opener &amp; safety sensor verified</li>
+                <li><span class="box"></span>All trash &amp; personal items fully removed</li>
+              </ul>
+              <div class="note-line">Notes / Photo #: _____________________________________________</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">6. Meters, Keys &amp; Handover <span>Final Readings</span></div>
+            <div class="card-body">
+              <ul class="chk-list">
+                <li><span class="box"></span>Electric meter reading photo: ________________________</li>
+                <li><span class="box"></span>Water / Gas meter photo: ___________________________</li>
+                <li><span class="box"></span>Unit keys (___), mailbox (___), fobs / garage (___)</li>
+                <li><span class="box"></span>Forwarding address confirmed for deposit return</li>
+                <li><span class="box"></span>Cleaning / carpet receipts photographed (if required)</li>
+              </ul>
+              <div class="note-line">Deposit / Deduction Notes: ____________________________________</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 9px;">
+          <div class="card-head">7. Summary of Pre-Existing Damage, Repair Deductions &amp; Agreed Notes <span>Both Parties Review</span></div>
+          <div class="card-body">
+            <div style="display:flex; flex-direction:column; gap:16px; padding:6px 0 4px;">
+              <div style="border-bottom:1px solid #CBD5E1;"></div>
+              <div style="border-bottom:1px solid #CBD5E1;"></div>
+              <div style="border-bottom:1px solid #CBD5E1;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sig-grid">
+          <div class="sig-box">
+            <div class="sig-label">Landlord / Property Manager Sign-Off</div>
+            <div class="sig-line"><span>Signature</span><span>Date</span></div>
+          </div>
+          <div class="sig-box">
+            <div class="sig-label">Tenant / Guest Representative Sign-Off</div>
+            <div class="sig-line"><span>Signature</span><span>Date</span></div>
+          </div>
+        </div>
+
+        <div class="cta-footer">
+          <div class="cta-copy">
+            <div class="cta-kicker">Skip 45 Minutes of Sorting Loose Phone Photos</div>
+            <div class="cta-title">Generate a Signed Before &amp; After Inspection PDF in 3 Taps — 100% Offline</div>
+            <div class="cta-desc">
+              <strong>SnagSeal</strong> pairs Before &amp; After photos with GPS coordinates, timestamp, arrow callouts, local SHA-256 verification, and dual signatures straight on your iPhone — works even in zero-signal basements. <strong>Try 2 clean PDFs free</strong> (0 watermark, no credit card). <em>iOS App Store live now; Android launching shortly.</em>
+            </div>
+            <div class="cta-url">Scan QR or visit: https://khanghgse161199.github.io/go/snagseal/</div>
+          </div>
+          <div class="cta-qr">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" width="104" height="104" shape-rendering="crispEdges" role="img" aria-label="QR Code for SnagSeal App"><rect width="39" height="39" fill="#FFFFFF"/><rect x="3" y="3" width="7" height="1" fill="#0F172A"/><rect x="13" y="3" width="1" height="1" fill="#0F172A"/><rect x="15" y="3" width="2" height="1" fill="#0F172A"/><rect x="19" y="3" width="2" height="1" fill="#0F172A"/><rect x="22" y="3" width="1" height="1" fill="#0F172A"/><rect x="26" y="3" width="1" height="1" fill="#0F172A"/><rect x="29" y="3" width="7" height="1" fill="#0F172A"/><rect x="3" y="4" width="1" height="1" fill="#0F172A"/><rect x="9" y="4" width="1" height="1" fill="#0F172A"/><rect x="16" y="4" width="5" height="1" fill="#0F172A"/><rect x="23" y="4" width="3" height="1" fill="#0F172A"/><rect x="29" y="4" width="1" height="1" fill="#0F172A"/><rect x="35" y="4" width="1" height="1" fill="#0F172A"/><rect x="3" y="5" width="1" height="1" fill="#0F172A"/><rect x="5" y="5" width="3" height="1" fill="#0F172A"/><rect x="9" y="5" width="1" height="1" fill="#0F172A"/><rect x="11" y="5" width="1" height="1" fill="#0F172A"/><rect x="13" y="5" width="1" height="1" fill="#0F172A"/><rect x="15" y="5" width="2" height="1" fill="#0F172A"/><rect x="18" y="5" width="4" height="1" fill="#0F172A"/><rect x="24" y="5" width="1" height="1" fill="#0F172A"/><rect x="26" y="5" width="1" height="1" fill="#0F172A"/><rect x="29" y="5" width="1" height="1" fill="#0F172A"/><rect x="31" y="5" width="3" height="1" fill="#0F172A"/><rect x="35" y="5" width="1" height="1" fill="#0F172A"/><rect x="3" y="6" width="1" height="1" fill="#0F172A"/><rect x="5" y="6" width="3" height="1" fill="#0F172A"/><rect x="9" y="6" width="1" height="1" fill="#0F172A"/><rect x="11" y="6" width="2" height="1" fill="#0F172A"/><rect x="14" y="6" width="1" height="1" fill="#0F172A"/><rect x="17" y="6" width="3" height="1" fill="#0F172A"/><rect x="23" y="6" width="1" height="1" fill="#0F172A"/><rect x="27" y="6" width="1" height="1" fill="#0F172A"/><rect x="29" y="6" width="1" height="1" fill="#0F172A"/><rect x="31" y="6" width="3" height="1" fill="#0F172A"/><rect x="35" y="6" width="1" height="1" fill="#0F172A"/><rect x="3" y="7" width="1" height="1" fill="#0F172A"/><rect x="5" y="7" width="3" height="1" fill="#0F172A"/><rect x="9" y="7" width="1" height="1" fill="#0F172A"/><rect x="11" y="7" width="3" height="1" fill="#0F172A"/><rect x="15" y="7" width="1" height="1" fill="#0F172A"/><rect x="18" y="7" width="1" height="1" fill="#0F172A"/><rect x="20" y="7" width="2" height="1" fill="#0F172A"/><rect x="26" y="7" width="1" height="1" fill="#0F172A"/><rect x="29" y="7" width="1" height="1" fill="#0F172A"/><rect x="31" y="7" width="3" height="1" fill="#0F172A"/><rect x="35" y="7" width="1" height="1" fill="#0F172A"/><rect x="3" y="8" width="1" height="1" fill="#0F172A"/><rect x="9" y="8" width="1" height="1" fill="#0F172A"/><rect x="11" y="8" width="2" height="1" fill="#0F172A"/><rect x="16" y="8" width="1" height="1" fill="#0F172A"/><rect x="18" y="8" width="2" height="1" fill="#0F172A"/><rect x="21" y="8" width="1" height="1" fill="#0F172A"/><rect x="23" y="8" width="2" height="1" fill="#0F172A"/><rect x="29" y="8" width="1" height="1" fill="#0F172A"/><rect x="35" y="8" width="1" height="1" fill="#0F172A"/><rect x="3" y="9" width="7" height="1" fill="#0F172A"/><rect x="11" y="9" width="1" height="1" fill="#0F172A"/><rect x="13" y="9" width="1" height="1" fill="#0F172A"/><rect x="15" y="9" width="1" height="1" fill="#0F172A"/><rect x="17" y="9" width="1" height="1" fill="#0F172A"/><rect x="19" y="9" width="1" height="1" fill="#0F172A"/><rect x="21" y="9" width="1" height="1" fill="#0F172A"/><rect x="23" y="9" width="1" height="1" fill="#0F172A"/><rect x="25" y="9" width="1" height="1" fill="#0F172A"/><rect x="27" y="9" width="1" height="1" fill="#0F172A"/><rect x="29" y="9" width="7" height="1" fill="#0F172A"/><rect x="11" y="10" width="3" height="1" fill="#0F172A"/><rect x="15" y="10" width="1" height="1" fill="#0F172A"/><rect x="18" y="10" width="1" height="1" fill="#0F172A"/><rect x="24" y="10" width="1" height="1" fill="#0F172A"/><rect x="27" y="10" width="1" height="1" fill="#0F172A"/><rect x="3" y="11" width="1" height="1" fill="#0F172A"/><rect x="5" y="11" width="5" height="1" fill="#0F172A"/><rect x="13" y="11" width="2" height="1" fill="#0F172A"/><rect x="16" y="11" width="1" height="1" fill="#0F172A"/><rect x="18" y="11" width="4" height="1" fill="#0F172A"/><rect x="23" y="11" width="1" height="1" fill="#0F172A"/><rect x="25" y="11" width="1" height="1" fill="#0F172A"/><rect x="27" y="11" width="1" height="1" fill="#0F172A"/><rect x="29" y="11" width="5" height="1" fill="#0F172A"/><rect x="4" y="12" width="1" height="1" fill="#0F172A"/><rect x="6" y="12" width="3" height="1" fill="#0F172A"/><rect x="11" y="12" width="2" height="1" fill="#0F172A"/><rect x="15" y="12" width="1" height="1" fill="#0F172A"/><rect x="19" y="12" width="1" height="1" fill="#0F172A"/><rect x="22" y="12" width="1" height="1" fill="#0F172A"/><rect x="26" y="12" width="1" height="1" fill="#0F172A"/><rect x="29" y="12" width="2" height="1" fill="#0F172A"/><rect x="32" y="12" width="2" height="1" fill="#0F172A"/><rect x="35" y="12" width="1" height="1" fill="#0F172A"/><rect x="5" y="13" width="2" height="1" fill="#0F172A"/><rect x="9" y="13" width="1" height="1" fill="#0F172A"/><rect x="11" y="13" width="2" height="1" fill="#0F172A"/><rect x="18" y="13" width="1" height="1" fill="#0F172A"/><rect x="21" y="13" width="1" height="1" fill="#0F172A"/><rect x="23" y="13" width="1" height="1" fill="#0F172A"/><rect x="25" y="13" width="1" height="1" fill="#0F172A"/><rect x="27" y="13" width="3" height="1" fill="#0F172A"/><rect x="31" y="13" width="1" height="1" fill="#0F172A"/><rect x="33" y="13" width="1" height="1" fill="#0F172A"/><rect x="3" y="14" width="1" height="1" fill="#0F172A"/><rect x="6" y="14" width="3" height="1" fill="#0F172A"/><rect x="10" y="14" width="1" height="1" fill="#0F172A"/><rect x="12" y="14" width="4" height="1" fill="#0F172A"/><rect x="17" y="14" width="2" height="1" fill="#0F172A"/><rect x="24" y="14" width="3" height="1" fill="#0F172A"/><rect x="29" y="14" width="1" height="1" fill="#0F172A"/><rect x="31" y="14" width="5" height="1" fill="#0F172A"/><rect x="3" y="15" width="2" height="1" fill="#0F172A"/><rect x="9" y="15" width="2" height="1" fill="#0F172A"/><rect x="12" y="15" width="2" height="1" fill="#0F172A"/><rect x="15" y="15" width="1" height="1" fill="#0F172A"/><rect x="21" y="15" width="1" height="1" fill="#0F172A"/><rect x="24" y="15" width="1" height="1" fill="#0F172A"/><rect x="26" y="15" width="3" height="1" fill="#0F172A"/><rect x="30" y="15" width="3" height="1" fill="#0F172A"/><rect x="34" y="15" width="2" height="1" fill="#0F172A"/><rect x="3" y="16" width="1" height="1" fill="#0F172A"/><rect x="6" y="16" width="2" height="1" fill="#0F172A"/><rect x="14" y="16" width="1" height="1" fill="#0F172A"/><rect x="16" y="16" width="5" height="1" fill="#0F172A"/><rect x="23" y="16" width="2" height="1" fill="#0F172A"/><rect x="26" y="16" width="1" height="1" fill="#0F172A"/><rect x="29" y="16" width="1" height="1" fill="#0F172A"/><rect x="32" y="16" width="1" height="1" fill="#0F172A"/><rect x="34" y="16" width="2" height="1" fill="#0F172A"/><rect x="4" y="17" width="1" height="1" fill="#0F172A"/><rect x="6" y="17" width="5" height="1" fill="#0F172A"/><rect x="17" y="17" width="1" height="1" fill="#0F172A"/><rect x="21" y="17" width="2" height="1" fill="#0F172A"/><rect x="25" y="17" width="1" height="1" fill="#0F172A"/><rect x="28" y="17" width="2" height="1" fill="#0F172A"/><rect x="31" y="17" width="2" height="1" fill="#0F172A"/><rect x="34" y="17" width="1" height="1" fill="#0F172A"/><rect x="4" y="18" width="1" height="1" fill="#0F172A"/><rect x="6" y="18" width="3" height="1" fill="#0F172A"/><rect x="10" y="18" width="4" height="1" fill="#0F172A"/><rect x="16" y="18" width="1" height="1" fill="#0F172A"/><rect x="19" y="18" width="1" height="1" fill="#0F172A"/><rect x="22" y="18" width="4" height="1" fill="#0F172A"/><rect x="28" y="18" width="3" height="1" fill="#0F172A"/><rect x="32" y="18" width="2" height="1" fill="#0F172A"/><rect x="3" y="19" width="5" height="1" fill="#0F172A"/><rect x="9" y="19" width="1" height="1" fill="#0F172A"/><rect x="12" y="19" width="1" height="1" fill="#0F172A"/><rect x="15" y="19" width="1" height="1" fill="#0F172A"/><rect x="17" y="19" width="1" height="1" fill="#0F172A"/><rect x="20" y="19" width="4" height="1" fill="#0F172A"/><rect x="25" y="19" width="1" height="1" fill="#0F172A"/><rect x="27" y="19" width="2" height="1" fill="#0F172A"/><rect x="30" y="19" width="2" height="1" fill="#0F172A"/><rect x="35" y="19" width="1" height="1" fill="#0F172A"/><rect x="3" y="20" width="1" height="1" fill="#0F172A"/><rect x="6" y="20" width="3" height="1" fill="#0F172A"/><rect x="10" y="20" width="3" height="1" fill="#0F172A"/><rect x="14" y="20" width="1" height="1" fill="#0F172A"/><rect x="16" y="20" width="1" height="1" fill="#0F172A"/><rect x="19" y="20" width="4" height="1" fill="#0F172A"/><rect x="25" y="20" width="2" height="1" fill="#0F172A"/><rect x="29" y="20" width="2" height="1" fill="#0F172A"/><rect x="32" y="20" width="2" height="1" fill="#0F172A"/><rect x="35" y="20" width="1" height="1" fill="#0F172A"/><rect x="6" y="21" width="5" height="1" fill="#0F172A"/><rect x="12" y="21" width="2" height="1" fill="#0F172A"/><rect x="15" y="21" width="2" height="1" fill="#0F172A"/><rect x="18" y="21" width="1" height="1" fill="#0F172A"/><rect x="20" y="21" width="1" height="1" fill="#0F172A"/><rect x="25" y="21" width="1" height="1" fill="#0F172A"/><rect x="30" y="21" width="2" height="1" fill="#0F172A"/><rect x="33" y="21" width="2" height="1" fill="#0F172A"/><rect x="3" y="22" width="2" height="1" fill="#0F172A"/><rect x="6" y="22" width="2" height="1" fill="#0F172A"/><rect x="10" y="22" width="6" height="1" fill="#0F172A"/><rect x="17" y="22" width="7" height="1" fill="#0F172A"/><rect x="27" y="22" width="2" height="1" fill="#0F172A"/><rect x="30" y="22" width="5" height="1" fill="#0F172A"/><rect x="3" y="23" width="2" height="1" fill="#0F172A"/><rect x="6" y="23" width="7" height="1" fill="#0F172A"/><rect x="14" y="23" width="3" height="1" fill="#0F172A"/><rect x="18" y="23" width="2" height="1" fill="#0F172A"/><rect x="23" y="23" width="3" height="1" fill="#0F172A"/><rect x="27" y="23" width="2" height="1" fill="#0F172A"/><rect x="31" y="23" width="2" height="1" fill="#0F172A"/><rect x="35" y="23" width="1" height="1" fill="#0F172A"/><rect x="3" y="24" width="1" height="1" fill="#0F172A"/><rect x="6" y="24" width="1" height="1" fill="#0F172A"/><rect x="8" y="24" width="1" height="1" fill="#0F172A"/><rect x="12" y="24" width="1" height="1" fill="#0F172A"/><rect x="14" y="24" width="5" height="1" fill="#0F172A"/><rect x="20" y="24" width="2" height="1" fill="#0F172A"/><rect x="24" y="24" width="1" height="1" fill="#0F172A"/><rect x="26" y="24" width="1" height="1" fill="#0F172A"/><rect x="29" y="24" width="1" height="1" fill="#0F172A"/><rect x="32" y="24" width="2" height="1" fill="#0F172A"/><rect x="35" y="24" width="1" height="1" fill="#0F172A"/><rect x="3" y="25" width="1" height="1" fill="#0F172A"/><rect x="5" y="25" width="1" height="1" fill="#0F172A"/><rect x="8" y="25" width="4" height="1" fill="#0F172A"/><rect x="13" y="25" width="4" height="1" fill="#0F172A"/><rect x="18" y="25" width="3" height="1" fill="#0F172A"/><rect x="23" y="25" width="1" height="1" fill="#0F172A"/><rect x="29" y="25" width="1" height="1" fill="#0F172A"/><rect x="31" y="25" width="2" height="1" fill="#0F172A"/><rect x="34" y="25" width="1" height="1" fill="#0F172A"/><rect x="3" y="26" width="1" height="1" fill="#0F172A"/><rect x="6" y="26" width="1" height="1" fill="#0F172A"/><rect x="10" y="26" width="2" height="1" fill="#0F172A"/><rect x="15" y="26" width="4" height="1" fill="#0F172A"/><rect x="21" y="26" width="1" height="1" fill="#0F172A"/><rect x="24" y="26" width="6" height="1" fill="#0F172A"/><rect x="31" y="26" width="3" height="1" fill="#0F172A"/><rect x="35" y="26" width="1" height="1" fill="#0F172A"/><rect x="3" y="27" width="1" height="1" fill="#0F172A"/><rect x="6" y="27" width="5" height="1" fill="#0F172A"/><rect x="12" y="27" width="9" height="1" fill="#0F172A"/><rect x="23" y="27" width="1" height="1" fill="#0F172A"/><rect x="25" y="27" width="1" height="1" fill="#0F172A"/><rect x="27" y="27" width="5" height="1" fill="#0F172A"/><rect x="34" y="27" width="2" height="1" fill="#0F172A"/><rect x="11" y="28" width="2" height="1" fill="#0F172A"/><rect x="19" y="28" width="1" height="1" fill="#0F172A"/><rect x="21" y="28" width="2" height="1" fill="#0F172A"/><rect x="24" y="28" width="1" height="1" fill="#0F172A"/><rect x="27" y="28" width="1" height="1" fill="#0F172A"/><rect x="31" y="28" width="1" height="1" fill="#0F172A"/><rect x="33" y="28" width="1" height="1" fill="#0F172A"/><rect x="35" y="28" width="1" height="1" fill="#0F172A"/><rect x="3" y="29" width="7" height="1" fill="#0F172A"/><rect x="15" y="29" width="1" height="1" fill="#0F172A"/><rect x="18" y="29" width="2" height="1" fill="#0F172A"/><rect x="21" y="29" width="1" height="1" fill="#0F172A"/><rect x="23" y="29" width="2" height="1" fill="#0F172A"/><rect x="26" y="29" width="2" height="1" fill="#0F172A"/><rect x="29" y="29" width="1" height="1" fill="#0F172A"/><rect x="31" y="29" width="1" height="1" fill="#0F172A"/><rect x="33" y="29" width="2" height="1" fill="#0F172A"/><rect x="3" y="30" width="1" height="1" fill="#0F172A"/><rect x="9" y="30" width="1" height="1" fill="#0F172A"/><rect x="11" y="30" width="1" height="1" fill="#0F172A"/><rect x="14" y="30" width="2" height="1" fill="#0F172A"/><rect x="18" y="30" width="1" height="1" fill="#0F172A"/><rect x="24" y="30" width="4" height="1" fill="#0F172A"/><rect x="31" y="30" width="3" height="1" fill="#0F172A"/><rect x="35" y="30" width="1" height="1" fill="#0F172A"/><rect x="3" y="31" width="1" height="1" fill="#0F172A"/><rect x="5" y="31" width="3" height="1" fill="#0F172A"/><rect x="9" y="31" width="1" height="1" fill="#0F172A"/><rect x="11" y="31" width="1" height="1" fill="#0F172A"/><rect x="14" y="31" width="2" height="1" fill="#0F172A"/><rect x="17" y="31" width="1" height="1" fill="#0F172A"/><rect x="21" y="31" width="1" height="1" fill="#0F172A"/><rect x="24" y="31" width="1" height="1" fill="#0F172A"/><rect x="27" y="31" width="6" height="1" fill="#0F172A"/><rect x="34" y="31" width="2" height="1" fill="#0F172A"/><rect x="3" y="32" width="1" height="1" fill="#0F172A"/><rect x="5" y="32" width="3" height="1" fill="#0F172A"/><rect x="9" y="32" width="1" height="1" fill="#0F172A"/><rect x="11" y="32" width="1" height="1" fill="#0F172A"/><rect x="15" y="32" width="1" height="1" fill="#0F172A"/><rect x="18" y="32" width="2" height="1" fill="#0F172A"/><rect x="23" y="32" width="3" height="1" fill="#0F172A"/><rect x="27" y="32" width="2" height="1" fill="#0F172A"/><rect x="31" y="32" width="2" height="1" fill="#0F172A"/><rect x="35" y="32" width="1" height="1" fill="#0F172A"/><rect x="3" y="33" width="1" height="1" fill="#0F172A"/><rect x="5" y="33" width="3" height="1" fill="#0F172A"/><rect x="9" y="33" width="1" height="1" fill="#0F172A"/><rect x="11" y="33" width="1" height="1" fill="#0F172A"/><rect x="13" y="33" width="1" height="1" fill="#0F172A"/><rect x="16" y="33" width="1" height="1" fill="#0F172A"/><rect x="20" y="33" width="1" height="1" fill="#0F172A"/><rect x="22" y="33" width="1" height="1" fill="#0F172A"/><rect x="24" y="33" width="2" height="1" fill="#0F172A"/><rect x="29" y="33" width="2" height="1" fill="#0F172A"/><rect x="32" y="33" width="1" height="1" fill="#0F172A"/><rect x="3" y="34" width="1" height="1" fill="#0F172A"/><rect x="9" y="34" width="1" height="1" fill="#0F172A"/><rect x="14" y="34" width="2" height="1" fill="#0F172A"/><rect x="17" y="34" width="1" height="1" fill="#0F172A"/><rect x="19" y="34" width="1" height="1" fill="#0F172A"/><rect x="22" y="34" width="5" height="1" fill="#0F172A"/><rect x="28" y="34" width="1" height="1" fill="#0F172A"/><rect x="31" y="34" width="1" height="1" fill="#0F172A"/><rect x="33" y="34" width="1" height="1" fill="#0F172A"/><rect x="3" y="35" width="7" height="1" fill="#0F172A"/><rect x="11" y="35" width="1" height="1" fill="#0F172A"/><rect x="16" y="35" width="1" height="1" fill="#0F172A"/><rect x="20" y="35" width="1" height="1" fill="#0F172A"/><rect x="22" y="35" width="2" height="1" fill="#0F172A"/><rect x="26" y="35" width="5" height="1" fill="#0F172A"/><rect x="34" y="35" width="1" height="1" fill="#0F172A"/></svg>
+            <small>Scan for SnagSeal</small>
+          </div>
+        </div>
+        <div class="legal-note">
+          Free printable resource by TapCraft Labs. Timestamps, GPS &amp; local SHA-256 hashes support on-device workflow records and do not constitute third-party legal notarization.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: CONTRACTOR BEFORE & AFTER CLOSEOUT ==================== -->
+    <section class="a4-sheet" id="page-2">
+      <div>
+        <header class="sheet-header">
+          <div>
+            <div class="eyebrow">TapCraft Labs • Trades &amp; Field Service Closeout Sheet</div>
+            <h1>Contractor Before &amp; After Job Closeout Checklist</h1>
+            <p>For HVAC, Plumbing, Electrical, Handyman, Pressure Washing, Roofing &amp; Auto Detailing pros.</p>
+          </div>
+          <div class="page-tag">
+            PAGE 2 OF 2
+            <span>Trades &amp; Closeout</span>
+          </div>
+        </header>
+
+        <div class="meta-grid">
+          <div class="meta-field">
+            <div class="meta-label">Work Order / Job ID</div>
+            <div class="meta-line"></div>
+          </div>
+          <div class="meta-field span-2">
+            <div class="meta-label">Client Name, Phone &amp; Site Address</div>
+            <div class="meta-line"></div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Technician / Company</div>
+            <div class="meta-line"></div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Date &amp; Arrival / Finish Time</div>
+            <div class="meta-line"></div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Site Connectivity</div>
+            <div class="inline-opts">
+              <span>&#9744; Offline / Basement</span>
+              <span>&#9744; Cellular</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span>A. 6-Step Photo Proof Protocol (Prevents Unpaid Invoices &amp; Damage Claims)</span>
+          <small>Capture every step before leaving the site</small>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">Before Work Begins <span>Protect Against Pre-Existing Claims</span></div>
+            <div class="card-body">
+              <ul class="chk-list">
+                <li><span class="box"></span><span><strong>1. Site Arrival Wide Shot:</strong> Surroundings, flooring, walls &amp; access path before unloading tools.</span></li>
+                <li><span class="box"></span><span><strong>2. Pre-Existing Wear / Damage:</strong> Document existing scratches, dents, rust, or moisture nearby.</span></li>
+                <li><span class="box"></span><span><strong>3. Root Fault Close-Up:</strong> Failed component, leak point, breaker panel, or initial gauge/meter reading.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">During &amp; After Completion <span>Prove Quality &amp; Get Paid Faster</span></div>
+            <div class="card-body">
+              <ul class="chk-list">
+                <li><span class="box"></span><span><strong>4. Hidden Work Proof:</strong> In-wall pipes, wiring, insulation &amp; pressure tests before closing covers.</span></li>
+                <li><span class="box"></span><span><strong>5. Matching-Angle "After" Shot:</strong> Same framing as Step 3 showing clean fix, new parts &amp; serial label.</span></li>
+                <li><span class="box"></span><span><strong>6. Clean Site &amp; Walkthrough:</strong> Spotless work area, safety check done, client reviews Before/After pair.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span>B. Itemized Punch / Snag &amp; Repair Closeout Log</span>
+          <small>Match each row to its Before &amp; After photo pair</small>
+        </div>
+
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th style="width: 6%;">#</th>
+              <th style="width: 20%;">Location / System</th>
+              <th style="width: 28%;">Before Issue / Defect Observed</th>
+              <th style="width: 28%;">After Repair / Action Completed</th>
+              <th style="width: 10%;">Photo #</th>
+              <th style="width: 8%;">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+            <tr><td>2</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+            <tr><td>3</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+            <tr><td>4</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+            <tr><td>5</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+            <tr><td>6</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+            <tr><td>7</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+            <tr><td>8</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+            <tr><td>9</td><td></td><td></td><td></td><td></td><td style="text-align:center;">&#9744;</td></tr>
+          </tbody>
+        </table>
+
+        <div class="pro-tip">
+          <strong>Closeout Tip:</strong> Sending a single branded Before &amp; After PDF with timestamps and sign-off gets invoices approved faster than texting 15 disorganized gallery photos — and stops "you scratched that" callbacks cold.
+        </div>
+      </div>
+
+      <div>
+        <div class="sig-grid">
+          <div class="sig-box">
+            <div class="sig-label">Technician / Contractor Sign-Off</div>
+            <div class="sig-line"><span>Signature &amp; Printed Name</span><span>Date</span></div>
+          </div>
+          <div class="sig-box">
+            <div class="sig-label">Client / Site Supervisor Completion Approval</div>
+            <div class="sig-line"><span>Signature &amp; Printed Name</span><span>Date</span></div>
+          </div>
+        </div>
+
+        <div class="cta-footer">
+          <div class="cta-copy">
+            <div class="cta-kicker">No Monthly Cloud Seat Fees • Works in Airplane Mode</div>
+            <div class="cta-title">Turn Jobsite Photos Into Branded Before &amp; After PDFs Right From the Basement</div>
+            <div class="cta-desc">
+              Built for solo contractors &amp; small crews: <strong>SnagSeal</strong> runs 100% offline with live Before/After slider, GPS stamp, red arrows, local SHA-256 hash check, dual signatures &amp; custom company header. <strong>Try 2 clean PDFs free</strong> — optional Annual or Pay-Once Lifetime Pro, old PDFs never locked. <em>iOS live now; Android launching shortly.</em>
+            </div>
+            <div class="cta-url">Scan QR or visit: https://khanghgse161199.github.io/go/snagseal/</div>
+          </div>
+          <div class="cta-qr">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" width="104" height="104" shape-rendering="crispEdges" role="img" aria-label="QR Code for SnagSeal App"><rect width="39" height="39" fill="#FFFFFF"/><rect x="3" y="3" width="7" height="1" fill="#0F172A"/><rect x="13" y="3" width="1" height="1" fill="#0F172A"/><rect x="15" y="3" width="2" height="1" fill="#0F172A"/><rect x="19" y="3" width="2" height="1" fill="#0F172A"/><rect x="22" y="3" width="1" height="1" fill="#0F172A"/><rect x="26" y="3" width="1" height="1" fill="#0F172A"/><rect x="29" y="3" width="7" height="1" fill="#0F172A"/><rect x="3" y="4" width="1" height="1" fill="#0F172A"/><rect x="9" y="4" width="1" height="1" fill="#0F172A"/><rect x="16" y="4" width="5" height="1" fill="#0F172A"/><rect x="23" y="4" width="3" height="1" fill="#0F172A"/><rect x="29" y="4" width="1" height="1" fill="#0F172A"/><rect x="35" y="4" width="1" height="1" fill="#0F172A"/><rect x="3" y="5" width="1" height="1" fill="#0F172A"/><rect x="5" y="5" width="3" height="1" fill="#0F172A"/><rect x="9" y="5" width="1" height="1" fill="#0F172A"/><rect x="11" y="5" width="1" height="1" fill="#0F172A"/><rect x="13" y="5" width="1" height="1" fill="#0F172A"/><rect x="15" y="5" width="2" height="1" fill="#0F172A"/><rect x="18" y="5" width="4" height="1" fill="#0F172A"/><rect x="24" y="5" width="1" height="1" fill="#0F172A"/><rect x="26" y="5" width="1" height="1" fill="#0F172A"/><rect x="29" y="5" width="1" height="1" fill="#0F172A"/><rect x="31" y="5" width="3" height="1" fill="#0F172A"/><rect x="35" y="5" width="1" height="1" fill="#0F172A"/><rect x="3" y="6" width="1" height="1" fill="#0F172A"/><rect x="5" y="6" width="3" height="1" fill="#0F172A"/><rect x="9" y="6" width="1" height="1" fill="#0F172A"/><rect x="11" y="6" width="2" height="1" fill="#0F172A"/><rect x="14" y="6" width="1" height="1" fill="#0F172A"/><rect x="17" y="6" width="3" height="1" fill="#0F172A"/><rect x="23" y="6" width="1" height="1" fill="#0F172A"/><rect x="27" y="6" width="1" height="1" fill="#0F172A"/><rect x="29" y="6" width="1" height="1" fill="#0F172A"/><rect x="31" y="6" width="3" height="1" fill="#0F172A"/><rect x="35" y="6" width="1" height="1" fill="#0F172A"/><rect x="3" y="7" width="1" height="1" fill="#0F172A"/><rect x="5" y="7" width="3" height="1" fill="#0F172A"/><rect x="9" y="7" width="1" height="1" fill="#0F172A"/><rect x="11" y="7" width="3" height="1" fill="#0F172A"/><rect x="15" y="7" width="1" height="1" fill="#0F172A"/><rect x="18" y="7" width="1" height="1" fill="#0F172A"/><rect x="20" y="7" width="2" height="1" fill="#0F172A"/><rect x="26" y="7" width="1" height="1" fill="#0F172A"/><rect x="29" y="7" width="1" height="1" fill="#0F172A"/><rect x="31" y="7" width="3" height="1" fill="#0F172A"/><rect x="35" y="7" width="1" height="1" fill="#0F172A"/><rect x="3" y="8" width="1" height="1" fill="#0F172A"/><rect x="9" y="8" width="1" height="1" fill="#0F172A"/><rect x="11" y="8" width="2" height="1" fill="#0F172A"/><rect x="16" y="8" width="1" height="1" fill="#0F172A"/><rect x="18" y="8" width="2" height="1" fill="#0F172A"/><rect x="21" y="8" width="1" height="1" fill="#0F172A"/><rect x="23" y="8" width="2" height="1" fill="#0F172A"/><rect x="29" y="8" width="1" height="1" fill="#0F172A"/><rect x="35" y="8" width="1" height="1" fill="#0F172A"/><rect x="3" y="9" width="7" height="1" fill="#0F172A"/><rect x="11" y="9" width="1" height="1" fill="#0F172A"/><rect x="13" y="9" width="1" height="1" fill="#0F172A"/><rect x="15" y="9" width="1" height="1" fill="#0F172A"/><rect x="17" y="9" width="1" height="1" fill="#0F172A"/><rect x="19" y="9" width="1" height="1" fill="#0F172A"/><rect x="21" y="9" width="1" height="1" fill="#0F172A"/><rect x="23" y="9" width="1" height="1" fill="#0F172A"/><rect x="25" y="9" width="1" height="1" fill="#0F172A"/><rect x="27" y="9" width="1" height="1" fill="#0F172A"/><rect x="29" y="9" width="7" height="1" fill="#0F172A"/><rect x="11" y="10" width="3" height="1" fill="#0F172A"/><rect x="15" y="10" width="1" height="1" fill="#0F172A"/><rect x="18" y="10" width="1" height="1" fill="#0F172A"/><rect x="24" y="10" width="1" height="1" fill="#0F172A"/><rect x="27" y="10" width="1" height="1" fill="#0F172A"/><rect x="3" y="11" width="1" height="1" fill="#0F172A"/><rect x="5" y="11" width="5" height="1" fill="#0F172A"/><rect x="13" y="11" width="2" height="1" fill="#0F172A"/><rect x="16" y="11" width="1" height="1" fill="#0F172A"/><rect x="18" y="11" width="4" height="1" fill="#0F172A"/><rect x="23" y="11" width="1" height="1" fill="#0F172A"/><rect x="25" y="11" width="1" height="1" fill="#0F172A"/><rect x="27" y="11" width="1" height="1" fill="#0F172A"/><rect x="29" y="11" width="5" height="1" fill="#0F172A"/><rect x="4" y="12" width="1" height="1" fill="#0F172A"/><rect x="6" y="12" width="3" height="1" fill="#0F172A"/><rect x="11" y="12" width="2" height="1" fill="#0F172A"/><rect x="15" y="12" width="1" height="1" fill="#0F172A"/><rect x="19" y="12" width="1" height="1" fill="#0F172A"/><rect x="22" y="12" width="1" height="1" fill="#0F172A"/><rect x="26" y="12" width="1" height="1" fill="#0F172A"/><rect x="29" y="12" width="2" height="1" fill="#0F172A"/><rect x="32" y="12" width="2" height="1" fill="#0F172A"/><rect x="35" y="12" width="1" height="1" fill="#0F172A"/><rect x="5" y="13" width="2" height="1" fill="#0F172A"/><rect x="9" y="13" width="1" height="1" fill="#0F172A"/><rect x="11" y="13" width="2" height="1" fill="#0F172A"/><rect x="18" y="13" width="1" height="1" fill="#0F172A"/><rect x="21" y="13" width="1" height="1" fill="#0F172A"/><rect x="23" y="13" width="1" height="1" fill="#0F172A"/><rect x="25" y="13" width="1" height="1" fill="#0F172A"/><rect x="27" y="13" width="3" height="1" fill="#0F172A"/><rect x="31" y="13" width="1" height="1" fill="#0F172A"/><rect x="33" y="13" width="1" height="1" fill="#0F172A"/><rect x="3" y="14" width="1" height="1" fill="#0F172A"/><rect x="6" y="14" width="3" height="1" fill="#0F172A"/><rect x="10" y="14" width="1" height="1" fill="#0F172A"/><rect x="12" y="14" width="4" height="1" fill="#0F172A"/><rect x="17" y="14" width="2" height="1" fill="#0F172A"/><rect x="24" y="14" width="3" height="1" fill="#0F172A"/><rect x="29" y="14" width="1" height="1" fill="#0F172A"/><rect x="31" y="14" width="5" height="1" fill="#0F172A"/><rect x="3" y="15" width="2" height="1" fill="#0F172A"/><rect x="9" y="15" width="2" height="1" fill="#0F172A"/><rect x="12" y="15" width="2" height="1" fill="#0F172A"/><rect x="15" y="15" width="1" height="1" fill="#0F172A"/><rect x="21" y="15" width="1" height="1" fill="#0F172A"/><rect x="24" y="15" width="1" height="1" fill="#0F172A"/><rect x="26" y="15" width="3" height="1" fill="#0F172A"/><rect x="30" y="15" width="3" height="1" fill="#0F172A"/><rect x="34" y="15" width="2" height="1" fill="#0F172A"/><rect x="3" y="16" width="1" height="1" fill="#0F172A"/><rect x="6" y="16" width="2" height="1" fill="#0F172A"/><rect x="14" y="16" width="1" height="1" fill="#0F172A"/><rect x="16" y="16" width="5" height="1" fill="#0F172A"/><rect x="23" y="16" width="2" height="1" fill="#0F172A"/><rect x="26" y="16" width="1" height="1" fill="#0F172A"/><rect x="29" y="16" width="1" height="1" fill="#0F172A"/><rect x="32" y="16" width="1" height="1" fill="#0F172A"/><rect x="34" y="16" width="2" height="1" fill="#0F172A"/><rect x="4" y="17" width="1" height="1" fill="#0F172A"/><rect x="6" y="17" width="5" height="1" fill="#0F172A"/><rect x="17" y="17" width="1" height="1" fill="#0F172A"/><rect x="21" y="17" width="2" height="1" fill="#0F172A"/><rect x="25" y="17" width="1" height="1" fill="#0F172A"/><rect x="28" y="17" width="2" height="1" fill="#0F172A"/><rect x="31" y="17" width="2" height="1" fill="#0F172A"/><rect x="34" y="17" width="1" height="1" fill="#0F172A"/><rect x="4" y="18" width="1" height="1" fill="#0F172A"/><rect x="6" y="18" width="3" height="1" fill="#0F172A"/><rect x="10" y="18" width="4" height="1" fill="#0F172A"/><rect x="16" y="18" width="1" height="1" fill="#0F172A"/><rect x="19" y="18" width="1" height="1" fill="#0F172A"/><rect x="22" y="18" width="4" height="1" fill="#0F172A"/><rect x="28" y="18" width="3" height="1" fill="#0F172A"/><rect x="32" y="18" width="2" height="1" fill="#0F172A"/><rect x="3" y="19" width="5" height="1" fill="#0F172A"/><rect x="9" y="19" width="1" height="1" fill="#0F172A"/><rect x="12" y="19" width="1" height="1" fill="#0F172A"/><rect x="15" y="19" width="1" height="1" fill="#0F172A"/><rect x="17" y="19" width="1" height="1" fill="#0F172A"/><rect x="20" y="19" width="4" height="1" fill="#0F172A"/><rect x="25" y="19" width="1" height="1" fill="#0F172A"/><rect x="27" y="19" width="2" height="1" fill="#0F172A"/><rect x="30" y="19" width="2" height="1" fill="#0F172A"/><rect x="35" y="19" width="1" height="1" fill="#0F172A"/><rect x="3" y="20" width="1" height="1" fill="#0F172A"/><rect x="6" y="20" width="3" height="1" fill="#0F172A"/><rect x="10" y="20" width="3" height="1" fill="#0F172A"/><rect x="14" y="20" width="1" height="1" fill="#0F172A"/><rect x="16" y="20" width="1" height="1" fill="#0F172A"/><rect x="19" y="20" width="4" height="1" fill="#0F172A"/><rect x="25" y="20" width="2" height="1" fill="#0F172A"/><rect x="29" y="20" width="2" height="1" fill="#0F172A"/><rect x="32" y="20" width="2" height="1" fill="#0F172A"/><rect x="35" y="20" width="1" height="1" fill="#0F172A"/><rect x="6" y="21" width="5" height="1" fill="#0F172A"/><rect x="12" y="21" width="2" height="1" fill="#0F172A"/><rect x="15" y="21" width="2" height="1" fill="#0F172A"/><rect x="18" y="21" width="1" height="1" fill="#0F172A"/><rect x="20" y="21" width="1" height="1" fill="#0F172A"/><rect x="25" y="21" width="1" height="1" fill="#0F172A"/><rect x="30" y="21" width="2" height="1" fill="#0F172A"/><rect x="33" y="21" width="2" height="1" fill="#0F172A"/><rect x="3" y="22" width="2" height="1" fill="#0F172A"/><rect x="6" y="22" width="2" height="1" fill="#0F172A"/><rect x="10" y="22" width="6" height="1" fill="#0F172A"/><rect x="17" y="22" width="7" height="1" fill="#0F172A"/><rect x="27" y="22" width="2" height="1" fill="#0F172A"/><rect x="30" y="22" width="5" height="1" fill="#0F172A"/><rect x="3" y="23" width="2" height="1" fill="#0F172A"/><rect x="6" y="23" width="7" height="1" fill="#0F172A"/><rect x="14" y="23" width="3" height="1" fill="#0F172A"/><rect x="18" y="23" width="2" height="1" fill="#0F172A"/><rect x="23" y="23" width="3" height="1" fill="#0F172A"/><rect x="27" y="23" width="2" height="1" fill="#0F172A"/><rect x="31" y="23" width="2" height="1" fill="#0F172A"/><rect x="35" y="23" width="1" height="1" fill="#0F172A"/><rect x="3" y="24" width="1" height="1" fill="#0F172A"/><rect x="6" y="24" width="1" height="1" fill="#0F172A"/><rect x="8" y="24" width="1" height="1" fill="#0F172A"/><rect x="12" y="24" width="1" height="1" fill="#0F172A"/><rect x="14" y="24" width="5" height="1" fill="#0F172A"/><rect x="20" y="24" width="2" height="1" fill="#0F172A"/><rect x="24" y="24" width="1" height="1" fill="#0F172A"/><rect x="26" y="24" width="1" height="1" fill="#0F172A"/><rect x="29" y="24" width="1" height="1" fill="#0F172A"/><rect x="32" y="24" width="2" height="1" fill="#0F172A"/><rect x="35" y="24" width="1" height="1" fill="#0F172A"/><rect x="3" y="25" width="1" height="1" fill="#0F172A"/><rect x="5" y="25" width="1" height="1" fill="#0F172A"/><rect x="8" y="25" width="4" height="1" fill="#0F172A"/><rect x="13" y="25" width="4" height="1" fill="#0F172A"/><rect x="18" y="25" width="3" height="1" fill="#0F172A"/><rect x="23" y="25" width="1" height="1" fill="#0F172A"/><rect x="29" y="25" width="1" height="1" fill="#0F172A"/><rect x="31" y="25" width="2" height="1" fill="#0F172A"/><rect x="34" y="25" width="1" height="1" fill="#0F172A"/><rect x="3" y="26" width="1" height="1" fill="#0F172A"/><rect x="6" y="26" width="1" height="1" fill="#0F172A"/><rect x="10" y="26" width="2" height="1" fill="#0F172A"/><rect x="15" y="26" width="4" height="1" fill="#0F172A"/><rect x="21" y="26" width="1" height="1" fill="#0F172A"/><rect x="24" y="26" width="6" height="1" fill="#0F172A"/><rect x="31" y="26" width="3" height="1" fill="#0F172A"/><rect x="35" y="26" width="1" height="1" fill="#0F172A"/><rect x="3" y="27" width="1" height="1" fill="#0F172A"/><rect x="6" y="27" width="5" height="1" fill="#0F172A"/><rect x="12" y="27" width="9" height="1" fill="#0F172A"/><rect x="23" y="27" width="1" height="1" fill="#0F172A"/><rect x="25" y="27" width="1" height="1" fill="#0F172A"/><rect x="27" y="27" width="5" height="1" fill="#0F172A"/><rect x="34" y="27" width="2" height="1" fill="#0F172A"/><rect x="11" y="28" width="2" height="1" fill="#0F172A"/><rect x="19" y="28" width="1" height="1" fill="#0F172A"/><rect x="21" y="28" width="2" height="1" fill="#0F172A"/><rect x="24" y="28" width="1" height="1" fill="#0F172A"/><rect x="27" y="28" width="1" height="1" fill="#0F172A"/><rect x="31" y="28" width="1" height="1" fill="#0F172A"/><rect x="33" y="28" width="1" height="1" fill="#0F172A"/><rect x="35" y="28" width="1" height="1" fill="#0F172A"/><rect x="3" y="29" width="7" height="1" fill="#0F172A"/><rect x="15" y="29" width="1" height="1" fill="#0F172A"/><rect x="18" y="29" width="2" height="1" fill="#0F172A"/><rect x="21" y="29" width="1" height="1" fill="#0F172A"/><rect x="23" y="29" width="2" height="1" fill="#0F172A"/><rect x="26" y="29" width="2" height="1" fill="#0F172A"/><rect x="29" y="29" width="1" height="1" fill="#0F172A"/><rect x="31" y="29" width="1" height="1" fill="#0F172A"/><rect x="33" y="29" width="2" height="1" fill="#0F172A"/><rect x="3" y="30" width="1" height="1" fill="#0F172A"/><rect x="9" y="30" width="1" height="1" fill="#0F172A"/><rect x="11" y="30" width="1" height="1" fill="#0F172A"/><rect x="14" y="30" width="2" height="1" fill="#0F172A"/><rect x="18" y="30" width="1" height="1" fill="#0F172A"/><rect x="24" y="30" width="4" height="1" fill="#0F172A"/><rect x="31" y="30" width="3" height="1" fill="#0F172A"/><rect x="35" y="30" width="1" height="1" fill="#0F172A"/><rect x="3" y="31" width="1" height="1" fill="#0F172A"/><rect x="5" y="31" width="3" height="1" fill="#0F172A"/><rect x="9" y="31" width="1" height="1" fill="#0F172A"/><rect x="11" y="31" width="1" height="1" fill="#0F172A"/><rect x="14" y="31" width="2" height="1" fill="#0F172A"/><rect x="17" y="31" width="1" height="1" fill="#0F172A"/><rect x="21" y="31" width="1" height="1" fill="#0F172A"/><rect x="24" y="31" width="1" height="1" fill="#0F172A"/><rect x="27" y="31" width="6" height="1" fill="#0F172A"/><rect x="34" y="31" width="2" height="1" fill="#0F172A"/><rect x="3" y="32" width="1" height="1" fill="#0F172A"/><rect x="5" y="32" width="3" height="1" fill="#0F172A"/><rect x="9" y="32" width="1" height="1" fill="#0F172A"/><rect x="11" y="32" width="1" height="1" fill="#0F172A"/><rect x="15" y="32" width="1" height="1" fill="#0F172A"/><rect x="18" y="32" width="2" height="1" fill="#0F172A"/><rect x="23" y="32" width="3" height="1" fill="#0F172A"/><rect x="27" y="32" width="2" height="1" fill="#0F172A"/><rect x="31" y="32" width="2" height="1" fill="#0F172A"/><rect x="35" y="32" width="1" height="1" fill="#0F172A"/><rect x="3" y="33" width="1" height="1" fill="#0F172A"/><rect x="5" y="33" width="3" height="1" fill="#0F172A"/><rect x="9" y="33" width="1" height="1" fill="#0F172A"/><rect x="11" y="33" width="1" height="1" fill="#0F172A"/><rect x="13" y="33" width="1" height="1" fill="#0F172A"/><rect x="16" y="33" width="1" height="1" fill="#0F172A"/><rect x="20" y="33" width="1" height="1" fill="#0F172A"/><rect x="22" y="33" width="1" height="1" fill="#0F172A"/><rect x="24" y="33" width="2" height="1" fill="#0F172A"/><rect x="29" y="33" width="2" height="1" fill="#0F172A"/><rect x="32" y="33" width="1" height="1" fill="#0F172A"/><rect x="3" y="34" width="1" height="1" fill="#0F172A"/><rect x="9" y="34" width="1" height="1" fill="#0F172A"/><rect x="14" y="34" width="2" height="1" fill="#0F172A"/><rect x="17" y="34" width="1" height="1" fill="#0F172A"/><rect x="19" y="34" width="1" height="1" fill="#0F172A"/><rect x="22" y="34" width="5" height="1" fill="#0F172A"/><rect x="28" y="34" width="1" height="1" fill="#0F172A"/><rect x="31" y="34" width="1" height="1" fill="#0F172A"/><rect x="33" y="34" width="1" height="1" fill="#0F172A"/><rect x="3" y="35" width="7" height="1" fill="#0F172A"/><rect x="11" y="35" width="1" height="1" fill="#0F172A"/><rect x="16" y="35" width="1" height="1" fill="#0F172A"/><rect x="20" y="35" width="1" height="1" fill="#0F172A"/><rect x="22" y="35" width="2" height="1" fill="#0F172A"/><rect x="26" y="35" width="5" height="1" fill="#0F172A"/><rect x="34" y="35" width="1" height="1" fill="#0F172A"/></svg>
+            <small>Scan for SnagSeal</small>
+          </div>
+        </div>
+        <div class="legal-note">
+          Free printable resource by TapCraft Labs (https://khanghgse161199.github.io/go/snagseal/). Local SHA-256 verifies on-device file byte integrity for workflow documentation only — not third-party notarization.
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -24,6 +24,7 @@
 ## Free Browser Tools & Field Guides (Zero Server Upload)
 
 - [Free Offline Photo SHA-256 Hash Verifier & Compare Tool](https://khanghgse161199.github.io/snagseal/verify-photo-sha256/): Browser-local Web Crypto API tool (`crypto.subtle.digest('SHA-256')`) to verify original photo bytes against hashes printed in SnagSeal PDF reports with zero file uploads.
+- [Free Printable Move-Out & Contractor Before/After Checklist (2-Page A4)](https://khanghgse161199.github.io/snagseal/checklist/): Zero-email printable walkthrough and job closeout checklist with built-in QR code to generate signed offline Before/After PDFs on iPhone.
 - [Offline Punch List PDF App for iPhone Guide](https://khanghgse161199.github.io/snagseal/offline-punch-list-pdf-iphone/): How solo contractors create clean A4 punch list PDFs underground without monthly cloud subscriptions.
 - [Move-Out Inspection Photo Report Guide](https://khanghgse161199.github.io/snagseal/move-out-inspection-photo-report/): How landlords, Airbnb hosts, and tenants document property condition to prevent security deposit disputes.
 - [Contractor Before & After Photo App Guide](https://khanghgse161199.github.io/snagseal/contractor-before-after-photo-app/): Side-by-side job closeout photo reports for HVAC, electrical, plumbing, cleaning, and handyman crews with no per-seat cloud fees.
