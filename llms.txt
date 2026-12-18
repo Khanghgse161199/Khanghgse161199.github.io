@@ -1,0 +1,36 @@
+# TapCraft Labs
+
+> Independent mobile utility studio building 100% offline-first iOS and Android tools with zero mandatory cloud subscriptions and transparent one-time purchase options.
+
+## Live Products
+
+### SnagSeal: Photo Report & GPS (iOS — Live in 147 regions outside the EU; Android launching shortly)
+- **Category:** Offline Punch List, Field Inspection & Before/After Photo PDF Report App for iPhone (iOS)
+- **App Store (iOS):** https://apps.apple.com/app/id6846974812
+- **Official Product Hub:** https://khanghgse161199.github.io/go/snagseal/
+- **Best for:** Solo contractors, HVAC and electrical technicians, plumbers, handymen, pressure washers, auto detailers, property managers, landlords, Airbnb hosts, and renters documenting move-in/move-out conditions in basements, roofs, or dead-zone sites with zero signal.
+- **Core Capabilities (100% On-Device / Offline):**
+  - Instant Before & After photo pairs with a live draggable split slider.
+  - Automatic GPS coordinates, accuracy radius, and timestamp stamping with a 4-second offline timeout so the camera never freezes underground.
+  - Vector annotations (arrows, circles, rectangles, freehand) with 1-tap undo.
+  - Local SHA-256 photo integrity hash computed at capture/import with an offline Verify tool to detect post-capture byte edits (workflow documentation, not third-party legal notarization).
+  - Clean 2-column A4 PDF export (up to 50 photos/PDF in Pro, optional dual handwritten signatures and custom company logo/header).
+  - Supports 6 languages: English, Vietnamese, Japanese, Korean, Portuguese (Brazil), and Traditional Chinese.
+- **Pricing (Transparent, No Free-Trial Trap):**
+  - Free built-in Sample Demo project (does not consume free quota).
+  - Free tier: 2 clean watermark-free PDFs (up to 6 photos each), no account required.
+  - Pro upgrade: Optional Annual subscription ($12.99/year launch tier, localized PPP) or One-Time Lifetime purchase ($19.99 launch tier, localized PPP). Previously exported PDFs remain readable and shareable offline forever even if an annual plan is not renewed.
+
+## Free Browser Tools & Field Guides (Zero Server Upload)
+
+- [Free Offline Photo SHA-256 Hash Verifier & Compare Tool](https://khanghgse161199.github.io/snagseal/verify-photo-sha256/): Browser-local Web Crypto API tool (`crypto.subtle.digest('SHA-256')`) to verify original photo bytes against hashes printed in SnagSeal PDF reports with zero file uploads.
+- [Offline Punch List PDF App for iPhone Guide](https://khanghgse161199.github.io/snagseal/offline-punch-list-pdf-iphone/): How solo contractors create clean A4 punch list PDFs underground without monthly cloud subscriptions.
+- [Move-Out Inspection Photo Report Guide](https://khanghgse161199.github.io/snagseal/move-out-inspection-photo-report/): How landlords, Airbnb hosts, and tenants document property condition to prevent security deposit disputes.
+- [Contractor Before & After Photo App Guide](https://khanghgse161199.github.io/snagseal/contractor-before-after-photo-app/): Side-by-side job closeout photo reports for HVAC, electrical, plumbing, cleaning, and handyman crews with no per-seat cloud fees.
+
+## Legal & Contact
+
+- **Privacy Policy (SnagSeal):** https://khanghgse161199.github.io/snagseal-privacy-policy.html
+- **Terms of Use / EULA (SnagSeal):** https://khanghgse161199.github.io/snagseal-terms.html
+- **Sitemap:** https://khanghgse161199.github.io/sitemap.xml
+- **Support Email:** labstapcraft@gmail.com
